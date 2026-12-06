@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #0D1F1A;
+    color: #F7F3EB;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  /* Custom subtle dark-emerald scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0D1F1A;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #26493F;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #C5A059;
+  }
+}
+
+/* Luxury surface & wall backdrop textures */
+.wall-emerald {
+  background:
+    radial-gradient(circle at 30% 25%, rgba(212, 175, 55, 0.14) 0%, transparent 55%),
+    radial-gradient(circle at 75% 75%, rgba(38, 73, 63, 0.45) 0%, transparent 60%),
+    linear-gradient(145deg, #132F27 0%, #0D1F1A 55%, #071310 100%);
+}
+
+.wall-walnut {
+  background-color: #2B180F;
+  background-image:
+    radial-gradient(circle at 30% 25%, rgba(230, 199, 117, 0.14) 0%, transparent 55%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(16, 8, 4, 0.24) 0px,
+      rgba(16, 8, 4, 0.24) 2px,
+      transparent 2px,
+      transparent 9px,
+      rgba(72, 41, 24, 0.18) 9px,
+      rgba(72, 41, 24, 0.18) 14px
+    ),
+    linear-gradient(155deg, #432719 0%, #2B180F 55%, #1A0E08 100%);
+}
+
+.wall-blush {
+  background:
+    radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.45) 0%, transparent 55%),
+    radial-gradient(circle at 75% 80%, rgba(168, 126, 130, 0.3) 0%, transparent 60%),
+    linear-gradient(145deg, #E2CDD0 0%, #CBB0B3 55%, #B59599 100%);
+}
+
+.wall-cream {
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.75) 0%, transparent 55%),
+    radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.1) 0%, transparent 60%),
+    linear-gradient(145deg, #FAF7F0 0%, #EFE8D8 55%, #E3DAC6 100%);
+}
+
+/* Specular light sweep animation on preview stage */
+@keyframes sheenSweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.animate-sheen {
+  animation: sheenSweep 6s ease-in-out infinite;
+}
+
+/* Gold gradient text helper */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #FFF1C1 0%, #E6C775 28%, #D4AF37 58%, #A67C21 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
