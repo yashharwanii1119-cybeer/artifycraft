@@ -28,6 +28,7 @@ When `base: '/artifycraft/'` is configured in `vite.config.js`, the local dev se
 
 ```bash
 npm run build
+npm run deploy
 ```
 
-This repository includes `.github/workflows/deploy.yml` to build `dist/` and deploy automatically to GitHub Pages on pushes to `main`. In your GitHub repository, set **Settings → Pages → Source** to **GitHub Actions**.
+`npm run deploy` runs `predeploy` (`npm run build`) and publishes `dist/` directly to the `gh-pages` branch via `gh-pages`. In your GitHub repository, set **Settings → Pages → Source** to **Deploy from a branch** → **`gh-pages`** / **`/ (root)`**.
