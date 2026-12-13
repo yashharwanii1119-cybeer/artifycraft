@@ -1,7 +1,11 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { Sliders, ShoppingBag, Layers } from 'lucide-react';
-import { GALLERY_CATEGORIES, GALLERY_ITEMS } from '../data/studioData';
+import {
+  GALLERY_CATEGORIES,
+  GALLERY_ITEMS,
+  MDF_ACRYLIC_SUBCATEGORIES,
+} from '../data/studioData';
 
 function MotifArtwork({ item }) {
   const accent = item.accent || '#D4AF37';
@@ -209,6 +213,106 @@ function MotifArtwork({ item }) {
         </svg>
       );
 
+    case 'clock-ring':
+      return (
+        <svg viewBox="0 0 200 140" className="w-full h-full drop-shadow-[0_12px_18px_rgba(0,0,0,0.55)]">
+          <defs>
+            <linearGradient id={`grad-${item.id}`} x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#FFF4C7" />
+              <stop offset="50%" stopColor={accent} />
+              <stop offset="100%" stopColor="#6D5015" />
+            </linearGradient>
+          </defs>
+          <circle cx="100" cy="70" r="50" fill="none" stroke={`url(#grad-${item.id})`} strokeWidth="10" />
+          <circle cx="100" cy="70" r="44" fill="none" stroke="#08120F" strokeWidth="1.2" />
+          <text x="100" y="29" textAnchor="middle" fill="#08120F" fontFamily="Cinzel, serif" fontSize="8" fontWeight="700">XII</text>
+          <text x="144" y="73" textAnchor="middle" fill="#08120F" fontFamily="Cinzel, serif" fontSize="8" fontWeight="700">III</text>
+          <text x="100" y="117" textAnchor="middle" fill="#08120F" fontFamily="Cinzel, serif" fontSize="8" fontWeight="700">VI</text>
+          <text x="56" y="73" textAnchor="middle" fill="#08120F" fontFamily="Cinzel, serif" fontSize="8" fontWeight="700">IX</text>
+        </svg>
+      );
+
+    case 'corner':
+      return (
+        <svg viewBox="0 0 200 140" className="w-full h-full drop-shadow-[0_12px_18px_rgba(0,0,0,0.55)]">
+          <defs>
+            <linearGradient id={`grad-${item.id}`} x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#FFF4C7" />
+              <stop offset="50%" stopColor={accent} />
+              <stop offset="100%" stopColor="#6D5015" />
+            </linearGradient>
+          </defs>
+          <path d="M36 22 H112 V34 H48 V98 H36 Z" fill={`url(#grad-${item.id})`} />
+          <path d="M164 118 H88 V106 H152 V42 H164 Z" fill={`url(#grad-${item.id})`} />
+          <circle cx="64" cy="50" r="10" fill="none" stroke={`url(#grad-${item.id})`} strokeWidth="2.2" />
+          <circle cx="136" cy="90" r="10" fill="none" stroke={`url(#grad-${item.id})`} strokeWidth="2.2" />
+        </svg>
+      );
+
+    case 'clock-hands':
+      return (
+        <svg viewBox="0 0 200 140" className="w-full h-full drop-shadow-[0_12px_18px_rgba(0,0,0,0.55)]">
+          <defs>
+            <linearGradient id={`grad-${item.id}`} x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#FFF4C7" />
+              <stop offset="50%" stopColor={accent} />
+              <stop offset="100%" stopColor="#6D5015" />
+            </linearGradient>
+          </defs>
+          <circle cx="100" cy="80" r="46" fill="none" stroke={accent} strokeOpacity="0.22" strokeWidth="1.2" strokeDasharray="4 4" />
+          <polygon points="100,24 106,78 100,92 94,78" fill={`url(#grad-${item.id})`} />
+          <polygon points="142,54 105,83 94,81 101,75" fill={`url(#grad-${item.id})`} />
+          <circle cx="100" cy="80" r="6" fill="#FFF4C7" stroke="#6D5015" strokeWidth="1.5" />
+        </svg>
+      );
+
+    case 'mdf-base':
+    case 'mdf-paint':
+    case 'pre-marked':
+    case 'printed-mdf':
+    case 'mdf-cutout':
+    case 'acrylic-cutout':
+      return (
+        <svg viewBox="0 0 200 140" className="w-full h-full drop-shadow-[0_12px_18px_rgba(0,0,0,0.55)]">
+          <defs>
+            <linearGradient id={`grad-${item.id}`} x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#FFF4C7" />
+              <stop offset="50%" stopColor={accent} />
+              <stop offset="100%" stopColor="#6D5015" />
+            </linearGradient>
+          </defs>
+          <circle
+            cx="100"
+            cy="70"
+            r="48"
+            fill={item.motif.startsWith('mdf') || item.motif === 'pre-marked' || item.motif === 'printed-mdf' ? '#2A2118' : '#0B1714'}
+            stroke={`url(#grad-${item.id})`}
+            strokeWidth="2.4"
+          />
+          {item.motif === 'pre-marked' && (
+            <>
+              <circle cx="100" cy="70" r="34" fill="none" stroke={accent} strokeWidth="1" strokeDasharray="3 3" />
+              <circle cx="100" cy="70" r="20" fill="none" stroke={accent} strokeWidth="1" strokeDasharray="2 3" />
+            </>
+          )}
+          {item.motif === 'mdf-base' && (
+            <circle cx="100" cy="70" r="5" fill="#0B1714" stroke={accent} strokeWidth="1.5" />
+          )}
+          {(item.motif === 'mdf-cutout' || item.motif === 'acrylic-cutout' || item.motif === 'printed-mdf' || item.motif === 'mdf-paint') && (
+            <text
+              x="100"
+              y="76"
+              textAnchor="middle"
+              fill={`url(#grad-${item.id})`}
+              fontFamily="Great Vibes, cursive"
+              fontSize="22"
+            >
+              {item.preset.text}
+            </text>
+          )}
+        </svg>
+      );
+
     default:
       return (
         <svg viewBox="0 0 200 140" className="w-full h-full drop-shadow-[0_12px_18px_rgba(0,0,0,0.55)]">
@@ -347,12 +451,23 @@ function TiltGalleryCard({ item, onCustomizeInStudio, onAddGalleryItem }) {
   );
 }
 
-export default function GallerySection({ onCustomizeInStudio, onAddGalleryItem }) {
-  const [activeCategory, setActiveCategory] = useState(GALLERY_CATEGORIES[0]);
+export default function GallerySection({
+  activeCategory,
+  onChangeCategory,
+  activeSubcategory,
+  onChangeSubcategory,
+  onCustomizeInStudio,
+  onAddGalleryItem,
+}) {
+  const isCutoutCategory = activeCategory === 'MDF & Acrylic Cutouts';
 
-  const filteredItems = GALLERY_ITEMS.filter(
-    (item) => item.category === activeCategory
-  );
+  const filteredItems = GALLERY_ITEMS.filter((item) => {
+    if (item.category !== activeCategory) return false;
+    if (isCutoutCategory && activeSubcategory) {
+      return item.subcategory === activeSubcategory;
+    }
+    return true;
+  });
 
   return (
     <section
@@ -377,14 +492,19 @@ export default function GallerySection({ onCustomizeInStudio, onAddGalleryItem }
         </div>
 
         {/* Category Tabs */}
-        <div className="flex items-center gap-2.5 overflow-x-auto pb-3 mb-10 scrollbar-none">
+        <div className="flex items-center gap-2.5 overflow-x-auto pb-3 mb-4 scrollbar-none">
           {GALLERY_CATEGORIES.map((category) => {
             const active = category === activeCategory;
             return (
               <button
                 key={category}
                 type="button"
-                onClick={() => setActiveCategory(category)}
+                onClick={() => {
+                  onChangeCategory(category);
+                  if (category !== 'MDF & Acrylic Cutouts') {
+                    onChangeSubcategory(null);
+                  }
+                }}
                 className={`whitespace-nowrap px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium border transition-all ${
                   active
                     ? 'bg-[#D4AF37] text-[#0D1F1A] border-[#E6C775] font-semibold shadow-gold-glow'
@@ -396,6 +516,42 @@ export default function GallerySection({ onCustomizeInStudio, onAddGalleryItem }
             );
           })}
         </div>
+
+        {/* Subcategory Chips for MDF & Acrylic Cutouts */}
+        {isCutoutCategory && (
+          <div className="flex flex-wrap items-center gap-2 mb-8 pt-2">
+            <button
+              type="button"
+              onClick={() => onChangeSubcategory(null)}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all ${
+                !activeSubcategory
+                  ? 'bg-[#F7F3EB] text-[#0D1F1A] border-[#F7F3EB]'
+                  : 'bg-[#0D1F1A]/75 text-[#9EB3AC] border-[#26493F] hover:text-[#F7F3EB] hover:border-[#D4AF37]/50'
+              }`}
+            >
+              All Cutouts
+            </button>
+            {MDF_ACRYLIC_SUBCATEGORIES.map((sub) => {
+              const selected = activeSubcategory === sub.slug;
+              return (
+                <button
+                  key={sub.slug}
+                  type="button"
+                  onClick={() => onChangeSubcategory(sub.slug)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all ${
+                    selected
+                      ? 'bg-[#F7F3EB] text-[#0D1F1A] border-[#F7F3EB] font-semibold'
+                      : 'bg-[#0D1F1A]/75 text-[#9EB3AC] border-[#26493F] hover:text-[#F7F3EB] hover:border-[#D4AF37]/50'
+                  }`}
+                >
+                  {sub.label}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {!isCutoutCategory && <div className="mb-6" />}
 
         {/* 3D Tilt Cards Grid */}
         <div

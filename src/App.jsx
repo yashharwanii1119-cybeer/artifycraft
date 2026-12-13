@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero3DShowcase from './components/Hero3DShowcase';
 import NameStudio from './components/NameStudio';
@@ -6,6 +6,7 @@ import GallerySection from './components/GallerySection';
 import CraftsmanshipSection from './components/CraftsmanshipSection';
 import Footer from './components/Footer';
 import CartDrawer from './components/CartDrawer';
+import { GALLERY_CATEGORIES, MDF_ACRYLIC_SUBCATEGORIES } from './data/studioData';
 
 export default function App() {
   const [studioConfig, setStudioConfig] = useState({
@@ -15,8 +16,55 @@ export default function App() {
     widthInches: 8,
   });
 
+  const [activeCategory, setActiveCategory] = useState(GALLERY_CATEGORIES[0]);
+  const [activeSubcategory, setActiveSubcategory] = useState(null);
+
   const [cartItems, setCartItems] = useState([]);
   const [cartOpen, setCartOpen] = useState(false);
+
+  // Read optional ?category=<slug> query parameter on initial load
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const slug = params.get('category');
+    if (slug && MDF_ACRYLIC_SUBCATEGORIES.some((s) => s.slug === slug)) {
+      setActiveCategory('MDF & Acrylic Cutouts');
+      setActiveSubcategory(slug);
+    }
+  }, []);
+
+  const syncCategoryQueryParam = (slug) => {
+    const url = new URL(window.location.href);
+    if (slug) {
+      url.searchParams.set('category', slug);
+    } else {
+      url.searchParams.delete('category');
+    }
+    window.history.replaceState({}, '', url.toString());
+  };
+
+  const handleSelectCutoutSubcategory = (sub) => {
+    setActiveCategory('MDF & Acrylic Cutouts');
+    setActiveSubcategory(sub.slug);
+    syncCategoryQueryParam(sub.slug);
+
+    const galleryEl = document.getElementById('gallery');
+    if (galleryEl) {
+      galleryEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const handleChangeCategory = (category) => {
+    setActiveCategory(category);
+    if (category !== 'MDF & Acrylic Cutouts') {
+      setActiveSubcategory(null);
+      syncCategoryQueryParam(null);
+    }
+  };
+
+  const handleChangeSubcategory = (slug) => {
+    setActiveSubcategory(slug);
+    syncCategoryQueryParam(slug);
+  };
 
   const handleAddToCart = (newItem) => {
     setCartItems((prev) => [...prev, newItem]);
@@ -76,7 +124,12 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#0D1F1A] text-[#F7F3EB] selection:bg-[#D4AF37]/30">
-      <Navbar cartCount={totalCount} onOpenCart={() => setCartOpen(true)} />
+      <Navbar
+        cartCount={totalCount}
+        onOpenCart={() => setCartOpen(true)}
+        activeSubcategory={activeSubcategory}
+        onSelectCutoutSubcategory={handleSelectCutoutSubcategory}
+      />
 
       <main>
         <Hero3DShowcase />
@@ -88,6 +141,10 @@ export default function App() {
         />
 
         <GallerySection
+          activeCategory={activeCategory}
+          onChangeCategory={handleChangeCategory}
+          activeSubcategory={activeSubcategory}
+          onChangeSubcategory={handleChangeSubcategory}
           onCustomizeInStudio={handleCustomizeInStudio}
           onAddGalleryItem={handleAddGalleryItem}
         />

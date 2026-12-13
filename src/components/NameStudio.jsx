@@ -174,7 +174,7 @@ export default function NameStudio({
                 </div>
 
                 {/* Centerpiece Real-Time 3D WebGL Extruded Acrylic Stage */}
-                <div className="relative z-10 flex flex-col items-center justify-center pb-5 sm:pb-6">
+                <div className="relative z-10 flex flex-col items-center justify-center pb-6 sm:pb-7">
                   <NameStudio3DCanvas
                     text={displayText}
                     font={activeFont}
@@ -185,7 +185,7 @@ export default function NameStudio({
 
                   {/* Dynamic Dimension Caliper Line */}
                   <div
-                    className="mt-2 sm:mt-3 px-4 transition-all duration-300 flex items-center justify-center"
+                    className="mt-1 sm:mt-2 px-4 transition-all duration-300 flex items-center justify-center"
                     style={{ width: `${caliperWidthPercent}%` }}
                   >
                     <div
