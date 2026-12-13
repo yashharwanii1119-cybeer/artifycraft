@@ -54,244 +54,7 @@ function PrintFrame({ item, bgTint, children }) {
   );
 }
 
-const FINISH_GRADIENT_STOPS = {
-  Gold: { c0: '#FFF4C7', c1: '#D4AF37', c2: '#6D5015', accent: '#E6C775' },
-  Silver: { c0: '#FFFFFF', c1: '#C4CCD4', c2: '#5B646E', accent: '#D8E0E8' },
-  Black: { c0: '#495054', c1: '#1E2224', c2: '#090B0C', accent: '#6C757B' },
-  White: { c0: '#FFFFFF', c1: '#F1EFE9', c2: '#C8C3B8', accent: '#F8F6F0' },
-};
-
-function ClockFaceSvg({ item, selectedFinish }) {
-  const num = Number((item.motif || 'cf-01').replace('cf-', '')) || 1;
-  const stops = FINISH_GRADIENT_STOPS[selectedFinish] || FINISH_GRADIENT_STOPS.Gold;
-  const gradId = `cf-grad-${item.id}-${selectedFinish || 'Gold'}`;
-  const roman = ['XII', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
-  const degs12 = Array.from({ length: 12 }, (_, i) => i * 30);
-  const degs8 = Array.from({ length: 8 }, (_, i) => i * 45);
-
-  return (
-    <svg viewBox="0 0 200 140" className="w-full h-full drop-shadow-[0_12px_18px_rgba(0,0,0,0.6)]">
-      <defs>
-        <linearGradient id={gradId} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor={stops.c0} />
-          <stop offset="50%" stopColor={stops.c1} />
-          <stop offset="100%" stopColor={stops.c2} />
-        </linearGradient>
-      </defs>
-
-      {/* Outer laser-cut bezel */}
-      <circle cx="100" cy="70" r="54" fill="none" stroke={`url(#${gradId})`} strokeWidth="2.4" />
-      <circle cx="100" cy="70" r="49" fill="none" stroke={`url(#${gradId})`} strokeWidth="0.9" strokeOpacity="0.55" />
-
-      {num === 1 && (
-        <>
-          <circle cx="100" cy="70" r="35" fill="none" stroke={`url(#${gradId})`} strokeWidth="2" />
-          {degs12.map((d, i) => {
-            const rad = ((d - 90) * Math.PI) / 180;
-            const tx = 100 + Math.cos(rad) * 42;
-            const ty = 70 + Math.sin(rad) * 42 + 2.5;
-            return (
-              <text key={d} x={tx} y={ty} textAnchor="middle" fill={`url(#${gradId})`} fontFamily="Cinzel, serif" fontSize="7" fontWeight="700">
-                {roman[i]}
-              </text>
-            );
-          })}
-        </>
-      )}
-
-      {num === 2 && (
-        <>
-          <circle cx="100" cy="70" r="18" fill="none" stroke={`url(#${gradId})`} strokeWidth="1.6" />
-          {degs12.map((d) => (
-            <g key={d} transform={`rotate(${d} 100 70)`}>
-              <path d="M100 21 Q107 35 100 50 Q93 35 100 21 Z" fill="none" stroke={`url(#${gradId})`} strokeWidth="1.4" />
-              <circle cx="100" cy="24" r="1.8" fill={`url(#${gradId})`} />
-            </g>
-          ))}
-        </>
-      )}
-
-      {num === 3 && (
-        <>
-          <circle cx="100" cy="70" r="28" fill="none" stroke={`url(#${gradId})`} strokeWidth="1.8" />
-          {degs12.map((d) => (
-            <g key={d} transform={`rotate(${d} 100 70)`}>
-              <path d="M100 19 C106 27 106 36 100 42 C94 36 94 27 100 19 Z" fill={`url(#${gradId})`} fillOpacity="0.85" />
-            </g>
-          ))}
-        </>
-      )}
-
-      {num === 4 && (
-        <>
-          <circle cx="100" cy="70" r="10" fill="none" stroke={`url(#${gradId})`} strokeWidth="1.6" />
-          {degs12.map((d, i) => {
-            if (i % 3 === 0) {
-              const rad = ((d - 90) * Math.PI) / 180;
-              return (
-                <text key={d} x={100 + Math.cos(rad) * 41} y={70 + Math.sin(rad) * 41 + 3} textAnchor="middle" fill={`url(#${gradId})`} fontFamily="Cinzel, serif" fontSize="9.5" fontWeight="700">
-                  {roman[i]}
-                </text>
-              );
-            }
-            return <line key={d} x1="100" y1="22" x2="100" y2="33" stroke={`url(#${gradId})`} strokeWidth="2.2" strokeLinecap="round" transform={`rotate(${d} 100 70)`} />;
-          })}
-        </>
-      )}
-
-      {num === 5 && (
-        <>
-          {[0, 36].map((rot) => (
-            <polygon
-              key={rot}
-              points="100,20 147,54 129,110 71,110 53,54"
-              fill="none"
-              stroke={`url(#${gradId})`}
-              strokeWidth="2"
-              transform={`rotate(${rot} 100 70)`}
-            />
-          ))}
-          <circle cx="100" cy="70" r="16" fill="none" stroke={`url(#${gradId})`} strokeWidth="1.4" />
-        </>
-      )}
-
-      {num === 6 && (
-        <>
-          {degs12.map((d) => (
-            <path key={d} d="M100 22 Q112 45 100 66 Q88 45 100 22 Z" fill="none" stroke={`url(#${gradId})`} strokeWidth="1.5" transform={`rotate(${d} 100 70)`} />
-          ))}
-          <circle cx="100" cy="70" r="12" fill={`url(#${gradId})`} fillOpacity="0.25" stroke={`url(#${gradId})`} strokeWidth="1.5" />
-        </>
-      )}
-
-      {num === 7 && (
-        <>
-          <path d="M100 118 V62 M100 84 Q82 72 72 52 M100 80 Q118 68 128 50 M100 68 Q88 52 84 34 M100 66 Q112 50 116 34 M100 62 V30" fill="none" stroke={`url(#${gradId})`} strokeWidth="2.4" strokeLinecap="round" />
-          <path d="M84 118 Q100 108 116 118" fill="none" stroke={`url(#${gradId})`} strokeWidth="2" />
-          {[-26, -12, 0, 12, 26].map((dx) => (
-            <circle key={dx} cx={100 + dx} cy={38 + Math.abs(dx) * 0.45} r="4.5" fill={`url(#${gradId})`} fillOpacity="0.75" />
-          ))}
-        </>
-      )}
-
-      {num === 8 && (
-        <>
-          <circle cx="100" cy="70" r="32" fill="none" stroke={`url(#${gradId})`} strokeWidth="1.3" strokeDasharray="3 3" />
-          {degs12.map((d) => (
-            <path key={d} d="M100 18 L105 34 L100 44 L95 34 Z" fill={`url(#${gradId})`} transform={`rotate(${d} 100 70)`} />
-          ))}
-        </>
-      )}
-
-      {num === 9 && (
-        <>
-          <circle cx="100" cy="70" r="10" fill="none" stroke={`url(#${gradId})`} strokeWidth="1.8" />
-          {Array.from({ length: 12 }, (_, i) => {
-            const rad = ((i * 30 - 90) * Math.PI) / 180;
-            const r = i % 2 === 0 ? 41 : 33;
-            return (
-              <text key={i} x={100 + Math.cos(rad) * r} y={70 + Math.sin(rad) * r + 3} textAnchor="middle" fill={`url(#${gradId})`} fontFamily="Montserrat, sans-serif" fontSize={i % 2 === 0 ? '9' : '7.5'} fontWeight="700">
-                {i === 0 ? 12 : i}
-              </text>
-            );
-          })}
-        </>
-      )}
-
-      {num === 10 && (
-        <>
-          <rect x="64" y="34" width="72" height="72" fill="none" stroke={`url(#${gradId})`} strokeWidth="1.6" />
-          <rect x="64" y="34" width="72" height="72" fill="none" stroke={`url(#${gradId})`} strokeWidth="1.6" transform="rotate(45 100 70)" />
-          <circle cx="100" cy="70" r="24" fill="none" stroke={`url(#${gradId})`} strokeWidth="1.4" />
-        </>
-      )}
-
-      {num === 11 && (
-        <>
-          {Array.from({ length: 16 }, (_, i) => (
-            <line key={i} x1="100" y1="18" x2="100" y2={i % 2 === 0 ? 48 : 36} stroke={`url(#${gradId})`} strokeWidth={i % 2 === 0 ? '2' : '1.3'} transform={`rotate(${i * 22.5} 100 70)`} />
-          ))}
-          <circle cx="100" cy="70" r="14" fill="none" stroke={`url(#${gradId})`} strokeWidth="1.8" />
-        </>
-      )}
-
-      {num === 12 && (
-        <>
-          {degs12.map((d) => (
-            <path key={d} d="M100 20 Q112 36 100 52" fill="none" stroke={`url(#${gradId})`} strokeWidth="2.2" strokeLinecap="round" transform={`rotate(${d} 100 70)`} />
-          ))}
-          <circle cx="100" cy="70" r="18" fill={`url(#${gradId})`} fillOpacity="0.22" stroke={`url(#${gradId})`} strokeWidth="2" />
-        </>
-      )}
-
-      {num === 13 && (
-        <>
-          {degs8.map((d, idx) => (
-            <polygon key={d} points={idx % 2 === 0 ? '100,18 106,64 100,70 94,64' : '100,30 104,64 100,70 96,64'} fill={`url(#${gradId})`} transform={`rotate(${d} 100 70)`} />
-          ))}
-        </>
-      )}
-
-      {num === 14 && (
-        <>
-          <circle cx="100" cy="70" r="36" fill="none" stroke={`url(#${gradId})`} strokeWidth="1.4" />
-          {degs12.map((d) => (
-            <path key={d} d="M90 22 A50 50 0 0 1 110 22 L103 44 L97 44 Z" fill="none" stroke={`url(#${gradId})`} strokeWidth="1.4" transform={`rotate(${d} 100 70)`} />
-          ))}
-        </>
-      )}
-
-      {num === 15 && (
-        <>
-          {degs8.map((d) => (
-            <polygon key={d} points="100,18 108,44 100,56 92,44" fill="none" stroke={`url(#${gradId})`} strokeWidth="1.8" transform={`rotate(${d} 100 70)`} />
-          ))}
-          <circle cx="100" cy="70" r="14" fill="none" stroke={`url(#${gradId})`} strokeWidth="1.8" />
-        </>
-      )}
-
-      {num === 16 && (
-        <>
-          <polygon points="100,26 138,48 138,92 100,114 62,92 62,48" fill="none" stroke={`url(#${gradId})`} strokeWidth="1.8" />
-          <polygon points="100,40 126,55 126,85 100,100 74,85 74,55" fill="none" stroke={`url(#${gradId})`} strokeWidth="1.5" />
-          {degs8.map((d) => (
-            <line key={d} x1="100" y1="40" x2="100" y2="20" stroke={`url(#${gradId})`} strokeWidth="1.3" transform={`rotate(${d} 100 70)`} />
-          ))}
-        </>
-      )}
-
-      {num === 17 && (
-        <>
-          {degs12.map((d) => (
-            <g key={d} transform={`rotate(${d} 100 70)`}>
-              <ellipse cx="100" cy="29" rx="5.5" ry="9" fill="none" stroke={`url(#${gradId})`} strokeWidth="1.5" />
-              <circle cx="100" cy="27" r="2.2" fill={`url(#${gradId})`} />
-            </g>
-          ))}
-          <circle cx="100" cy="70" r="24" fill="none" stroke={`url(#${gradId})`} strokeWidth="1.6" />
-        </>
-      )}
-
-      {num === 18 && (
-        <>
-          <polygon points="100,20 143,45 143,95 100,120 57,95 57,45" fill="none" stroke={`url(#${gradId})`} strokeWidth="1.8" />
-          <polygon points="100,20 143,45 143,95 100,120 57,95 57,45" fill="none" stroke={`url(#${gradId})`} strokeWidth="1.3" transform="rotate(30 100 70)" />
-          {degs12.map((d) => (
-            <line key={d} x1="100" y1="20" x2="100" y2="58" stroke={`url(#${gradId})`} strokeWidth="1.1" strokeOpacity="0.7" transform={`rotate(${d} 100 70)`} />
-          ))}
-        </>
-      )}
-
-      {/* Center spindle bore */}
-      <circle cx="100" cy="70" r="4" fill="#0B1110" stroke={`url(#${gradId})`} strokeWidth="1.6" />
-    </svg>
-  );
-}
-
-function MotifArtwork({ item, selectedFinish }) {
-  if (item.motif?.startsWith('cf-')) {
-    return <ClockFaceSvg item={item} selectedFinish={selectedFinish} />;
-  }
+function MotifArtwork({ item }) {
   const accent = item.accent || '#D4AF37';
 
   switch (item.motif) {
@@ -845,7 +608,7 @@ function TiltGalleryCard({ item, onCustomizeInStudio, onAddGalleryItem }) {
                 className="max-h-full max-w-full object-contain drop-shadow-[0_14px_22px_rgba(0,0,0,0.55)]"
               />
             ) : (
-              <MotifArtwork item={item} selectedFinish={selectedFinish} />
+              <MotifArtwork item={item} />
             )}
           </div>
           <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#0B1110]/70 backdrop-blur-md border border-white/15 text-[10px] font-medium text-[#E5C158]">
@@ -1086,19 +849,34 @@ export default function GallerySection({
         )}
 
         {/* 3D Tilt Cards Grid */}
-        <div
-          className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7"
-          style={{ perspective: 1100 }}
-        >
-          {filteredItems.map((item) => (
-            <TiltGalleryCard
-              key={item.id}
-              item={item}
-              onCustomizeInStudio={onCustomizeInStudio}
-              onAddGalleryItem={onAddGalleryItem}
-            />
-          ))}
-        </div>
+        {filteredItems.length === 0 ? (
+          <div className="rounded-3xl bg-[#0F1816]/50 backdrop-blur-md border border-white/10 p-10 text-center space-y-3">
+            <p className="font-serif text-2xl text-[#F8F6F0]">Custom Order Available</p>
+            <p className="text-sm text-[#C8CEC9] max-w-md mx-auto">
+              Need a bespoke laser-cut design in this category? Customize your lettering in Name Studio or message our atelier for a custom CAD cut.
+            </p>
+            <a
+              href="#name-studio"
+              className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#D4AF37] text-[#0B1110] text-xs font-bold"
+            >
+              Open Name Studio
+            </a>
+          </div>
+        ) : (
+          <div
+            className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7"
+            style={{ perspective: 1100 }}
+          >
+            {filteredItems.map((item) => (
+              <TiltGalleryCard
+                key={item.id}
+                item={item}
+                onCustomizeInStudio={onCustomizeInStudio}
+                onAddGalleryItem={onAddGalleryItem}
+              />
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );
