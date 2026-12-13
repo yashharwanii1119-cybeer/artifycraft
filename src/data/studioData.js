@@ -812,9 +812,8 @@ export const GALLERY_ITEMS = [
       dimensions: '12" / 14" / 16" Dia',
       price: 490,
       finishes: ['Gold', 'Silver', 'Black'],
-      image: assetUrl(`images/clock-face/clock-face-${num}.png`),
       preset: { text: 'ARTIFYCRAFT', fontId: 'cinzel', finishId: 'mirror-gold', widthInches: 14 },
-      motif: 'clock-face',
+      motif: `cf-${num}`,
       accent: '#E6C775',
     };
   }),
