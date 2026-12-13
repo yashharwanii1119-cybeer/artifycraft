@@ -814,6 +814,7 @@ export const GALLERY_ITEMS = [
       finishes: ['Gold', 'Silver', 'Black'],
       ...(i === 0 ? { image: assetUrl('images/clock-face/roman-numeral-clock-ring-01.png') } : {}),
       ...(i === 1 ? { image: assetUrl('images/clock-face/ornate-filigree-clock-face-02.png') } : {}),
+      ...(i === 2 ? { image: assetUrl('images/clock-face/botanical-mandala-clock-ring-03.png') } : {}),
       preset: { text: 'ARTIFYCRAFT', fontId: 'cinzel', finishId: 'mirror-gold', widthInches: 14 },
       motif: `cf-${num}`,
       accent: '#E6C775',
