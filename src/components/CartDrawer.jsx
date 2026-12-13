@@ -176,6 +176,11 @@ export default function CartDrawer({
                           ) : (
                             <div className="mt-1.5 space-y-1 text-xs text-[#C8CEC9]">
                               <p>{item.material}</p>
+                              {item.finishName && (
+                                <p>
+                                  Finish: <span className="text-[#F8F6F0]">{item.finishName}</span>
+                                </p>
+                              )}
                               <p className="text-[#E5C158]">{item.dimensions}</p>
                             </div>
                           )}
