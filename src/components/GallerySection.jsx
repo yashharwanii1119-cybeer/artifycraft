@@ -7,6 +7,7 @@ import {
   GALLERY_CATEGORIES,
   GALLERY_ITEMS,
   MDF_ACRYLIC_SUBCATEGORIES,
+  MDF_CLOCK_BASE_SHAPES,
   NAMEPLATE_SUBCATEGORIES,
 } from '../data/studioData';
 
@@ -598,8 +599,16 @@ function TiltGalleryCard({ item, onCustomizeInStudio, onAddGalleryItem }) {
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_35%_25%,rgba(212,175,55,0.12),transparent_65%)]"
           />
-          <div className="w-full h-full transform group-hover:scale-105 transition-transform duration-500">
-            <MotifArtwork item={item} />
+          <div className="w-full h-full flex items-center justify-center transform group-hover:scale-105 transition-transform duration-500">
+            {item.image ? (
+              <img
+                src={item.image}
+                alt={item.title}
+                className="max-h-full max-w-full object-contain drop-shadow-[0_14px_22px_rgba(0,0,0,0.55)]"
+              />
+            ) : (
+              <MotifArtwork item={item} />
+            )}
           </div>
           <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#0B1110]/70 backdrop-blur-md border border-white/15 text-[10px] font-medium text-[#E5C158]">
             {item.dimensions}
@@ -610,9 +619,20 @@ function TiltGalleryCard({ item, onCustomizeInStudio, onAddGalleryItem }) {
           <h3 className="font-serif text-xl text-[#F8F6F0] group-hover:text-[#E5C158] transition-colors">
             {item.title}
           </h3>
-          <span className="font-serif text-lg font-semibold text-[#D4AF37] shrink-0">
-            ₹{item.price.toLocaleString('en-IN')}
-          </span>
+          {item.compareAtPrice ? (
+            <div className="text-right shrink-0">
+              <span className="font-serif text-lg font-semibold text-[#D4AF37] block leading-tight">
+                ₹{item.price.toFixed(2)}
+              </span>
+              <span className="text-xs text-[#949E98] line-through block">
+                ₹{item.compareAtPrice.toFixed(2)}
+              </span>
+            </div>
+          ) : (
+            <span className="font-serif text-lg font-semibold text-[#D4AF37] shrink-0">
+              ₹{item.price.toLocaleString('en-IN')}
+            </span>
+          )}
         </div>
 
         <p className="text-xs sm:text-sm text-[#C8CEC9] leading-relaxed mb-4">
@@ -663,10 +683,17 @@ export default function GallerySection({
     : GALLERY_CATEGORIES[0];
   const subConfig = SUBCATEGORY_CONFIG[safeCategory] || null;
 
+  const isClockBaseShape = MDF_CLOCK_BASE_SHAPES.some((s) => s.slug === activeSubcategory);
+  const showClockBaseShapes =
+    (safeCategory === 'MDF & Acrylic Cutouts' || safeCategory === 'Clock Accessories') &&
+    (activeSubcategory === 'mdf-clock-base' || isClockBaseShape);
+
   const filteredItems = GALLERY_ITEMS.filter((item) => {
-    if (item.category !== safeCategory) return false;
+    const matchesCategory =
+      item.category === safeCategory || item.extraCategories?.includes(safeCategory);
+    if (!matchesCategory) return false;
     if (subConfig && activeSubcategory) {
-      return item.subcategory === activeSubcategory;
+      return item.subcategory === activeSubcategory || item.parentSubcategory === activeSubcategory;
     }
     return true;
   });
@@ -721,35 +748,78 @@ export default function GallerySection({
 
         {/* Subcategory Chips (MDF & Acrylic Cutouts / Clock Accessories) */}
         {subConfig ? (
-          <div className="flex flex-wrap items-center gap-2 mb-8 pt-2">
-            <button
-              type="button"
-              onClick={() => onChangeSubcategory(null)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all ${
-                !activeSubcategory
-                  ? 'bg-[#F5F3EE] text-[#0B1110] border-[#F5F3EE] font-semibold'
-                  : 'bg-white/[0.04] hover:bg-white/[0.08] text-[#C8CEC9] border-white/[0.12] hover:text-[#F8F6F0] hover:border-[#D4AF37]/40'
-              }`}
-            >
-              {subConfig.allLabel}
-            </button>
-            {subConfig.items.map((sub) => {
-              const selected = activeSubcategory === sub.slug;
-              return (
+          <div className="space-y-3 mb-8 pt-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => onChangeSubcategory(null)}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all ${
+                  !activeSubcategory
+                    ? 'bg-[#F5F3EE] text-[#0B1110] border-[#F5F3EE] font-semibold'
+                    : 'bg-white/[0.04] hover:bg-white/[0.08] text-[#C8CEC9] border-white/[0.12] hover:text-[#F8F6F0] hover:border-[#D4AF37]/40'
+                }`}
+              >
+                {subConfig.allLabel}
+              </button>
+              {subConfig.items.map((sub) => {
+                const selected =
+                  activeSubcategory === sub.slug ||
+                  (sub.slug === 'mdf-clock-base' && isClockBaseShape);
+                return (
+                  <button
+                    key={sub.slug}
+                    type="button"
+                    onClick={() => onChangeSubcategory(sub.slug)}
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all ${
+                      selected
+                        ? 'bg-[#F5F3EE] text-[#0B1110] border-[#F5F3EE] font-semibold'
+                        : 'bg-white/[0.04] hover:bg-white/[0.08] text-[#C8CEC9] border-white/[0.12] hover:text-[#F8F6F0] hover:border-[#D4AF37]/40'
+                    }`}
+                  >
+                    {sub.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            {showClockBaseShapes && (
+              <div
+                data-testid="mdf-clock-base-shapes"
+                className="flex flex-wrap items-center gap-2 pt-2 border-t border-white/10"
+              >
+                <span className="text-[11px] uppercase tracking-[0.18em] text-[#D4AF37] mr-1">
+                  MDF Clock Base Shapes:
+                </span>
                 <button
-                  key={sub.slug}
                   type="button"
-                  onClick={() => onChangeSubcategory(sub.slug)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all ${
-                    selected
-                      ? 'bg-[#F5F3EE] text-[#0B1110] border-[#F5F3EE] font-semibold'
-                      : 'bg-white/[0.04] hover:bg-white/[0.08] text-[#C8CEC9] border-white/[0.12] hover:text-[#F8F6F0] hover:border-[#D4AF37]/40'
+                  onClick={() => onChangeSubcategory('mdf-clock-base')}
+                  className={`px-3 py-1 rounded-full text-xs font-medium border transition-all ${
+                    activeSubcategory === 'mdf-clock-base'
+                      ? 'bg-[#D4AF37] text-[#0B1110] border-[#E5C158] font-semibold'
+                      : 'bg-white/[0.04] hover:bg-white/[0.08] text-[#C8CEC9] border-white/[0.12] hover:text-[#F8F6F0]'
                   }`}
                 >
-                  {sub.label}
+                  All 4 Shapes
                 </button>
-              );
-            })}
+                {MDF_CLOCK_BASE_SHAPES.map((shape) => {
+                  const selected = activeSubcategory === shape.slug;
+                  return (
+                    <button
+                      key={shape.slug}
+                      type="button"
+                      onClick={() => onChangeSubcategory(shape.slug)}
+                      className={`px-3 py-1 rounded-full text-xs font-medium border transition-all ${
+                        selected
+                          ? 'bg-[#D4AF37] text-[#0B1110] border-[#E5C158] font-semibold'
+                          : 'bg-white/[0.04] hover:bg-white/[0.08] text-[#C8CEC9] border-white/[0.12] hover:text-[#F8F6F0]'
+                      }`}
+                    >
+                      {shape.label}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
         ) : (
           <div className="mb-6" />

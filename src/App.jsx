@@ -12,6 +12,7 @@ import {
   CLOCK_ACCESSORIES_SUBCATEGORIES,
   GALLERY_CATEGORIES,
   MDF_ACRYLIC_SUBCATEGORIES,
+  MDF_CLOCK_BASE_SHAPES,
   NAMEPLATE_SUBCATEGORIES,
 } from './data/studioData';
 
@@ -36,6 +37,7 @@ export default function App() {
     if (!slug) return;
 
     const inCutouts = MDF_ACRYLIC_SUBCATEGORIES.some((s) => s.slug === slug);
+    const inClockBaseShapes = MDF_CLOCK_BASE_SHAPES.some((s) => s.slug === slug);
     const inClock = CLOCK_ACCESSORIES_SUBCATEGORIES.some((s) => s.slug === slug);
     const inPrinting = ACRYLIC_PRINTING_SUBCATEGORIES.some((s) => s.slug === slug);
     const inNameplates = NAMEPLATE_SUBCATEGORIES.some((s) => s.slug === slug);
@@ -49,7 +51,7 @@ export default function App() {
     } else if (inClock && !inCutouts) {
       setActiveCategory('Clock Accessories');
       setActiveSubcategory(slug);
-    } else if (inCutouts) {
+    } else if (inCutouts || inClockBaseShapes) {
       setActiveCategory('MDF & Acrylic Cutouts');
       setActiveSubcategory(slug);
     }
@@ -108,6 +110,7 @@ export default function App() {
           title: galleryItem.title,
           material: galleryItem.material,
           dimensions: galleryItem.dimensions,
+          image: galleryItem.image || null,
           unitPrice: galleryItem.price,
           quantity: 1,
         },

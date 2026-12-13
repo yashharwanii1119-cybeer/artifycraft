@@ -139,36 +139,47 @@ export default function CartDrawer({
                     className="rounded-2xl bg-[#0F1816]/55 backdrop-blur-md border border-white/10 p-4 space-y-3"
                   >
                     <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <p className="font-serif text-lg text-[#F8F6F0] leading-snug">
-                          {item.type === 'custom-name' ? `"${item.text}"` : item.title}
-                        </p>
-                        {item.type === 'custom-name' ? (
-                          <div className="mt-1.5 space-y-1 text-xs text-[#C8CEC9]">
-                            <p>
-                              Font: <span className="text-[#F8F6F0]">{item.font.name}</span>
-                            </p>
-                            <div className="flex items-center gap-2">
-                              <span>Finish:</span>
-                              <span
-                                className="inline-block w-3.5 h-3.5 rounded-full border border-white/30"
-                                style={{ background: item.finish.swatchGradient }}
-                              />
-                              <span className="text-[#F8F6F0]">{item.finish.name}</span>
-                            </div>
-                            <p>
-                              Width:{' '}
-                              <span className="text-[#E5C158] font-medium">
-                                {item.widthInches}&quot; End-to-End
-                              </span>
-                            </p>
-                          </div>
-                        ) : (
-                          <div className="mt-1.5 space-y-1 text-xs text-[#C8CEC9]">
-                            <p>{item.material}</p>
-                            <p className="text-[#E5C158]">{item.dimensions}</p>
+                      <div className="flex items-start gap-3">
+                        {item.type === 'gallery' && item.image && (
+                          <div className="w-14 h-14 rounded-xl bg-white/[0.04] border border-white/10 p-1.5 shrink-0 flex items-center justify-center">
+                            <img
+                              src={item.image}
+                              alt={item.title}
+                              className="w-full h-full object-contain"
+                            />
                           </div>
                         )}
+                        <div>
+                          <p className="font-serif text-lg text-[#F8F6F0] leading-snug">
+                            {item.type === 'custom-name' ? `"${item.text}"` : item.title}
+                          </p>
+                          {item.type === 'custom-name' ? (
+                            <div className="mt-1.5 space-y-1 text-xs text-[#C8CEC9]">
+                              <p>
+                                Font: <span className="text-[#F8F6F0]">{item.font.name}</span>
+                              </p>
+                              <div className="flex items-center gap-2">
+                                <span>Finish:</span>
+                                <span
+                                  className="inline-block w-3.5 h-3.5 rounded-full border border-white/30"
+                                  style={{ background: item.finish.swatchGradient }}
+                                />
+                                <span className="text-[#F8F6F0]">{item.finish.name}</span>
+                              </div>
+                              <p>
+                                Width:{' '}
+                                <span className="text-[#E5C158] font-medium">
+                                  {item.widthInches}&quot; End-to-End
+                                </span>
+                              </p>
+                            </div>
+                          ) : (
+                            <div className="mt-1.5 space-y-1 text-xs text-[#C8CEC9]">
+                              <p>{item.material}</p>
+                              <p className="text-[#E5C158]">{item.dimensions}</p>
+                            </div>
+                          )}
+                        </div>
                       </div>
 
                       <button
