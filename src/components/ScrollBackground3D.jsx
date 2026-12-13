@@ -4,454 +4,361 @@ import { Environment, Lightformer, Sparkles } from '@react-three/drei';
 import * as THREE from 'three';
 
 /**
- * Normalizes planar ExtrudeGeometry UVs to [0, 1] x [0, 1] centered on the bounding box
- * so radial floral/jali CanvasTextures align symmetrically on every medallion.
+ * Generates a smooth, non-pinching twisted 3D ribbon BufferGeometry along a CatmullRomCurve3
+ * using parallel-transport framing and clean planar UVs for tiled lattice/engraved maps.
  */
-function normalizePlanarUVs(geometry) {
-  geometry.computeBoundingBox();
-  const { min, max } = geometry.boundingBox;
-  const span = Math.max(max.x - min.x, max.y - min.y, 0.001);
-  const cx = (min.x + max.x) * 0.5;
-  const cy = (min.y + max.y) * 0.5;
+function createTwistedRibbonGeometry(
+  curve,
+  { segments = 140, halfWidth = 0.42, halfThickness = 0.022, twistTurns = 1.25, repeatU = 8 } = {}
+) {
+  const positions = [];
+  const uvs = [];
+  const indices = [];
 
-  const pos = geometry.attributes.position;
-  const uv = geometry.attributes.uv;
-  if (!pos || !uv) return geometry;
+  const tangent0 = curve.getTangentAt(0).normalize();
+  const refUp = Math.abs(tangent0.z) > 0.9 ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(0, 0, 1);
+  let prevTangent = tangent0.clone();
+  let normal = new THREE.Vector3().crossVectors(tangent0, refUp).normalize();
+  const quat = new THREE.Quaternion();
 
-  for (let i = 0; i < pos.count; i++) {
-    const x = pos.getX(i);
-    const y = pos.getY(i);
-    uv.setXY(i, (x - cx) / span + 0.5, (y - cy) / span + 0.5);
+  const wDir = new THREE.Vector3();
+  const nDir = new THREE.Vector3();
+  const p = new THREE.Vector3();
+
+  // Emit 8 vertices per slice (top 2, bottom 2, left edge 2, right edge 2) for sharp normals
+  for (let i = 0; i <= segments; i++) {
+    const u = i / segments;
+    curve.getPointAt(u, p);
+    const tangent = curve.getTangentAt(u).normalize();
+
+    if (i > 0) {
+      quat.setFromUnitVectors(prevTangent, tangent);
+      normal.applyQuaternion(quat).normalize();
+      prevTangent.copy(tangent);
+    }
+
+    const binormal = new THREE.Vector3().crossVectors(tangent, normal).normalize();
+    const twist = u * Math.PI * 2 * twistTurns;
+    const cosT = Math.cos(twist);
+    const sinT = Math.sin(twist);
+
+    wDir.copy(normal).multiplyScalar(cosT).addScaledVector(binormal, sinT);
+    nDir.copy(normal).multiplyScalar(-sinT).addScaledVector(binormal, cosT);
+
+    // 4 corners of rectangular cross-section
+    const tl = p.clone().addScaledVector(wDir, -halfWidth).addScaledVector(nDir, halfThickness);
+    const tr = p.clone().addScaledVector(wDir, halfWidth).addScaledVector(nDir, halfThickness);
+    const br = p.clone().addScaledVector(wDir, halfWidth).addScaledVector(nDir, -halfThickness);
+    const bl = p.clone().addScaledVector(wDir, -halfWidth).addScaledVector(nDir, -halfThickness);
+
+    const uu = u * repeatU;
+
+    // 0: top-left, 1: top-right
+    positions.push(tl.x, tl.y, tl.z, tr.x, tr.y, tr.z);
+    uvs.push(uu, 0, uu, 1);
+
+    // 2: bottom-right, 3: bottom-left
+    positions.push(br.x, br.y, br.z, bl.x, bl.y, bl.z);
+    uvs.push(uu, 1, uu, 0);
+
+    // 4: edge-left-top, 5: edge-left-bottom
+    positions.push(tl.x, tl.y, tl.z, bl.x, bl.y, bl.z);
+    uvs.push(uu, 0, uu, 0.1);
+
+    // 6: edge-right-top, 7: edge-right-bottom
+    positions.push(tr.x, tr.y, tr.z, br.x, br.y, br.z);
+    uvs.push(uu, 1, uu, 0.9);
   }
-  uv.needsUpdate = true;
-  return geometry;
+
+  const stride = 8;
+  for (let i = 0; i < segments; i++) {
+    const a = i * stride;
+    const b = (i + 1) * stride;
+
+    // Top face (0, 1)
+    indices.push(a + 0, a + 1, b + 1, a + 0, b + 1, b + 0);
+    // Bottom face (2, 3)
+    indices.push(a + 2, a + 3, b + 3, a + 2, b + 3, b + 2);
+    // Left edge (4, 5)
+    indices.push(a + 5, a + 4, b + 4, a + 5, b + 4, b + 5);
+    // Right edge (6, 7)
+    indices.push(a + 6, a + 7, b + 7, a + 6, b + 7, b + 6);
+  }
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  geo.setIndex(indices);
+  geo.computeVertexNormals();
+  return geo;
 }
 
 /**
- * Procedural 1024x1024 laser-engraved CanvasTexture generator producing:
- * - bumpMap: deep CNC/laser-carved floral arabesques, radial lotus petals, beaded borders & hatched grooves
- * - roughnessMap: polished specular plateaus vs satin-carved grooves
- * - grooveMap: mask (1 = raised metal/acrylic, 0 = deep engraved groove) for iridescent emerald-teal patina
+ * Procedural natural woodgrain + laser-cut openwork jali lattice alphaMap & bumpMap.
  */
-function createEngravedMaps() {
-  const size = 1024;
-  const bumpCanvas = document.createElement('canvas');
-  bumpCanvas.width = size;
-  bumpCanvas.height = size;
-  const bCtx = bumpCanvas.getContext('2d');
+function createWoodLatticeTextures() {
+  const size = 512;
+  const colorCanvas = document.createElement('canvas');
+  colorCanvas.width = size;
+  colorCanvas.height = size;
+  const cCtx = colorCanvas.getContext('2d');
 
-  const roughCanvas = document.createElement('canvas');
-  roughCanvas.width = size;
-  roughCanvas.height = size;
-  const rCtx = roughCanvas.getContext('2d');
+  const alphaCanvas = document.createElement('canvas');
+  alphaCanvas.width = size;
+  alphaCanvas.height = size;
+  const aCtx = alphaCanvas.getContext('2d');
 
-  const cx = size / 2;
-  const cy = size / 2;
+  // Rich walnut / Burma teak woodgrain streaks along U (horizontal)
+  const woodGrad = cCtx.createLinearGradient(0, 0, 0, size);
+  woodGrad.addColorStop(0, '#5C3720');
+  woodGrad.addColorStop(0.5, '#73482B');
+  woodGrad.addColorStop(1, '#4A2B18');
+  cCtx.fillStyle = woodGrad;
+  cCtx.fillRect(0, 0, size, size);
 
-  // Base polished plateau
-  bCtx.fillStyle = '#E2E2E2';
-  bCtx.fillRect(0, 0, size, size);
+  for (let y = 0; y < size; y += 3) {
+    cCtx.strokeStyle = y % 9 === 0 ? 'rgba(30, 14, 6, 0.35)' : 'rgba(145, 96, 56, 0.22)';
+    cCtx.lineWidth = 1.5;
+    cCtx.beginPath();
+    cCtx.moveTo(0, y);
+    cCtx.bezierCurveTo(size * 0.33, y + Math.sin(y * 0.1) * 4, size * 0.66, y - Math.cos(y * 0.08) * 4, size, y);
+    cCtx.stroke();
+  }
 
-  rCtx.fillStyle = '#2B2B2B';
-  rCtx.fillRect(0, 0, size, size);
+  // Alpha & Bump mask: solid outer borders + pierced laser-cut diamond/jali fretwork
+  aCtx.fillStyle = '#FFFFFF';
+  aCtx.fillRect(0, 0, size, size);
 
-  const carveStroke = (drawFn, width, depthHex = '#242424', roughHex = '#B8B8B8') => {
-    bCtx.save();
-    bCtx.strokeStyle = depthHex;
-    bCtx.lineWidth = width;
-    drawFn(bCtx);
-    bCtx.stroke();
-    bCtx.restore();
+  const cols = 4;
+  const rows = 2;
+  const cellW = size / cols;
+  const cellH = (size * 0.72) / rows;
+  const yOffset = size * 0.14;
 
-    rCtx.save();
-    rCtx.strokeStyle = roughHex;
-    rCtx.lineWidth = width;
-    drawFn(rCtx);
-    rCtx.stroke();
-    rCtx.restore();
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const cx = (c + 0.5) * cellW;
+      const cy = yOffset + (r + 0.5) * cellH;
+      const rx = cellW * 0.32;
+      const ry = cellH * 0.32;
+
+      // Pierced diamond window cutout (black = transparent in alphaMap)
+      aCtx.fillStyle = '#000000';
+      aCtx.beginPath();
+      aCtx.moveTo(cx, cy - ry);
+      aCtx.quadraticCurveTo(cx + rx * 0.45, cy - ry * 0.45, cx + rx, cy);
+      aCtx.quadraticCurveTo(cx + rx * 0.45, cy + ry * 0.45, cx, cy + ry);
+      aCtx.quadraticCurveTo(cx - rx * 0.45, cy + ry * 0.45, cx - rx, cy);
+      aCtx.quadraticCurveTo(cx - rx * 0.45, cy - ry * 0.45, cx, cy - ry);
+      aCtx.fill();
+
+      // Charred laser-cut edge ring on wood color map
+      cCtx.strokeStyle = '#241208';
+      cCtx.lineWidth = 4;
+      cCtx.beginPath();
+      cCtx.moveTo(cx, cy - ry);
+      cCtx.quadraticCurveTo(cx + rx * 0.45, cy - ry * 0.45, cx + rx, cy);
+      cCtx.quadraticCurveTo(cx + rx * 0.45, cy + ry * 0.45, cx, cy + ry);
+      cCtx.quadraticCurveTo(cx - rx * 0.45, cy + ry * 0.45, cx - rx, cy);
+      cCtx.quadraticCurveTo(cx - rx * 0.45, cy - ry * 0.45, cx, cy - ry);
+      cCtx.stroke();
+    }
+  }
+
+  const configureTex = (canvas, isColor = false) => {
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.ClampToEdgeWrapping;
+    if (isColor) tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 4;
+    tex.needsUpdate = true;
+    return tex;
   };
 
-  // 1. Fine radial CNC hatched engraving grooves
-  for (let i = 0; i < 144; i++) {
-    const angle = (i / 144) * Math.PI * 2;
-    carveStroke(
-      (ctx) => {
-        ctx.beginPath();
-        ctx.moveTo(cx + Math.cos(angle) * 90, cy + Math.sin(angle) * 90);
-        ctx.lineTo(cx + Math.cos(angle) * 476, cy + Math.sin(angle) * 476);
-      },
-      1.3,
-      i % 2 === 0 ? '#505050' : '#787878',
-      '#828282'
-    );
-  }
+  return {
+    woodMap: configureTex(colorCanvas, true),
+    woodAlphaMap: configureTex(alphaCanvas, false),
+  };
+}
 
-  // 2. Concentric carved architectural rings
-  [125, 195, 265, 345, 415, 458].forEach((radius, idx) => {
-    carveStroke(
-      (ctx) => {
-        ctx.beginPath();
-        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-      },
-      idx % 2 === 0 ? 4.5 : 2.6,
-      '#1A1A1A',
-      '#CFCFCF'
-    );
-  });
+/**
+ * Procedural subtle engraved filigree wave bumpMap for the translucent amber-dichroic acrylic ribbon.
+ */
+function createEngravedAcrylicTexture() {
+  const size = 512;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
 
-  // 3. Multi-tier radial lotus petal arabesques (16-fold & 32-fold)
-  for (let i = 0; i < 16; i++) {
-    const angle = (i / 16) * Math.PI * 2;
-    carveStroke(
-      (ctx) => {
-        ctx.translate(cx, cy);
-        ctx.rotate(angle);
-        ctx.beginPath();
-        ctx.moveTo(130, 0);
-        ctx.quadraticCurveTo(210, 44, 290, 0);
-        ctx.quadraticCurveTo(210, -44, 130, 0);
-      },
-      3.5,
-      '#1C1C1C',
-      '#C8C8C8'
-    );
-  }
+  ctx.fillStyle = '#D8D8D8';
+  ctx.fillRect(0, 0, size, size);
 
-  for (let i = 0; i < 32; i++) {
-    const angle = (i / 32) * Math.PI * 2;
-    carveStroke(
-      (ctx) => {
-        ctx.translate(cx, cy);
-        ctx.rotate(angle);
-        ctx.beginPath();
-        ctx.moveTo(295, 0);
-        ctx.quadraticCurveTo(375, 34, 442, 0);
-        ctx.quadraticCurveTo(375, -34, 295, 0);
-      },
-      2.6,
-      '#282828',
-      '#B5B5B5'
-    );
-  }
-
-  // 4. Concentric beaded border rings (micro-engraved beads)
-  [230, 382, 438].forEach((ringR, rIdx) => {
-    const count = 48 + rIdx * 16;
-    for (let i = 0; i < count; i++) {
-      const a = (i / count) * Math.PI * 2;
-      const bx = cx + Math.cos(a) * ringR;
-      const by = cy + Math.sin(a) * ringR;
-      bCtx.fillStyle = '#FFFFFF';
-      bCtx.beginPath();
-      bCtx.arc(bx, by, 4.2, 0, Math.PI * 2);
-      bCtx.fill();
-
-      bCtx.strokeStyle = '#1E1E1E';
-      bCtx.lineWidth = 1.6;
-      bCtx.stroke();
+  // Flowing engraved laser sine filigree curves along ribbon length
+  for (let row = 0; row < 6; row++) {
+    const baseY = (row + 0.5) * (size / 6);
+    ctx.strokeStyle = row % 2 === 0 ? '#303030' : '#656565';
+    ctx.lineWidth = row % 2 === 0 ? 3.2 : 1.8;
+    ctx.beginPath();
+    for (let x = 0; x <= size; x += 8) {
+      const y = baseY + Math.sin((x / size) * Math.PI * 4 + row * 0.9) * 26;
+      if (x === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
     }
-  });
-
-  const bumpMap = new THREE.CanvasTexture(bumpCanvas);
-  bumpMap.anisotropy = 4;
-  bumpMap.needsUpdate = true;
-
-  const roughnessMap = new THREE.CanvasTexture(roughCanvas);
-  roughnessMap.anisotropy = 4;
-  roughnessMap.needsUpdate = true;
-
-  return { bumpMap, roughnessMap };
-}
-
-function createScallopedDiscShape(radius, petals, depth) {
-  const shape = new THREE.Shape();
-  const steps = petals * 12;
-  for (let i = 0; i <= steps; i++) {
-    const theta = (i / steps) * Math.PI * 2;
-    const wave = Math.cos(theta * petals);
-    const r = radius - depth * (0.5 - 0.5 * wave);
-    const x = Math.cos(theta) * r;
-    const y = Math.sin(theta) * r;
-    if (i === 0) shape.moveTo(x, y);
-    else shape.lineTo(x, y);
+    ctx.stroke();
   }
-  return shape;
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.ClampToEdgeWrapping;
+  tex.anisotropy = 4;
+  tex.needsUpdate = true;
+  return tex;
 }
 
 /**
- * Pierced 16-petal Jali filigree fretwork ring with real laser-cut window holes.
+ * Injects a smooth kinetic scroll-driven vertex wave + dichroic/metallic gradient shader.
  */
-function createJaliFretworkRing(outerR, innerR, petals, petalDepth) {
-  const shape = createScallopedDiscShape(outerR, petals, petalDepth);
-
-  // Inner circular bore
-  const centerHole = new THREE.Path();
-  centerHole.absarc(0, 0, innerR, 0, Math.PI * 2, true);
-  shape.holes.push(centerHole);
-
-  // Pierced Jali teardrop/petal windows around the ring
-  const midR = (outerR + innerR) * 0.5;
-  const halfSpan = (outerR - innerR) * 0.28;
-  for (let i = 0; i < petals; i++) {
-    const angle = (i / petals) * Math.PI * 2;
-    const perp = angle + Math.PI / 2;
-    const win = new THREE.Path();
-
-    const p0x = Math.cos(angle) * (midR - halfSpan);
-    const p0y = Math.sin(angle) * (midR - halfSpan);
-    const p1x = Math.cos(angle) * (midR + halfSpan);
-    const p1y = Math.sin(angle) * (midR + halfSpan);
-    const sideOffset = (Math.PI * midR) / (petals * 2.4);
-
-    const c1x = Math.cos(angle) * midR - Math.cos(perp) * sideOffset;
-    const c1y = Math.sin(angle) * midR - Math.sin(perp) * sideOffset;
-    const c2x = Math.cos(angle) * midR + Math.cos(perp) * sideOffset;
-    const c2y = Math.sin(angle) * midR + Math.sin(perp) * sideOffset;
-
-    win.moveTo(p0x, p0y);
-    win.quadraticCurveTo(c1x, c1y, p1x, p1y);
-    win.quadraticCurveTo(c2x, c2y, p0x, p0y);
-    shape.holes.push(win);
-  }
-
-  return shape;
-}
-
-function createStarRosetteShape(outerR, innerR, points, boreR = 0.24) {
-  const shape = new THREE.Shape();
-  const total = points * 2;
-  for (let i = 0; i <= total; i++) {
-    const theta = (i / total) * Math.PI * 2;
-    const r = i % 2 === 0 ? outerR : innerR;
-    const x = Math.cos(theta) * r;
-    const y = Math.sin(theta) * r;
-    if (i === 0) shape.moveTo(x, y);
-    else shape.lineTo(x, y);
-  }
-  const hole = new THREE.Path();
-  hole.absarc(0, 0, boreR, 0, Math.PI * 2, true);
-  shape.holes.push(hole);
-  return shape;
-}
-
-function createOctagonJaliDisc(outerR, holeR) {
-  const shape = new THREE.Shape();
-  for (let i = 0; i <= 8; i++) {
-    const theta = (i / 8) * Math.PI * 2 + Math.PI / 8;
-    const x = Math.cos(theta) * outerR;
-    const y = Math.sin(theta) * outerR;
-    if (i === 0) shape.moveTo(x, y);
-    else shape.lineTo(x, y);
-  }
-  if (holeR > 0) {
-    const hole = new THREE.Path();
-    hole.absarc(0, 0, holeR, 0, Math.PI * 2, true);
-    shape.holes.push(hole);
-  }
-  return shape;
-}
-
-function createCornerFiligreeShape(size = 0.95) {
-  const shape = new THREE.Shape();
-  shape.moveTo(0, 0);
-  shape.lineTo(size, 0);
-  shape.lineTo(size, size * 0.24);
-  shape.lineTo(size * 0.24, size * 0.24);
-  shape.lineTo(size * 0.24, size);
-  shape.lineTo(0, size);
-  shape.closePath();
-
-  const cut = new THREE.Path();
-  cut.absarc(size * 0.14, size * 0.14, size * 0.055, 0, Math.PI * 2, true);
-  shape.holes.push(cut);
-  return shape;
-}
-
-/**
- * Injects multi-tone luxury metallic + emerald groove gradient shading via onBeforeCompile.
- */
-function createEngravedPhysicalMaterial({
-  baseColor,
-  metalness,
-  roughness,
-  clearcoat,
-  opacity,
-  bumpMap,
-  roughnessMap,
-  scrollUniform,
-  variant = 'gold',
-  cacheKey,
-}) {
-  const mat = new THREE.MeshPhysicalMaterial({
-    color: baseColor,
-    metalness,
-    roughness,
-    clearcoat,
-    clearcoatRoughness: 0.12,
-    bumpMap,
-    bumpScale: 0.03,
-    roughnessMap,
-    envMapIntensity: variant === 'gold' ? 1.55 : 1.15,
-    transparent: true,
-    opacity,
-  });
-
-  mat.customProgramCacheKey = () => cacheKey;
-  mat.onBeforeCompile = (shader) => {
-    shader.uniforms.uGrooveTex = { value: bumpMap };
-    shader.uniforms.uScrollPhase = scrollUniform;
+function applyKineticRibbonShader(material, { waveUniform, variant, cacheKey }) {
+  material.customProgramCacheKey = () => cacheKey;
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.uWavePhase = waveUniform;
 
     shader.vertexShader = shader.vertexShader
       .replace(
         '#include <common>',
         `#include <common>
-        varying vec2 vGradUv;
-        varying vec3 vObjPos;`
+        uniform float uWavePhase;
+        varying vec2 vRibUv;`
       )
       .replace(
         '#include <uv_vertex>',
         `#include <uv_vertex>
-        vGradUv = uv;
-        vObjPos = position;`
-      );
-
-    const gradientLogic =
-      variant === 'gold'
-        ? `
-        float groove = texture2D(uGrooveTex, vGradUv).r;
-        float radial = clamp(length(vGradUv - vec2(0.5)) * 2.0, 0.0, 1.0);
-        float diag = 0.5 + 0.5 * sin(vObjPos.x * 1.45 + vObjPos.y * 1.1 + uScrollPhase);
-        vec3 champagne = vec3(0.961, 0.843, 0.498); // #F5D77F
-        vec3 antiqueGold = vec3(0.831, 0.686, 0.216); // #D4AF37
-        vec3 roseBronze = vec3(0.722, 0.490, 0.243); // #B87D3E
-        vec3 emeraldGroove = vec3(0.078, 0.290, 0.247); // #144A3F
-
-        vec3 metalGrad = mix(champagne, antiqueGold, diag);
-        metalGrad = mix(metalGrad, roseBronze, smoothstep(0.45, 1.0, radial) * 0.65);
-        diffuseColor.rgb = mix(emeraldGroove, metalGrad, smoothstep(0.18, 0.72, groove));`
-        : `
-        float groove = texture2D(uGrooveTex, vGradUv).r;
-        float radial = clamp(length(vGradUv - vec2(0.5)) * 2.0, 0.0, 1.0);
-        vec3 deepEmerald = vec3(0.031, 0.145, 0.118); // #08251E
-        vec3 royalTeal = vec3(0.078, 0.290, 0.247); // #144A3F
-        vec3 bronzeRim = vec3(0.722, 0.490, 0.243); // #B87D3E
-
-        vec3 discGrad = mix(royalTeal, deepEmerald, radial);
-        diffuseColor.rgb = mix(bronzeRim * 0.72, discGrad, smoothstep(0.16, 0.7, groove));`;
-
-    shader.fragmentShader = shader.fragmentShader
-      .replace(
-        '#include <common>',
-        `#include <common>
-        uniform sampler2D uGrooveTex;
-        uniform float uScrollPhase;
-        varying vec2 vGradUv;
-        varying vec3 vObjPos;`
+        vRibUv = uv;`
       )
       .replace(
-        '#include <color_fragment>',
-        `#include <color_fragment>
-        ${gradientLogic}`
+        '#include <begin_vertex>',
+        `#include <begin_vertex>
+        float wave = sin(uv.x * 1.45 + uWavePhase) * 0.11 + cos(uv.x * 0.7 - uWavePhase * 0.6) * 0.06;
+        transformed += objectNormal * wave;`
       );
-  };
 
-  return mat;
+    if (variant === 'dichroic') {
+      shader.fragmentShader = shader.fragmentShader
+        .replace(
+          '#include <common>',
+          `#include <common>
+          uniform float uWavePhase;
+          varying vec2 vRibUv;`
+        )
+        .replace(
+          '#include <color_fragment>',
+          `#include <color_fragment>
+          float fres = pow(1.0 - abs(dot(normalize(vNormal), vec3(0.0, 0.0, 1.0))), 1.5);
+          float shift = 0.5 + 0.5 * sin(vRibUv.x * 1.1 + uWavePhase * 0.7);
+          vec3 amber = vec3(0.961, 0.722, 0.255);      // #F5B841 glowing amber-gold
+          vec3 champagne = vec3(1.0, 0.886, 0.541);    // #FFE28A
+          vec3 dichroicTeal = vec3(0.141, 0.608, 0.510); // #249B82 dichroic edge
+          vec3 roseEdge = vec3(0.878, 0.608, 0.537);   // #E09B89
+          vec3 baseTone = mix(amber, champagne, shift);
+          diffuseColor.rgb = mix(baseTone, mix(dichroicTeal, roseEdge, shift), fres * 0.72);`
+        );
+    } else if (variant === 'foil') {
+      shader.fragmentShader = shader.fragmentShader
+        .replace(
+          '#include <common>',
+          `#include <common>
+          uniform float uWavePhase;
+          varying vec2 vRibUv;`
+        )
+        .replace(
+          '#include <color_fragment>',
+          `#include <color_fragment>
+          float glint = 0.5 + 0.5 * sin(vRibUv.x * 1.8 - uWavePhase * 0.9);
+          vec3 foilLight = vec3(1.0, 0.945, 0.722);   // #FFF1B8
+          vec3 foilGold = vec3(0.831, 0.686, 0.216);  // #D4AF37
+          vec3 foilBronze = vec3(0.722, 0.490, 0.243); // #B87D3E
+          diffuseColor.rgb = mix(foilGold, mix(foilLight, foilBronze, vRibUv.y), glint * 0.75);`
+        );
+    }
+  };
+  return material;
 }
 
-function ScrollCraftScene({ scrollProgressRef }) {
+function MaterialRibbonsScene({ scrollProgressRef }) {
   const { camera } = useThree();
   const smoothScrollRef = useRef(0);
-  const scrollUniform = useMemo(() => ({ value: 0 }), []);
+  const waveUniform = useMemo(() => ({ value: 0 }), []);
 
-  // Medallion A (Upper-Right Imperial Jali Lotus) + counter-rotating layers
-  const medARef = useRef();
-  const medALayer1Ref = useRef();
-  const medALayer2Ref = useRef();
+  const woodRibbonRef = useRef();
+  const acrylicRibbonRef = useRef();
+  const foilRibbonRef = useRef();
+  const shavingsGroupRef = useRef();
 
-  // Medallion B (Lower-Left Architectural Mughal Octagon) + counter-rotating layers
-  const medBRef = useRef();
-  const medBLayer1Ref = useRef();
-  const medBLayer2Ref = useRef();
-
-  // Medallion C (Deep Peripheral Celestial Halo) + Corner Filigree
-  const medCRef = useRef();
-  const cornerTopLeftRef = useRef();
-  const cornerBottomRightRef = useRef();
-
-  const { bumpMap, roughnessMap } = useMemo(() => createEngravedMaps(), []);
+  const { woodMap, woodAlphaMap } = useMemo(() => createWoodLatticeTextures(), []);
+  const acrylicEngravedBump = useMemo(() => createEngravedAcrylicTexture(), []);
 
   useEffect(() => {
     return () => {
-      bumpMap.dispose();
-      roughnessMap.dispose();
+      woodMap.dispose();
+      woodAlphaMap.dispose();
+      acrylicEngravedBump.dispose();
     };
-  }, [bumpMap, roughnessMap]);
+  }, [woodMap, woodAlphaMap, acrylicEngravedBump]);
 
   const geometries = useMemo(() => {
-    const bevelCfg = {
-      bevelEnabled: true,
-      bevelThickness: 0.016,
-      bevelSize: 0.013,
-      bevelSegments: 2,
-      curveSegments: 28,
-    };
+    // 1. Wood Lattice Ribbon: sweeping upper-left to lower-right edge to edge
+    const woodCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-8.4, 2.9, -2.8),
+      new THREE.Vector3(-3.8, 1.35, -3.5),
+      new THREE.Vector3(0.4, -0.35, -2.5),
+      new THREE.Vector3(4.2, -1.65, -3.1),
+      new THREE.Vector3(8.6, -2.4, -2.3),
+    ]);
+    const woodGeo = createTwistedRibbonGeometry(woodCurve, {
+      segments: 150,
+      halfWidth: 0.44,
+      halfThickness: 0.025,
+      twistTurns: 1.15,
+      repeatU: 9,
+    });
 
-    const backingDiscGeo = normalizePlanarUVs(
-      new THREE.ExtrudeGeometry(createScallopedDiscShape(1.68, 24, 0.055), {
-        depth: 0.06,
-        ...bevelCfg,
-      })
-    );
-    backingDiscGeo.center();
+    // 2. Translucent Amber-Dichroic Acrylic Ribbon: sweeping lower-left to upper-right
+    const acrylicCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-8.5, -2.5, -2.2),
+      new THREE.Vector3(-3.5, -1.45, -1.7),
+      new THREE.Vector3(0.6, 0.55, -3.1),
+      new THREE.Vector3(4.5, 1.85, -2.1),
+      new THREE.Vector3(8.5, 2.85, -2.9),
+    ]);
+    const acrylicGeo = createTwistedRibbonGeometry(acrylicCurve, {
+      segments: 150,
+      halfWidth: 0.38,
+      halfThickness: 0.022,
+      twistTurns: -1.35,
+      repeatU: 7,
+    });
 
-    const jaliRingGeo = normalizePlanarUVs(
-      new THREE.ExtrudeGeometry(createJaliFretworkRing(1.56, 0.78, 16, 0.14), {
-        depth: 0.075,
-        ...bevelCfg,
-      })
-    );
-    jaliRingGeo.center();
+    // 3. Polished Metallic Gold Foil Ribbon: graceful peripheral S-sweep
+    const foilCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-8.2, 0.7, -3.9),
+      new THREE.Vector3(-3.6, 2.3, -2.9),
+      new THREE.Vector3(1.2, -2.1, -3.6),
+      new THREE.Vector3(5.2, -0.4, -1.9),
+      new THREE.Vector3(8.4, 1.35, -2.7),
+    ]);
+    const foilGeo = createTwistedRibbonGeometry(foilCurve, {
+      segments: 150,
+      halfWidth: 0.24,
+      halfThickness: 0.014,
+      twistTurns: 1.85,
+      repeatU: 6,
+    });
 
-    const innerRosetteGeo = normalizePlanarUVs(
-      new THREE.ExtrudeGeometry(createStarRosetteShape(0.86, 0.54, 12, 0.22), {
-        depth: 0.065,
-        ...bevelCfg,
-      })
-    );
-    innerRosetteGeo.center();
+    // Floating wood/gold shaving curls
+    const curlGeo = new THREE.TorusGeometry(0.16, 0.026, 8, 22, Math.PI * 1.35);
 
-    const octagonDiscGeo = normalizePlanarUVs(
-      new THREE.ExtrudeGeometry(createOctagonJaliDisc(1.56, 0), {
-        depth: 0.065,
-        ...bevelCfg,
-      })
-    );
-    octagonDiscGeo.center();
-
-    const octagonLatticeGeo = normalizePlanarUVs(
-      new THREE.ExtrudeGeometry(createJaliFretworkRing(1.42, 0.72, 12, 0.12), {
-        depth: 0.07,
-        ...bevelCfg,
-      })
-    );
-    octagonLatticeGeo.center();
-
-    const cornerGeo = normalizePlanarUVs(
-      new THREE.ExtrudeGeometry(createCornerFiligreeShape(0.95), {
-        depth: 0.055,
-        ...bevelCfg,
-      })
-    );
-    cornerGeo.center();
-
-    return {
-      backingDiscGeo,
-      jaliRingGeo,
-      innerRosetteGeo,
-      octagonDiscGeo,
-      octagonLatticeGeo,
-      cornerGeo,
-    };
+    return { woodGeo, acrylicGeo, foilGeo, curlGeo };
   }, []);
 
   useEffect(() => {
@@ -460,193 +367,225 @@ function ScrollCraftScene({ scrollProgressRef }) {
     };
   }, [geometries]);
 
-  const { goldMat, antiqueGoldMat, emeraldMat } = useMemo(() => {
-    const gold = createEngravedPhysicalMaterial({
-      baseColor: '#FFFFFF',
-      metalness: 0.9,
-      roughness: 0.18,
+  const { woodMat, acrylicMat, foilMat, curlGoldMat, curlWoodMat } = useMemo(() => {
+    const wood = applyKineticRibbonShader(
+      new THREE.MeshPhysicalMaterial({
+        map: woodMap,
+        alphaMap: woodAlphaMap,
+        alphaTest: 0.42,
+        bumpMap: woodAlphaMap,
+        bumpScale: 0.025,
+        roughness: 0.62,
+        metalness: 0.08,
+        clearcoat: 0.25,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.78,
+      }),
+      { waveUniform, variant: 'wood', cacheKey: 'artify-ribbon-wood-v1' }
+    );
+
+    const acrylic = applyKineticRibbonShader(
+      new THREE.MeshPhysicalMaterial({
+        color: '#FFFFFF',
+        bumpMap: acrylicEngravedBump,
+        bumpScale: 0.024,
+        roughness: 0.14,
+        metalness: 0.22,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.06,
+        envMapIntensity: 1.75,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.44,
+      }),
+      { waveUniform, variant: 'dichroic', cacheKey: 'artify-ribbon-dichroic-v1' }
+    );
+
+    const foil = applyKineticRibbonShader(
+      new THREE.MeshPhysicalMaterial({
+        color: '#FFFFFF',
+        metalness: 0.96,
+        roughness: 0.09,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.05,
+        envMapIntensity: 1.85,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.5,
+      }),
+      { waveUniform, variant: 'foil', cacheKey: 'artify-ribbon-foil-v1' }
+    );
+
+    const curlGold = new THREE.MeshPhysicalMaterial({
+      color: '#E6C775',
+      metalness: 0.94,
+      roughness: 0.14,
       clearcoat: 0.85,
-      opacity: 0.42,
-      bumpMap,
-      roughnessMap,
-      scrollUniform,
-      variant: 'gold',
-      cacheKey: 'artify-engraved-gold-v1',
+      transparent: true,
+      opacity: 0.62,
     });
 
-    const antiqueGold = createEngravedPhysicalMaterial({
-      baseColor: '#FFFFFF',
-      metalness: 0.88,
-      roughness: 0.22,
-      clearcoat: 0.75,
-      opacity: 0.44,
-      bumpMap,
-      roughnessMap,
-      scrollUniform,
-      variant: 'gold',
-      cacheKey: 'artify-engraved-gold-v1',
+    const curlWood = new THREE.MeshStandardMaterial({
+      color: '#73482B',
+      roughness: 0.68,
+      metalness: 0.05,
+      transparent: true,
+      opacity: 0.72,
     });
 
-    const emerald = createEngravedPhysicalMaterial({
-      baseColor: '#FFFFFF',
-      metalness: 0.28,
-      roughness: 0.42,
-      clearcoat: 0.48,
-      opacity: 0.78,
-      bumpMap,
-      roughnessMap,
-      scrollUniform,
-      variant: 'emerald',
-      cacheKey: 'artify-engraved-emerald-v1',
-    });
-
-    return { goldMat: gold, antiqueGoldMat: antiqueGold, emeraldMat: emerald };
-  }, [bumpMap, roughnessMap, scrollUniform]);
+    return {
+      woodMat: wood,
+      acrylicMat: acrylic,
+      foilMat: foil,
+      curlGoldMat: curlGold,
+      curlWoodMat: curlWood,
+    };
+  }, [woodMap, woodAlphaMap, acrylicEngravedBump, waveUniform]);
 
   useEffect(() => {
     return () => {
-      goldMat.dispose();
-      antiqueGoldMat.dispose();
-      emeraldMat.dispose();
+      woodMat.dispose();
+      acrylicMat.dispose();
+      foilMat.dispose();
+      curlGoldMat.dispose();
+      curlWoodMat.dispose();
     };
-  }, [goldMat, antiqueGoldMat, emeraldMat]);
+  }, [woodMat, acrylicMat, foilMat, curlGoldMat, curlWoodMat]);
+
+  // Deterministic floating curls & shavings transforms
+  const shavings = useMemo(() => {
+    return Array.from({ length: 20 }, (_, i) => {
+      const seed = (i + 1) * 1.6180339;
+      const x = ((Math.sin(seed * 7.3) + 1) * 0.5 - 0.5) * 13.5;
+      const y = ((Math.cos(seed * 5.1) + 1) * 0.5 - 0.5) * 7.5;
+      const z = -1.6 - ((Math.sin(seed * 3.7) + 1) * 0.5) * 3.2;
+      const scale = 0.55 + ((Math.cos(seed * 9.2) + 1) * 0.5) * 0.85;
+      const speed = 0.25 + (i % 5) * 0.09;
+      return {
+        id: i,
+        pos: [x, y, z],
+        rot: [seed, seed * 0.7, seed * 1.3],
+        scale,
+        speed,
+        isGold: i % 3 !== 0,
+      };
+    });
+  }, []);
 
   useFrame((state, delta) => {
     const t = state.clock.getElapsedTime();
     const target = scrollProgressRef.current;
-    const smoothFactor = Math.min(1, delta * 5.2);
+    const smoothFactor = Math.min(1, delta * 5.0);
     smoothScrollRef.current = THREE.MathUtils.lerp(smoothScrollRef.current, target, smoothFactor);
     const s = smoothScrollRef.current;
 
-    // Update shader gradient phase so metallic shimmer sweeps across engraved relief on scroll
-    scrollUniform.value = s * Math.PI * 2.2 + t * 0.22;
+    // Drive wave undulation along all ribbons (scroll + fluid idle drift)
+    waveUniform.value = s * Math.PI * 3.2 + t * 0.55;
 
-    // Subtle camera tilt & depth breath with scroll
-    camera.position.y = THREE.MathUtils.lerp(0.18, -0.42, s);
-    camera.position.z = 7.7 - Math.sin(s * Math.PI) * 0.5;
-    camera.rotation.x = THREE.MathUtils.lerp(-0.018, 0.042, s);
+    // Smooth camera depth & gentle tilt on scroll
+    camera.position.z = 8.1 - Math.sin(s * Math.PI) * 1.05;
+    camera.position.y = THREE.MathUtils.lerp(0.22, -0.45, s);
+    camera.rotation.x = THREE.MathUtils.lerp(-0.02, 0.045, s);
 
-    // Medallion A: Upper-right peripheral Imperial Jali Lotus
-    if (medARef.current) {
-      medARef.current.position.y = 1.35 - s * 2.7 + Math.sin(t * 0.34) * 0.07;
-      medARef.current.position.z = -2.5 + s * 0.65;
-      medARef.current.rotation.y = -0.38 + s * 0.82 + Math.cos(t * 0.26) * 0.05;
-      medARef.current.rotation.x = 0.22 + s * 0.42;
-    }
-    if (medALayer1Ref.current) {
-      medALayer1Ref.current.rotation.z = s * Math.PI * 0.85 + t * 0.05;
-    }
-    if (medALayer2Ref.current) {
-      medALayer2Ref.current.rotation.z = -s * Math.PI * 1.15 - t * 0.07;
+    if (woodRibbonRef.current) {
+      woodRibbonRef.current.position.y = 0.3 - s * 1.4 + Math.sin(t * 0.28) * 0.09;
+      woodRibbonRef.current.rotation.x = s * 0.42 + Math.sin(t * 0.22) * 0.04;
+      woodRibbonRef.current.rotation.y = -0.12 + s * 0.38;
+      woodRibbonRef.current.rotation.z = s * 0.16 + Math.cos(t * 0.2) * 0.025;
     }
 
-    // Medallion B: Lower-left peripheral Mughal Octagon
-    if (medBRef.current) {
-      medBRef.current.position.y = -1.42 + s * 3.0 + Math.cos(t * 0.3) * 0.07;
-      medBRef.current.position.z = -2.55 - s * 0.35;
-      medBRef.current.rotation.y = 0.42 - s * 0.85;
-      medBRef.current.rotation.x = -0.18 + s * 0.52;
-    }
-    if (medBLayer1Ref.current) {
-      medBLayer1Ref.current.rotation.z = -s * Math.PI * 0.72 - t * 0.04;
-    }
-    if (medBLayer2Ref.current) {
-      medBLayer2Ref.current.rotation.z = s * Math.PI * 1.05 + t * 0.06;
+    if (acrylicRibbonRef.current) {
+      acrylicRibbonRef.current.position.y = -0.2 + s * 1.55 + Math.cos(t * 0.32) * 0.09;
+      acrylicRibbonRef.current.rotation.x = -s * 0.46 + Math.cos(t * 0.24) * 0.04;
+      acrylicRibbonRef.current.rotation.y = 0.14 - s * 0.42;
+      acrylicRibbonRef.current.rotation.z = -s * 0.18;
     }
 
-    // Medallion C: Deep mid-page Celestial Arabesque Halo
-    if (medCRef.current) {
-      medCRef.current.position.y = 2.6 - s * 4.9 + Math.sin(t * 0.28) * 0.06;
-      medCRef.current.rotation.z = s * Math.PI * 0.65 + t * 0.04;
-      medCRef.current.rotation.y = -0.25 + s * 0.55;
+    if (foilRibbonRef.current) {
+      foilRibbonRef.current.position.y = 0.1 - s * 0.95 + Math.sin(t * 0.36) * 0.08;
+      foilRibbonRef.current.rotation.x = s * 0.58;
+      foilRibbonRef.current.rotation.y = s * 0.32 + Math.sin(t * 0.25) * 0.05;
+      foilRibbonRef.current.rotation.z = -0.08 + s * 0.24;
     }
 
-    // Engraved Corner Jali Filigree Fragments
-    if (cornerTopLeftRef.current) {
-      cornerTopLeftRef.current.position.y = 2.35 - s * 2.1 + Math.sin(t * 0.4) * 0.05;
-      cornerTopLeftRef.current.rotation.z = Math.PI + s * 0.45;
-      cornerTopLeftRef.current.rotation.y = 0.32 - s * 0.5;
-    }
-    if (cornerBottomRightRef.current) {
-      cornerBottomRightRef.current.position.y = -2.3 + s * 2.2 + Math.cos(t * 0.36) * 0.05;
-      cornerBottomRightRef.current.rotation.z = s * 0.45;
-      cornerBottomRightRef.current.rotation.y = -0.32 + s * 0.5;
+    if (shavingsGroupRef.current) {
+      shavingsGroupRef.current.position.y = -s * 1.8;
+      shavingsGroupRef.current.children.forEach((child, idx) => {
+        const item = shavings[idx];
+        if (!item) return;
+        child.rotation.x = item.rot[0] + t * item.speed + s * 2.2;
+        child.rotation.y = item.rot[1] + t * item.speed * 0.8 - s * 1.6;
+        child.position.y = item.pos[1] + Math.sin(t * 0.45 + idx) * 0.14;
+      });
     }
   });
 
   return (
     <>
-      <ambientLight intensity={0.36} />
-      <directionalLight position={[5.5, 6.5, 5.5]} intensity={1.95} color="#FFF3D1" />
-      <pointLight position={[-5.5, -2.5, 3.5]} intensity={1.35} color="#175E50" />
-      <pointLight position={[4.0, -3.5, 2.5]} intensity={1.45} color="#D4AF37" />
-      <pointLight position={[0, 4.0, -4.0]} intensity={1.2} color="#B87D3E" />
+      <ambientLight intensity={0.4} />
+      <directionalLight position={[5.5, 6.5, 6.0]} intensity={2.0} color="#FFF3D1" />
+      <pointLight position={[-5.5, -3.0, 3.5]} intensity={1.4} color="#249B82" />
+      <pointLight position={[4.5, -2.5, 2.5]} intensity={1.6} color="#F5B841" />
+      <pointLight position={[0, 4.5, -4.0]} intensity={1.25} color="#D4AF37" />
 
       <Environment resolution={128}>
         <Lightformer
           form="rect"
-          intensity={3.4}
+          intensity={3.6}
           color="#FFF3D1"
-          scale={[8, 2.2, 1]}
-          position={[3.5, 4, 4]}
-          rotation={[-0.4, 0.4, 0]}
+          scale={[9, 2.2, 1]}
+          position={[3, 4.5, 4]}
+          rotation={[-0.45, 0.35, 0]}
         />
         <Lightformer
           form="rect"
           intensity={2.4}
-          color="#D4AF37"
+          color="#F5B841"
           scale={[7, 1.8, 1]}
           position={[-4.5, -2, 3.5]}
           rotation={[0, -0.6, 0]}
         />
         <Lightformer
           form="rect"
-          intensity={2.0}
-          color="#1D6B5B"
-          scale={[9, 2.5, 1]}
+          intensity={2.2}
+          color="#1D7A67"
+          scale={[9, 2.2, 1]}
           position={[0, -4.5, 2]}
           rotation={[Math.PI / 2.4, 0, 0]}
         />
       </Environment>
 
-      {/* HERO MEDALLION A: Upper-Right 3-Layer Imperial Jali Lotus */}
-      <group ref={medARef} position={[4.6, 1.35, -2.5]} scale={1.06}>
-        {/* Layer 0: Satin-Emerald Laser-Engraved Backing Disc */}
-        <mesh geometry={geometries.backingDiscGeo} material={emeraldMat} position={[0, 0, -0.14]} />
-        {/* Layer 1: Raised Pierced 16-Petal Antique-Gold Jali Fretwork */}
-        <mesh ref={medALayer1Ref} geometry={geometries.jaliRingGeo} material={goldMat} position={[0, 0, 0]} />
-        {/* Layer 2: Brushed Champagne-Gold Engraved Inner Rosette */}
-        <mesh ref={medALayer2Ref} geometry={geometries.innerRosetteGeo} material={antiqueGoldMat} position={[0, 0, 0.13]} />
+      {/* Ribbon 1: Ornate Laser-Cut Openwork Wood Lattice */}
+      <mesh ref={woodRibbonRef} geometry={geometries.woodGeo} material={woodMat} />
+
+      {/* Ribbon 2: Translucent Glowing Amber-Gold & Dichroic Engraved Acrylic */}
+      <mesh ref={acrylicRibbonRef} geometry={geometries.acrylicGeo} material={acrylicMat} />
+
+      {/* Ribbon 3: Polished Twisting Metallic Gold Foil */}
+      <mesh ref={foilRibbonRef} geometry={geometries.foilGeo} material={foilMat} />
+
+      {/* Floating Tumbling Golden Curls & Wood Shavings */}
+      <group ref={shavingsGroupRef}>
+        {shavings.map((item) => (
+          <mesh
+            key={item.id}
+            geometry={geometries.curlGeo}
+            material={item.isGold ? curlGoldMat : curlWoodMat}
+            position={item.pos}
+            rotation={item.rot}
+            scale={item.scale}
+          />
+        ))}
       </group>
 
-      {/* HERO MEDALLION B: Lower-Left 3-Layer Architectural Mughal Octagon */}
-      <group ref={medBRef} position={[-4.15, -1.42, -2.55]} scale={1.05}>
-        <mesh geometry={geometries.octagonDiscGeo} material={emeraldMat} position={[0, 0, -0.13]} />
-        <mesh ref={medBLayer1Ref} geometry={geometries.octagonLatticeGeo} material={goldMat} position={[0, 0, 0]} />
-        <mesh ref={medBLayer2Ref} geometry={geometries.innerRosetteGeo} material={antiqueGoldMat} position={[0, 0, 0.12]} />
-      </group>
-
-      {/* HERO MEDALLION C: Deep Peripheral Celestial Arabesque Halo */}
-      <group ref={medCRef} position={[3.6, 2.6, -4.1]} scale={0.95}>
-        <mesh geometry={geometries.jaliRingGeo} material={antiqueGoldMat} position={[0, 0, 0]} />
-        <mesh geometry={geometries.innerRosetteGeo} material={emeraldMat} position={[0, 0, -0.1]} />
-      </group>
-
-      {/* Engraved Corner Jali Filigree Fragments */}
-      <group ref={cornerTopLeftRef} position={[-4.3, 2.35, -3.5]} scale={0.85}>
-        <mesh geometry={geometries.cornerGeo} material={goldMat} />
-      </group>
-      <group ref={cornerBottomRightRef} position={[4.2, -2.3, -3.3]} scale={0.85}>
-        <mesh geometry={geometries.cornerGeo} material={antiqueGoldMat} />
-      </group>
-
-      {/* Fine Gold Dust Motes */}
+      {/* Fine Craft Dust Motes */}
       <Sparkles
-        count={46}
+        count={48}
         scale={[15, 11, 5]}
         size={1.3}
-        speed={0.16}
-        opacity={0.26}
+        speed={0.18}
+        opacity={0.28}
         color="#F5D77F"
       />
     </>
@@ -695,10 +634,10 @@ export default function ScrollBackground3D() {
       className="fixed inset-0 z-0 pointer-events-none overflow-hidden"
       style={{
         background: [
-          'radial-gradient(circle at 22% 16%, rgba(212, 175, 55, 0.14) 0%, transparent 45%)',
+          'radial-gradient(circle at 20% 18%, rgba(212, 175, 55, 0.14) 0%, transparent 45%)',
           'radial-gradient(circle at 82% 24%, rgba(243, 210, 122, 0.08) 0%, transparent 42%)',
-          'radial-gradient(circle at 75% 78%, rgba(19, 61, 53, 0.55) 0%, transparent 52%)',
-          'radial-gradient(circle at 50% 48%, rgba(4, 19, 16, 0.32) 0%, transparent 62%)',
+          'radial-gradient(circle at 74% 76%, rgba(19, 61, 53, 0.55) 0%, transparent 52%)',
+          'radial-gradient(circle at 50% 46%, rgba(4, 19, 16, 0.44) 0%, transparent 66%)',
           'linear-gradient(145deg, #041310 0%, #0B2B26 42%, #133D35 72%, #041310 100%)',
         ].join(', '),
       }}
@@ -706,7 +645,7 @@ export default function ScrollBackground3D() {
       <BgCanvasBoundary>
         <Canvas
           dpr={[1, 1.5]}
-          camera={{ position: [0, 0.18, 7.7], fov: 42 }}
+          camera={{ position: [0, 0.22, 8.1], fov: 42 }}
           gl={{
             antialias: true,
             alpha: true,
@@ -716,10 +655,18 @@ export default function ScrollBackground3D() {
           }}
         >
           <Suspense fallback={null}>
-            <ScrollCraftScene scrollProgressRef={scrollProgressRef} />
+            <MaterialRibbonsScene scrollProgressRef={scrollProgressRef} />
           </Suspense>
         </Canvas>
       </BgCanvasBoundary>
+      {/* Soft center vignette preserves text legibility where ribbons cross behind typography */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(ellipse 68% 58% at 50% 48%, rgba(4, 19, 16, 0.52) 0%, rgba(4, 19, 16, 0.22) 60%, transparent 100%)',
+        }}
+      />
     </div>
   );
 }

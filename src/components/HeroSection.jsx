@@ -44,7 +44,7 @@ export default function HeroSection() {
               href="#name-studio"
               className="group inline-flex items-center gap-2.5 px-7 py-3.5 sm:py-4 rounded-full bg-gradient-to-r from-[#D4AF37] via-[#E6C775] to-[#C5A059] text-[#0D1F1A] font-semibold text-sm sm:text-base shadow-gold-glow hover:brightness-110 transition-all duration-300"
             >
-              Design Yours in Name Studio
+              Explore Name Studio
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </a>
 
@@ -52,7 +52,7 @@ export default function HeroSection() {
               href="#gallery"
               className="inline-flex items-center gap-2 px-7 py-3.5 sm:py-4 rounded-full bg-[#153029]/80 backdrop-blur-md border border-[#26493F] hover:border-[#D4AF37]/60 text-[#F7F3EB] font-medium text-sm sm:text-base transition-all"
             >
-              Explore Collections
+              Browse Catalog
             </a>
           </div>
 
