@@ -586,13 +586,13 @@ function TiltGalleryCard({ item, onCustomizeInStudio, onAddGalleryItem }) {
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
-      className="group relative rounded-3xl bg-[#153029]/75 border border-[#26493F] hover:border-[#D4AF37]/60 p-5 sm:p-6 flex flex-col justify-between transition-colors duration-300 shadow-atelier"
+      className="group relative rounded-3xl bg-[#0F1816]/50 backdrop-blur-md border border-white/10 hover:border-[#D4AF37]/35 p-5 sm:p-6 flex flex-col justify-between transition-colors duration-300 shadow-atelier"
     >
       {/* Artwork Stage */}
       <div>
         <div
           style={{ transform: 'translateZ(20px)' }}
-          className="relative h-48 rounded-2xl bg-gradient-to-br from-[#0E241E] to-[#081411] border border-[#26493F]/80 overflow-hidden flex items-center justify-center p-4 mb-5"
+          className="relative h-48 rounded-2xl bg-gradient-to-br from-[#0F1816]/85 to-[#090F0E]/90 border border-white/10 overflow-hidden flex items-center justify-center p-4 mb-5"
         >
           <div
             aria-hidden="true"
@@ -601,13 +601,13 @@ function TiltGalleryCard({ item, onCustomizeInStudio, onAddGalleryItem }) {
           <div className="w-full h-full transform group-hover:scale-105 transition-transform duration-500">
             <MotifArtwork item={item} />
           </div>
-          <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#0D1F1A]/85 border border-[#26493F] text-[10px] font-medium text-[#E6C775]">
+          <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#0B1110]/70 backdrop-blur-md border border-white/15 text-[10px] font-medium text-[#E5C158]">
             {item.dimensions}
           </span>
         </div>
 
         <div className="flex items-start justify-between gap-3 mb-2">
-          <h3 className="font-serif text-xl text-[#F7F3EB] group-hover:text-[#E6C775] transition-colors">
+          <h3 className="font-serif text-xl text-[#F8F6F0] group-hover:text-[#E5C158] transition-colors">
             {item.title}
           </h3>
           <span className="font-serif text-lg font-semibold text-[#D4AF37] shrink-0">
@@ -615,13 +615,13 @@ function TiltGalleryCard({ item, onCustomizeInStudio, onAddGalleryItem }) {
           </span>
         </div>
 
-        <p className="text-xs sm:text-sm text-[#9EB3AC] leading-relaxed mb-4">
+        <p className="text-xs sm:text-sm text-[#C8CEC9] leading-relaxed mb-4">
           {item.subtitle}
         </p>
       </div>
 
-      <div className="space-y-4 pt-3 border-t border-[#26493F]/70">
-        <div className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#9EB3AC]">
+      <div className="space-y-4 pt-3 border-t border-white/10">
+        <div className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#949E98]">
           <Layers className="w-3.5 h-3.5 text-[#D4AF37]" />
           <span>{item.material}</span>
         </div>
@@ -630,7 +630,7 @@ function TiltGalleryCard({ item, onCustomizeInStudio, onAddGalleryItem }) {
           <button
             type="button"
             onClick={() => onCustomizeInStudio(item.preset)}
-            className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#0D1F1A] border border-[#26493F] hover:border-[#D4AF37] text-[#F7F3EB] text-xs font-medium transition-all"
+            className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.12] hover:border-[#D4AF37]/45 text-[#F8F6F0] text-xs font-medium transition-all"
           >
             <Sliders className="w-3.5 h-3.5 text-[#D4AF37]" />
             Customize
@@ -639,7 +639,7 @@ function TiltGalleryCard({ item, onCustomizeInStudio, onAddGalleryItem }) {
           <button
             type="button"
             onClick={() => onAddGalleryItem(item)}
-            className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#C5A059] text-[#0D1F1A] text-xs font-bold hover:brightness-110 transition-all"
+            className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#C5A059] text-[#0B1110] text-xs font-bold hover:brightness-110 transition-all"
           >
             <ShoppingBag className="w-3.5 h-3.5" />
             Add Piece
@@ -674,7 +674,7 @@ export default function GallerySection({
   return (
     <section
       id="gallery"
-      className="relative py-20 sm:py-28 border-t border-[#26493F]/50 bg-[#0B1B16]/55"
+      className="relative py-20 sm:py-28 border-t border-white/10 bg-[#0F1615]/35 backdrop-blur-[2px]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
@@ -683,11 +683,11 @@ export default function GallerySection({
             <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#D4AF37] mb-3">
               3D CURATED COLLECTIONS
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#F7F3EB] tracking-tight">
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#F8F6F0] tracking-tight">
               Architectural Wall Art &amp; Signage
             </h2>
           </div>
-          <p className="text-sm sm:text-base text-[#9EB3AC] max-w-md">
+          <p className="text-sm sm:text-base text-[#C8CEC9] max-w-md">
             Hover to inspect the 3D relief angle, or load any silhouette straight into Name Studio
             to personalize the typography and mirror finish.
           </p>
@@ -709,8 +709,8 @@ export default function GallerySection({
                 }}
                 className={`whitespace-nowrap px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium border transition-all ${
                   active
-                    ? 'bg-[#D4AF37] text-[#0D1F1A] border-[#E6C775] font-semibold shadow-gold-glow'
-                    : 'bg-[#153029]/70 text-[#9EB3AC] border-[#26493F] hover:text-[#F7F3EB] hover:border-[#C5A059]/60'
+                    ? 'bg-[#D4AF37] text-[#0B1110] border-[#E5C158] font-semibold shadow-gold-glow'
+                    : 'bg-white/[0.04] hover:bg-white/[0.08] text-[#C8CEC9] border-white/[0.12] hover:text-[#F8F6F0] hover:border-[#D4AF37]/40'
                 }`}
               >
                 {category}
@@ -725,10 +725,10 @@ export default function GallerySection({
             <button
               type="button"
               onClick={() => onChangeSubcategory(null)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-medium border ${
+              className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all ${
                 !activeSubcategory
-                  ? 'bg-[#F7F3EB] text-[#0D1F1A] border-[#F7F3EB]'
-                  : 'bg-[#0D1F1A]/75 text-[#9EB3AC] border-[#26493F] hover:text-[#F7F3EB] hover:border-[#D4AF37]/50'
+                  ? 'bg-[#F5F3EE] text-[#0B1110] border-[#F5F3EE] font-semibold'
+                  : 'bg-white/[0.04] hover:bg-white/[0.08] text-[#C8CEC9] border-white/[0.12] hover:text-[#F8F6F0] hover:border-[#D4AF37]/40'
               }`}
             >
               {subConfig.allLabel}
@@ -740,10 +740,10 @@ export default function GallerySection({
                   key={sub.slug}
                   type="button"
                   onClick={() => onChangeSubcategory(sub.slug)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium border ${
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all ${
                     selected
-                      ? 'bg-[#F7F3EB] text-[#0D1F1A] border-[#F7F3EB] font-semibold'
-                      : 'bg-[#0D1F1A]/75 text-[#9EB3AC] border-[#26493F] hover:text-[#F7F3EB] hover:border-[#D4AF37]/50'
+                      ? 'bg-[#F5F3EE] text-[#0B1110] border-[#F5F3EE] font-semibold'
+                      : 'bg-white/[0.04] hover:bg-white/[0.08] text-[#C8CEC9] border-white/[0.12] hover:text-[#F8F6F0] hover:border-[#D4AF37]/40'
                   }`}
                 >
                   {sub.label}

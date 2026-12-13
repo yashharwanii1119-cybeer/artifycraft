@@ -256,12 +256,12 @@ function applyKineticRibbonShader(material, { waveUniform, variant, cacheKey }) 
           `#include <color_fragment>
           float fres = pow(1.0 - abs(dot(normalize(vNormal), vec3(0.0, 0.0, 1.0))), 1.5);
           float shift = 0.5 + 0.5 * sin(vRibUv.x * 1.1 + uWavePhase * 0.7);
-          vec3 amber = vec3(0.961, 0.722, 0.255);      // #F5B841 glowing amber-gold
-          vec3 champagne = vec3(1.0, 0.886, 0.541);    // #FFE28A
-          vec3 dichroicTeal = vec3(0.141, 0.608, 0.510); // #249B82 dichroic edge
-          vec3 roseEdge = vec3(0.878, 0.608, 0.537);   // #E09B89
+          vec3 amber = vec3(0.941, 0.753, 0.345);      // soft glowing amber-gold
+          vec3 champagne = vec3(0.980, 0.902, 0.647);  // warm champagne pearl
+          vec3 dichroicSage = vec3(0.220, 0.490, 0.431); // subtle sage-pearl undertone
+          vec3 roseEdge = vec3(0.878, 0.651, 0.576);   // warm rose-bronze
           vec3 baseTone = mix(amber, champagne, shift);
-          diffuseColor.rgb = mix(baseTone, mix(dichroicTeal, roseEdge, shift), fres * 0.72);`
+          diffuseColor.rgb = mix(baseTone, mix(dichroicSage, roseEdge, shift), fres * 0.58);`
         );
     } else if (variant === 'foil') {
       shader.fragmentShader = shader.fragmentShader
@@ -523,33 +523,33 @@ function MaterialRibbonsScene({ scrollProgressRef }) {
 
   return (
     <>
-      <ambientLight intensity={0.4} />
-      <directionalLight position={[5.5, 6.5, 6.0]} intensity={2.0} color="#FFF3D1" />
-      <pointLight position={[-5.5, -3.0, 3.5]} intensity={1.4} color="#249B82" />
-      <pointLight position={[4.5, -2.5, 2.5]} intensity={1.6} color="#F5B841" />
-      <pointLight position={[0, 4.5, -4.0]} intensity={1.25} color="#D4AF37" />
+      <ambientLight intensity={0.44} />
+      <directionalLight position={[5.5, 6.5, 6.0]} intensity={1.85} color="#FFF5DC" />
+      <pointLight position={[-5.5, -3.0, 3.5]} intensity={0.75} color="#2B6B5E" />
+      <pointLight position={[4.5, -2.5, 2.5]} intensity={1.35} color="#E5C158" />
+      <pointLight position={[0, 4.5, -4.0]} intensity={1.15} color="#D4AF37" />
 
       <Environment resolution={128}>
         <Lightformer
           form="rect"
-          intensity={3.6}
-          color="#FFF3D1"
+          intensity={3.2}
+          color="#FFF5DC"
           scale={[9, 2.2, 1]}
           position={[3, 4.5, 4]}
           rotation={[-0.45, 0.35, 0]}
         />
         <Lightformer
           form="rect"
-          intensity={2.4}
-          color="#F5B841"
+          intensity={2.0}
+          color="#E5C158"
           scale={[7, 1.8, 1]}
           position={[-4.5, -2, 3.5]}
           rotation={[0, -0.6, 0]}
         />
         <Lightformer
           form="rect"
-          intensity={2.2}
-          color="#1D7A67"
+          intensity={1.1}
+          color="#3A6E63"
           scale={[9, 2.2, 1]}
           position={[0, -4.5, 2]}
           rotation={[Math.PI / 2.4, 0, 0]}
@@ -634,11 +634,11 @@ export default function ScrollBackground3D() {
       className="fixed inset-0 z-0 pointer-events-none overflow-hidden"
       style={{
         background: [
-          'radial-gradient(circle at 20% 18%, rgba(212, 175, 55, 0.14) 0%, transparent 45%)',
-          'radial-gradient(circle at 82% 24%, rgba(243, 210, 122, 0.08) 0%, transparent 42%)',
-          'radial-gradient(circle at 74% 76%, rgba(19, 61, 53, 0.55) 0%, transparent 52%)',
-          'radial-gradient(circle at 50% 46%, rgba(4, 19, 16, 0.44) 0%, transparent 66%)',
-          'linear-gradient(145deg, #041310 0%, #0B2B26 42%, #133D35 72%, #041310 100%)',
+          'radial-gradient(circle at 20% 18%, rgba(212, 175, 55, 0.11) 0%, transparent 46%)',
+          'radial-gradient(circle at 82% 24%, rgba(243, 210, 122, 0.06) 0%, transparent 44%)',
+          'radial-gradient(circle at 28% 72%, rgba(16, 51, 45, 0.22) 0%, transparent 55%)',
+          'radial-gradient(circle at 74% 78%, rgba(20, 62, 54, 0.16) 0%, transparent 56%)',
+          'linear-gradient(155deg, #0B1110 0%, #0F1615 48%, #121B19 78%, #0B1110 100%)',
         ].join(', '),
       }}
     >
@@ -651,7 +651,7 @@ export default function ScrollBackground3D() {
             alpha: true,
             powerPreference: 'high-performance',
             toneMapping: THREE.ACESFilmicToneMapping,
-            toneMappingExposure: 1.08,
+            toneMappingExposure: 1.04,
           }}
         >
           <Suspense fallback={null}>
@@ -664,7 +664,7 @@ export default function ScrollBackground3D() {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            'radial-gradient(ellipse 68% 58% at 50% 48%, rgba(4, 19, 16, 0.52) 0%, rgba(4, 19, 16, 0.22) 60%, transparent 100%)',
+            'radial-gradient(ellipse 68% 58% at 50% 48%, rgba(11, 17, 16, 0.50) 0%, rgba(11, 17, 16, 0.18) 60%, transparent 100%)',
         }}
       />
     </div>

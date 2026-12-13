@@ -4,25 +4,25 @@
 
 @layer base {
   html {
-    background-color: #0D1F1A;
-    color: #F7F3EB;
+    background-color: #0B1110;
+    color: #F8F6F0;
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   }
 
-  /* Custom subtle dark-emerald scrollbar */
+  /* Custom subtle obsidian-gold scrollbar */
   ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
   }
   ::-webkit-scrollbar-track {
-    background: #0D1F1A;
+    background: #0B1110;
   }
   ::-webkit-scrollbar-thumb {
-    background: #26493F;
+    background: rgba(255, 255, 255, 0.14);
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #C5A059;
+    background: #D4AF37;
   }
 }
 

@@ -21,28 +21,28 @@ export default function HeroSection() {
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
           className="space-y-6 sm:space-y-8 flex flex-col items-center"
         >
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#153029]/85 backdrop-blur-md border border-[#26493F] text-xs font-medium tracking-[0.2em] uppercase text-[#E6C775]">
+          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.04] backdrop-blur-md border border-[#D4AF37]/25 text-xs font-medium tracking-[0.2em] uppercase text-[#E5C158]">
             <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
             Architectural Laser-Cut Atelier
           </div>
 
-          <h1 className="font-serif text-4xl sm:text-6xl lg:text-7xl leading-[1.05] tracking-tight text-[#F7F3EB] max-w-3xl">
+          <h1 className="font-serif text-4xl sm:text-6xl lg:text-7xl leading-[1.05] tracking-tight text-[#F8F6F0] max-w-3xl">
             Sculpted Light in{' '}
             <span className="italic font-normal text-gold-gradient">Mirror Acrylic</span>{' '}
             &amp; Gold.
           </h1>
 
-          <p className="text-base sm:text-lg lg:text-xl text-[#9EB3AC] max-w-2xl leading-relaxed">
+          <p className="text-base sm:text-lg lg:text-xl text-[#C8CEC9] max-w-2xl leading-relaxed">
             ArtifyCraft transforms bespoke calligraphy, custom nameplates, UV-printed sacred art,
             and architectural cutouts into luminous heirloom wall pieces—cut to{' '}
-            <span className="text-[#F7F3EB] font-medium">0.05mm optical precision</span> on virgin
+            <span className="text-[#F8F6F0] font-medium">0.05mm optical precision</span> on virgin
             3mm–5mm cast acrylic and seasoned timber.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
             <a
               href="#name-studio"
-              className="group inline-flex items-center gap-2.5 px-7 py-3.5 sm:py-4 rounded-full bg-gradient-to-r from-[#D4AF37] via-[#E6C775] to-[#C5A059] text-[#0D1F1A] font-semibold text-sm sm:text-base shadow-gold-glow hover:brightness-110 transition-all duration-300"
+              className="group inline-flex items-center gap-2.5 px-7 py-3.5 sm:py-4 rounded-full bg-gradient-to-r from-[#D4AF37] via-[#E5C158] to-[#C5A059] text-[#0B1110] font-semibold text-sm sm:text-base shadow-gold-glow hover:brightness-110 transition-all duration-300"
             >
               Explore Name Studio
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -50,25 +50,25 @@ export default function HeroSection() {
 
             <a
               href="#gallery"
-              className="inline-flex items-center gap-2 px-7 py-3.5 sm:py-4 rounded-full bg-[#153029]/80 backdrop-blur-md border border-[#26493F] hover:border-[#D4AF37]/60 text-[#F7F3EB] font-medium text-sm sm:text-base transition-all"
+              className="inline-flex items-center gap-2 px-7 py-3.5 sm:py-4 rounded-full bg-white/[0.04] hover:bg-white/[0.08] backdrop-blur-md border border-white/15 hover:border-[#D4AF37]/45 text-[#F8F6F0] font-medium text-sm sm:text-base transition-all"
             >
               Browse Catalog
             </a>
           </div>
 
           {/* Craftsmanship Metrics Bar */}
-          <div className="grid grid-cols-3 gap-6 sm:gap-12 pt-6 mt-2 border-t border-[#26493F]/70 w-full max-w-xl">
+          <div className="grid grid-cols-3 gap-6 sm:gap-12 pt-6 mt-2 border-t border-white/10 w-full max-w-xl">
             <div>
-              <p className="font-serif text-xl sm:text-2xl text-[#E6C775]">0.05mm</p>
-              <p className="text-xs text-[#9EB3AC] mt-0.5">Optical Laser Kerf</p>
+              <p className="font-serif text-xl sm:text-2xl text-[#E5C158]">0.05mm</p>
+              <p className="text-xs text-[#949E98] mt-0.5">Optical Laser Kerf</p>
             </div>
             <div>
-              <p className="font-serif text-xl sm:text-2xl text-[#E6C775]">3–5mm</p>
-              <p className="text-xs text-[#9EB3AC] mt-0.5">Virgin Cast Acrylic</p>
+              <p className="font-serif text-xl sm:text-2xl text-[#E5C158]">3–5mm</p>
+              <p className="text-xs text-[#949E98] mt-0.5">Virgin Cast Acrylic</p>
             </div>
             <div>
-              <p className="font-serif text-xl sm:text-2xl text-[#E6C775]">10 Fonts</p>
-              <p className="text-xs text-[#9EB3AC] mt-0.5">English &amp; देवनागरी</p>
+              <p className="font-serif text-xl sm:text-2xl text-[#E5C158]">10 Fonts</p>
+              <p className="text-xs text-[#949E98] mt-0.5">English &amp; देवनागरी</p>
             </div>
           </div>
         </motion.div>
