@@ -779,9 +779,8 @@ export const GALLERY_ITEMS = [
     motif: 'clock-numbers',
     accent: '#D4AF37',
   },
-  // Clock Face Designs (04-22 ring & dial designs; 01-03 removed)
+  // Clock Face Designs (17 4K photo entries: 05-19, 21-22)
   ...[
-    { num: '04', title: 'Classic Baton & Roman Clock Face 04' },
     { num: '05', title: 'Pentagon Geometric Clock Ring 05', img: 'clock-face-05-4k.webp' },
     { num: '06', title: 'Lotus Floral Clock Face 06', img: 'clock-face-06-4k.webp' },
     { num: '07', title: 'Tree of Life Clock Face 07', img: 'clock-face-07-4k.webp' },
@@ -797,7 +796,6 @@ export const GALLERY_ITEMS = [
     { num: '17', title: 'Heritage Peacock Clock Face 17', img: 'clock-face-17-4k.webp' },
     { num: '18', title: 'Radial Geometric Clock Face 18', img: 'clock-face-18-4k.webp' },
     { num: '19', title: 'Hexagram Geometric Clock Face 19', img: 'clock-face-19-4k.webp' },
-    { num: '20', title: 'Sacred Mandala Clock Ring 20' },
     { num: '21', title: 'Dodecagon Lattice Clock Face 21', img: 'clock-face-21-4k.webp' },
     { num: '22', title: 'Spiral Starburst Clock Face 22', img: 'clock-face-22-4k.webp' },
   ].map(({ num, title, img }) => ({
