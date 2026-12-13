@@ -2,6 +2,7 @@ import React from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { Sliders, ShoppingBag, Layers } from 'lucide-react';
 import {
+  ACRYLIC_PRINTING_SUBCATEGORIES,
   CLOCK_ACCESSORIES_SUBCATEGORIES,
   GALLERY_CATEGORIES,
   GALLERY_ITEMS,
@@ -17,7 +18,35 @@ const SUBCATEGORY_CONFIG = {
     allLabel: 'All Clock Parts',
     items: CLOCK_ACCESSORIES_SUBCATEGORIES,
   },
+  'Acrylic Printing': {
+    allLabel: 'All Prints',
+    items: ACRYLIC_PRINTING_SUBCATEGORIES,
+  },
 };
+
+function PrintFrame({ item, bgTint, children }) {
+  const accent = item.accent || '#D4AF37';
+  const gradId = `grad-${item.id}`;
+  return (
+    <svg viewBox="0 0 200 140" className="w-full h-full drop-shadow-[0_12px_18px_rgba(0,0,0,0.55)]">
+      <defs>
+        <linearGradient id={gradId} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#FFF4C7" />
+          <stop offset="50%" stopColor={accent} />
+          <stop offset="100%" stopColor="#6D5015" />
+        </linearGradient>
+      </defs>
+      {/* UV Cast Acrylic Plaque Frame with Corner Brass Standoffs */}
+      <rect x="46" y="12" width="108" height="116" rx="12" fill={bgTint} stroke={`url(#${gradId})`} strokeWidth="2.2" />
+      <rect x="53" y="19" width="94" height="102" rx="8" fill="none" stroke={accent} strokeOpacity="0.35" strokeWidth="1" />
+      <circle cx="54" cy="20" r="2.2" fill={accent} />
+      <circle cx="146" cy="20" r="2.2" fill={accent} />
+      <circle cx="54" cy="120" r="2.2" fill={accent} />
+      <circle cx="146" cy="120" r="2.2" fill={accent} />
+      {children(gradId, accent)}
+    </svg>
+  );
+}
 
 function MotifArtwork({ item }) {
   const accent = item.accent || '#D4AF37';
@@ -260,6 +289,154 @@ function MotifArtwork({ item }) {
         </svg>
       );
 
+    case 'print-ganapati':
+      return (
+        <PrintFrame item={item} bgTint="#16140F">
+          {(g, a) => (
+            <>
+              <circle cx="100" cy="68" r="32" fill="none" stroke={`url(#${g})`} strokeWidth="1.5" strokeDasharray="3 3" />
+              <path d="M100 32 Q118 52 100 72 Q82 52 100 32 Z" fill="none" stroke={`url(#${g})`} strokeWidth="1.6" />
+              <text x="100" y="76" textAnchor="middle" fill={`url(#${g})`} fontFamily="Noto Sans Devanagari, sans-serif" fontSize="24" fontWeight="700">ॐ</text>
+              <line x1="88" y1="98" x2="112" y2="98" stroke={a} strokeWidth="1.8" strokeLinecap="round" />
+            </>
+          )}
+        </PrintFrame>
+      );
+
+    case 'print-goddess':
+      return (
+        <PrintFrame item={item} bgTint="#1B1014">
+          {(g, a) => (
+            <>
+              <polygon points="100,36 126,84 74,84" fill="none" stroke={`url(#${g})`} strokeWidth="1.7" />
+              <polygon points="100,94 126,46 74,46" fill="none" stroke={`url(#${g})`} strokeWidth="1.7" />
+              <circle cx="100" cy="65" r="5" fill={`url(#${g})`} />
+              <path d="M76 102 Q100 90 124 102" fill="none" stroke={a} strokeWidth="1.6" />
+            </>
+          )}
+        </PrintFrame>
+      );
+
+    case 'print-hanuman':
+      return (
+        <PrintFrame item={item} bgTint="#1A120D">
+          {(g, a) => (
+            <>
+              <circle cx="100" cy="56" r="22" fill="none" stroke={`url(#${g})`} strokeWidth="1.8" />
+              {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
+                <line
+                  key={deg}
+                  x1="100"
+                  y1="28"
+                  x2="100"
+                  y2="34"
+                  stroke={a}
+                  strokeWidth="1.6"
+                  transform={`rotate(${deg} 100 56)`}
+                />
+              ))}
+              <circle cx="100" cy="84" r="10" fill={`url(#${g})`} />
+              <line x1="100" y1="54" x2="100" y2="106" stroke={`url(#${g})`} strokeWidth="2.8" strokeLinecap="round" />
+            </>
+          )}
+        </PrintFrame>
+      );
+
+    case 'print-jagannath':
+      return (
+        <PrintFrame item={item} bgTint="#14130E">
+          {(g, a) => (
+            <>
+              <circle cx="100" cy="66" r="30" fill="none" stroke={`url(#${g})`} strokeWidth="2.2" />
+              {[0, 45, 90, 135].map((deg) => (
+                <line key={deg} x1="100" y1="36" x2="100" y2="96" stroke={a} strokeOpacity="0.6" strokeWidth="1.3" transform={`rotate(${deg} 100 66)`} />
+              ))}
+              <circle cx="88" cy="62" r="6" fill="#0B1613" stroke={`url(#${g})`} strokeWidth="1.8" />
+              <circle cx="112" cy="62" r="6" fill="#0B1613" stroke={`url(#${g})`} strokeWidth="1.8" />
+              <path d="M84 78 Q100 88 116 78" fill="none" stroke={`url(#${g})`} strokeWidth="1.8" />
+            </>
+          )}
+        </PrintFrame>
+      );
+
+    case 'print-krishna':
+      return (
+        <PrintFrame item={item} bgTint="#0E1B18">
+          {(g, a) => (
+            <>
+              <ellipse cx="100" cy="48" rx="13" ry="19" fill="none" stroke={`url(#${g})`} strokeWidth="1.8" />
+              <circle cx="100" cy="46" r="6" fill={`url(#${g})`} />
+              <line x1="66" y1="92" x2="134" y2="74" stroke={`url(#${g})`} strokeWidth="3.4" strokeLinecap="round" />
+              {[84, 94, 104, 114].map((x, idx) => (
+                <circle key={x} cx={x} cy={87 - idx * 2.6} r="1.4" fill="#0B1613" />
+              ))}
+              <path d="M86 106 Q100 98 114 106" fill="none" stroke={a} strokeWidth="1.4" />
+            </>
+          )}
+        </PrintFrame>
+      );
+
+    case 'print-ram':
+      return (
+        <PrintFrame item={item} bgTint="#16140F">
+          {(g, a) => (
+            <>
+              <path d="M82 36 Q126 70 82 104" fill="none" stroke={`url(#${g})`} strokeWidth="2.4" />
+              <line x1="82" y1="36" x2="82" y2="104" stroke={a} strokeOpacity="0.7" strokeWidth="1.2" />
+              <line x1="72" y1="70" x2="132" y2="70" stroke={`url(#${g})`} strokeWidth="2" />
+              <polygon points="132,70 124,66 124,74" fill={`url(#${g})`} />
+              <circle cx="100" cy="34" r="6" fill="none" stroke={a} strokeWidth="1.3" />
+            </>
+          )}
+        </PrintFrame>
+      );
+
+    case 'print-shreenath':
+      return (
+        <PrintFrame item={item} bgTint="#171214">
+          {(g, a) => (
+            <>
+              <path d="M68 102 V60 Q68 34 100 28 Q132 34 132 60 V102" fill="none" stroke={`url(#${g})`} strokeWidth="1.8" />
+              <path d="M93 48 V64 Q100 70 107 64 V48" fill="none" stroke={`url(#${g})`} strokeWidth="2" />
+              <circle cx="100" cy="54" r="2.4" fill={a} />
+              <path d="M80 96 Q100 84 120 96" fill="none" stroke={`url(#${g})`} strokeWidth="1.6" />
+            </>
+          )}
+        </PrintFrame>
+      );
+
+    case 'print-shiva':
+      return (
+        <PrintFrame item={item} bgTint="#0D1418">
+          {(g, a) => (
+            <>
+              <line x1="100" y1="30" x2="100" y2="104" stroke={`url(#${g})`} strokeWidth="2.2" strokeLinecap="round" />
+              <path d="M84 36 Q84 58 100 58 Q116 58 116 36" fill="none" stroke={`url(#${g})`} strokeWidth="2" strokeLinecap="round" />
+              <path d="M116 32 A10 10 0 1 0 124 44 A8 8 0 1 1 116 32 Z" fill={a} />
+              {[76, 82, 88].map((y) => (
+                <line key={y} x1="88" y1={y} x2="112" y2={y} stroke={a} strokeWidth="1.8" strokeLinecap="round" />
+              ))}
+            </>
+          )}
+        </PrintFrame>
+      );
+
+    case 'print-vishnu':
+      return (
+        <PrintFrame item={item} bgTint="#0E1714">
+          {(g, a) => (
+            <>
+              <circle cx="100" cy="60" r="22" fill="none" stroke={`url(#${g})`} strokeWidth="2" />
+              {[0, 30, 60, 90, 120, 150].map((deg) => (
+                <line key={deg} x1="100" y1="34" x2="100" y2="86" stroke={a} strokeOpacity="0.45" strokeWidth="1.2" transform={`rotate(${deg} 100 60)`} />
+              ))}
+              <circle cx="100" cy="60" r="6" fill={`url(#${g})`} />
+              <path d="M88 94 Q100 104 112 94 Q100 88 88 94 Z" fill="none" stroke={`url(#${g})`} strokeWidth="1.6" />
+            </>
+          )}
+        </PrintFrame>
+      );
+
     default:
       return (
         <svg viewBox="0 0 200 140" className="w-full h-full drop-shadow-[0_12px_18px_rgba(0,0,0,0.55)]">
@@ -473,7 +650,7 @@ export default function GallerySection({
             <button
               type="button"
               onClick={() => onChangeSubcategory(null)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all ${
+              className={`px-3.5 py-1.5 rounded-full text-xs font-medium border ${
                 !activeSubcategory
                   ? 'bg-[#F7F3EB] text-[#0D1F1A] border-[#F7F3EB]'
                   : 'bg-[#0D1F1A]/75 text-[#9EB3AC] border-[#26493F] hover:text-[#F7F3EB] hover:border-[#D4AF37]/50'
@@ -488,7 +665,7 @@ export default function GallerySection({
                   key={sub.slug}
                   type="button"
                   onClick={() => onChangeSubcategory(sub.slug)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all ${
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium border ${
                     selected
                       ? 'bg-[#F7F3EB] text-[#0D1F1A] border-[#F7F3EB] font-semibold'
                       : 'bg-[#0D1F1A]/75 text-[#9EB3AC] border-[#26493F] hover:text-[#F7F3EB] hover:border-[#D4AF37]/50'

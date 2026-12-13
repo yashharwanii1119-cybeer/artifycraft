@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { ShoppingBag, Sparkles, Menu, X, ChevronDown } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
+  ACRYLIC_PRINTING_SUBCATEGORIES,
   CLOCK_ACCESSORIES_SUBCATEGORIES,
   MDF_ACRYLIC_SUBCATEGORIES,
 } from '../data/studioData';
@@ -20,6 +21,13 @@ const DROPDOWN_MENUS = [
     panelTitle: 'Clock Components',
     categoryName: 'Clock Accessories',
     items: CLOCK_ACCESSORIES_SUBCATEGORIES,
+  },
+  {
+    key: 'printing',
+    label: 'Acrylic Printing',
+    panelTitle: 'Sacred UV Prints',
+    categoryName: 'Acrylic Printing',
+    items: ACRYLIC_PRINTING_SUBCATEGORIES,
   },
 ];
 
@@ -128,7 +136,7 @@ export default function Navbar({
         </a>
 
         {/* Desktop Nav */}
-        <nav ref={navContainerRef} className="hidden lg:flex items-center gap-5 xl:gap-7">
+        <nav ref={navContainerRef} className="hidden lg:flex items-center gap-3.5 xl:gap-5 2xl:gap-6">
           <a
             href="#name-studio"
             className="whitespace-nowrap text-[13px] xl:text-sm font-medium text-[#9EB3AC] hover:text-[#F7F3EB] transition-colors relative py-1 group"

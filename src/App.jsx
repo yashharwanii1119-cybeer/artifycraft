@@ -7,6 +7,7 @@ import CraftsmanshipSection from './components/CraftsmanshipSection';
 import Footer from './components/Footer';
 import CartDrawer from './components/CartDrawer';
 import {
+  ACRYLIC_PRINTING_SUBCATEGORIES,
   CLOCK_ACCESSORIES_SUBCATEGORIES,
   GALLERY_CATEGORIES,
   MDF_ACRYLIC_SUBCATEGORIES,
@@ -34,8 +35,12 @@ export default function App() {
 
     const inCutouts = MDF_ACRYLIC_SUBCATEGORIES.some((s) => s.slug === slug);
     const inClock = CLOCK_ACCESSORIES_SUBCATEGORIES.some((s) => s.slug === slug);
+    const inPrinting = ACRYLIC_PRINTING_SUBCATEGORIES.some((s) => s.slug === slug);
 
-    if (inClock && !inCutouts) {
+    if (inPrinting) {
+      setActiveCategory('Acrylic Printing');
+      setActiveSubcategory(slug);
+    } else if (inClock && !inCutouts) {
       setActiveCategory('Clock Accessories');
       setActiveSubcategory(slug);
     } else if (inCutouts) {
