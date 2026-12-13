@@ -328,6 +328,11 @@ export const ACRYLIC_PRINTING_SUBCATEGORIES = [
   { slug: 'vishnu', label: 'Vishnu' },
 ];
 
+export const NAMEPLATE_SUBCATEGORIES = [
+  { slug: 'wooden-nameplate', label: 'Wooden Nameplate' },
+  { slug: 'nameplate', label: 'Nameplate' },
+];
+
 export const GALLERY_CATEGORIES = [
   'MDF & Acrylic Cutouts',
   'Clock Accessories',
@@ -341,6 +346,7 @@ export const GALLERY_ITEMS = [
   {
     id: 'np-verma-estate',
     category: 'Nameplates',
+    subcategory: 'nameplate',
     title: 'The Mehra Residence Crest',
     subtitle: 'Double-layer floating mirror gold script over satin obsidian backplate',
     material: '3mm Mirror Gold + 5mm Matte Black',
@@ -353,6 +359,7 @@ export const GALLERY_ITEMS = [
   {
     id: 'np-aarohi-nursery',
     category: 'Nameplates',
+    subcategory: 'nameplate',
     title: 'Aarohi Script Door Cutout',
     subtitle: 'Seamless single-stroke mirror acrylic cut for nursery & bedroom doors',
     material: '3mm Rose Gold Mirror Acrylic',
@@ -365,6 +372,7 @@ export const GALLERY_ITEMS = [
   {
     id: 'np-hindi-ghar',
     category: 'Nameplates',
+    subcategory: 'nameplate',
     title: 'शुभम आवास — Devanagari Plaque',
     subtitle: 'Precision laser-cut Hindi typography with brushed brass standoff studs',
     material: '4mm Mirror Gold Cast Acrylic',
@@ -372,6 +380,45 @@ export const GALLERY_ITEMS = [
     price: 1190,
     preset: { text: 'शुभम आवास', fontId: 'noto-devanagari', finishId: 'mirror-gold', widthInches: 12 },
     motif: 'devanagari',
+    accent: '#D4AF37',
+  },
+  {
+    id: 'np-teak-estate',
+    category: 'Nameplates',
+    subcategory: 'wooden-nameplate',
+    title: 'Burma Teak Carved House Plaque',
+    subtitle: 'Seasoned natural teak slab topped with raised 3mm mirror gold laser-cut lettering',
+    material: '18mm Burma Teak + 3mm Mirror Gold',
+    dimensions: '16" × 7"',
+    price: 1890,
+    preset: { text: 'The Singhanias', fontId: 'cinzel', finishId: 'mirror-gold', widthInches: 16 },
+    motif: 'wooden-nameplate',
+    accent: '#D4AF37',
+  },
+  {
+    id: 'np-walnut-arch',
+    category: 'Nameplates',
+    subcategory: 'wooden-nameplate',
+    title: 'Smoked Walnut & Brass Villa Sign',
+    subtitle: 'Deep laser-engraved smoked walnut timber accented with brushed brass inlay & studs',
+    material: '15mm Smoked Walnut + Brass',
+    dimensions: '14" × 6"',
+    price: 1650,
+    preset: { text: 'Villa 24', fontId: 'poiret-one', finishId: 'mirror-gold', widthInches: 14 },
+    motif: 'wooden-nameplate',
+    accent: '#E6C775',
+  },
+  {
+    id: 'np-sheesham-devanagari',
+    category: 'Nameplates',
+    subcategory: 'wooden-nameplate',
+    title: 'शुभ निवास — Carved Sheesham Plaque',
+    subtitle: 'Hand-oiled Indian rosewood plaque paired with crisp 3D mirror gold Hindi lettering',
+    material: '15mm Sheesham Wood + Mirror Gold',
+    dimensions: '12" × 5.5"',
+    price: 1450,
+    preset: { text: 'शुभ निवास', fontId: 'noto-devanagari', finishId: 'mirror-gold', widthInches: 12 },
+    motif: 'wooden-nameplate',
     accent: '#D4AF37',
   },
   // Desk & Logo Stands

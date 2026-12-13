@@ -11,6 +11,7 @@ import {
   CLOCK_ACCESSORIES_SUBCATEGORIES,
   GALLERY_CATEGORIES,
   MDF_ACRYLIC_SUBCATEGORIES,
+  NAMEPLATE_SUBCATEGORIES,
 } from './data/studioData';
 
 export default function App() {
@@ -36,8 +37,12 @@ export default function App() {
     const inCutouts = MDF_ACRYLIC_SUBCATEGORIES.some((s) => s.slug === slug);
     const inClock = CLOCK_ACCESSORIES_SUBCATEGORIES.some((s) => s.slug === slug);
     const inPrinting = ACRYLIC_PRINTING_SUBCATEGORIES.some((s) => s.slug === slug);
+    const inNameplates = NAMEPLATE_SUBCATEGORIES.some((s) => s.slug === slug);
 
-    if (inPrinting) {
+    if (inNameplates) {
+      setActiveCategory('Nameplates');
+      setActiveSubcategory(slug);
+    } else if (inPrinting) {
       setActiveCategory('Acrylic Printing');
       setActiveSubcategory(slug);
     } else if (inClock && !inCutouts) {

@@ -7,6 +7,7 @@ import {
   GALLERY_CATEGORIES,
   GALLERY_ITEMS,
   MDF_ACRYLIC_SUBCATEGORIES,
+  NAMEPLATE_SUBCATEGORIES,
 } from '../data/studioData';
 
 const SUBCATEGORY_CONFIG = {
@@ -21,6 +22,10 @@ const SUBCATEGORY_CONFIG = {
   'Acrylic Printing': {
     allLabel: 'All Prints',
     items: ACRYLIC_PRINTING_SUBCATEGORIES,
+  },
+  Nameplates: {
+    allLabel: 'All Nameplates',
+    items: NAMEPLATE_SUBCATEGORIES,
   },
 };
 
@@ -435,6 +440,76 @@ function MotifArtwork({ item }) {
             </>
           )}
         </PrintFrame>
+      );
+
+    case 'wooden-nameplate':
+      return (
+        <svg viewBox="0 0 200 140" className="w-full h-full drop-shadow-[0_12px_18px_rgba(0,0,0,0.55)]">
+          <defs>
+            <linearGradient id={`grad-${item.id}`} x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#FFF4C7" />
+              <stop offset="50%" stopColor={accent} />
+              <stop offset="100%" stopColor="#6D5015" />
+            </linearGradient>
+            <linearGradient id={`wood-${item.id}`} x1="0" y1="0" x2="1" y2="0.4">
+              <stop offset="0%" stopColor="#4A2B18" />
+              <stop offset="50%" stopColor="#351E11" />
+              <stop offset="100%" stopColor="#26140A" />
+            </linearGradient>
+          </defs>
+          <rect
+            x="20"
+            y="34"
+            width="160"
+            height="72"
+            rx="10"
+            fill={`url(#wood-${item.id})`}
+            stroke={`url(#grad-${item.id})`}
+            strokeWidth="2"
+          />
+          {[46, 58, 70, 82, 94].map((y) => (
+            <line
+              key={y}
+              x1="24"
+              y1={y}
+              x2="176"
+              y2={y}
+              stroke="#1B0D06"
+              strokeOpacity="0.4"
+              strokeWidth="1.2"
+            />
+          ))}
+          <rect
+            x="27"
+            y="41"
+            width="146"
+            height="58"
+            rx="6"
+            fill="none"
+            stroke={accent}
+            strokeOpacity="0.4"
+            strokeWidth="1"
+          />
+          <circle cx="33" cy="47" r="2.4" fill={accent} />
+          <circle cx="167" cy="47" r="2.4" fill={accent} />
+          <circle cx="33" cy="93" r="2.4" fill={accent} />
+          <circle cx="167" cy="93" r="2.4" fill={accent} />
+          <text
+            x="100"
+            y="75"
+            textAnchor="middle"
+            fill={`url(#grad-${item.id})`}
+            fontFamily={
+              /[\u0900-\u097F]/.test(item.preset.text)
+                ? 'Noto Sans Devanagari, sans-serif'
+                : 'Cinzel, serif'
+            }
+            fontSize={/[\u0900-\u097F]/.test(item.preset.text) ? '17' : '15'}
+            fontWeight="600"
+          >
+            {item.preset.text}
+          </text>
+        </svg>
       );
 
     default:
