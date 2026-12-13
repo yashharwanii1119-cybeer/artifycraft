@@ -23,181 +23,6 @@ function MotifArtwork({ item }) {
   const accent = item.accent || '#D4AF37';
 
   switch (item.motif) {
-    case 'mandala':
-      return (
-        <svg viewBox="0 0 200 140" className="w-full h-full drop-shadow-[0_12px_18px_rgba(0,0,0,0.55)]">
-          <defs>
-            <linearGradient id={`grad-${item.id}`} x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#FFF4C7" />
-              <stop offset="48%" stopColor={accent} />
-              <stop offset="100%" stopColor="#6E5216" />
-            </linearGradient>
-          </defs>
-          <circle cx="100" cy="70" r="52" fill="#0B1613" stroke={accent} strokeWidth="1.2" strokeOpacity="0.45" />
-          {[0, 30, 60, 90, 120, 150].map((deg) => (
-            <ellipse
-              key={deg}
-              cx="100"
-              cy="70"
-              rx="46"
-              ry="16"
-              fill="none"
-              stroke={`url(#grad-${item.id})`}
-              strokeWidth="1.6"
-              transform={`rotate(${deg} 100 70)`}
-            />
-          ))}
-          <circle cx="100" cy="70" r="18" fill={`url(#grad-${item.id})`} fillOpacity="0.9" />
-          <circle cx="100" cy="70" r="8" fill="#0D1F1A" />
-        </svg>
-      );
-
-    case 'calligraphy':
-    case 'arch':
-      return (
-        <svg viewBox="0 0 200 140" className="w-full h-full drop-shadow-[0_12px_18px_rgba(0,0,0,0.55)]">
-          <defs>
-            <linearGradient id={`grad-${item.id}`} x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#FFF4C7" />
-              <stop offset="50%" stopColor={accent} />
-              <stop offset="100%" stopColor="#6D5015" />
-            </linearGradient>
-          </defs>
-          <path
-            d="M52 122 V65 Q52 22 100 16 Q148 22 148 65 V122 Z"
-            fill="#0A1512"
-            stroke={`url(#grad-${item.id})`}
-            strokeWidth="2.4"
-          />
-          <path
-            d="M62 114 V68 Q62 34 100 28 Q138 34 138 68 V114 Z"
-            fill="none"
-            stroke={accent}
-            strokeWidth="0.9"
-            strokeOpacity="0.55"
-          />
-          <text
-            x="100"
-            y="78"
-            textAnchor="middle"
-            fill={`url(#grad-${item.id})`}
-            fontFamily="Cormorant Garamond, serif"
-            fontStyle="italic"
-            fontSize="20"
-            fontWeight="600"
-          >
-            {item.preset.text}
-          </text>
-        </svg>
-      );
-
-    case 'lotus':
-      return (
-        <svg viewBox="0 0 200 140" className="w-full h-full drop-shadow-[0_12px_18px_rgba(0,0,0,0.55)]">
-          <defs>
-            <linearGradient id={`grad-${item.id}`} x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#FFF4C7" />
-              <stop offset="50%" stopColor={accent} />
-              <stop offset="100%" stopColor="#6E5216" />
-            </linearGradient>
-          </defs>
-          <circle cx="100" cy="70" r="50" fill="none" stroke={`url(#grad-${item.id})`} strokeWidth="2" />
-          {[-45, -22, 0, 22, 45].map((rot) => (
-            <path
-              key={rot}
-              d="M100 32 Q115 62 100 94 Q85 62 100 32 Z"
-              fill="none"
-              stroke={`url(#grad-${item.id})`}
-              strokeWidth="1.6"
-              transform={`rotate(${rot} 100 84)`}
-            />
-          ))}
-          <text
-            x="100"
-            y="76"
-            textAnchor="middle"
-            fill={`url(#grad-${item.id})`}
-            fontFamily="Noto Sans Devanagari, sans-serif"
-            fontSize="22"
-            fontWeight="700"
-          >
-            ॐ
-          </text>
-        </svg>
-      );
-
-    case 'triptych':
-      return (
-        <svg viewBox="0 0 200 140" className="w-full h-full drop-shadow-[0_12px_18px_rgba(0,0,0,0.55)]">
-          <defs>
-            <linearGradient id={`grad-${item.id}`} x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#FFFFFF" />
-              <stop offset="50%" stopColor={accent} />
-              <stop offset="100%" stopColor="#4F5861" />
-            </linearGradient>
-          </defs>
-          {[32, 78, 124].map((x, idx) => (
-            <g key={x}>
-              <rect
-                x={x}
-                y={idx === 1 ? 18 : 26}
-                width="40"
-                height={idx === 1 ? 104 : 88}
-                rx="4"
-                fill="#0A1412"
-                stroke={`url(#grad-${item.id})`}
-                strokeWidth="1.8"
-              />
-              <line
-                x1={x + 8}
-                y1={idx === 1 ? 30 : 38}
-                x2={x + 32}
-                y2={idx === 1 ? 110 : 102}
-                stroke={accent}
-                strokeWidth="1.2"
-                strokeOpacity="0.7"
-              />
-              <circle cx={x + 20} cy="70" r="10" fill="none" stroke={accent} strokeWidth="1.3" />
-            </g>
-          ))}
-        </svg>
-      );
-
-    case 'wedding':
-      return (
-        <svg viewBox="0 0 200 140" className="w-full h-full drop-shadow-[0_12px_18px_rgba(0,0,0,0.55)]">
-          <defs>
-            <linearGradient id={`grad-${item.id}`} x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#FFF4C7" />
-              <stop offset="50%" stopColor={accent} />
-              <stop offset="100%" stopColor="#775716" />
-            </linearGradient>
-          </defs>
-          <rect x="44" y="16" width="112" height="108" rx="56" fill="#132923" stroke={`url(#grad-${item.id})`} strokeWidth="2.2" />
-          <text
-            x="100"
-            y="66"
-            textAnchor="middle"
-            fill={`url(#grad-${item.id})`}
-            fontFamily="Great Vibes, cursive"
-            fontSize="24"
-          >
-            {item.preset.text}
-          </text>
-          <text
-            x="100"
-            y="88"
-            textAnchor="middle"
-            fill="#9EB3AC"
-            fontFamily="Plus Jakarta Sans, sans-serif"
-            fontSize="8"
-            letterSpacing="2"
-          >
-            WELCOME TO OUR FOREVER
-          </text>
-        </svg>
-      );
-
     case 'desk':
       return (
         <svg viewBox="0 0 200 140" className="w-full h-full drop-shadow-[0_12px_18px_rgba(0,0,0,0.55)]">
@@ -574,17 +399,20 @@ function TiltGalleryCard({ item, onCustomizeInStudio, onAddGalleryItem }) {
 }
 
 export default function GallerySection({
-  activeCategory,
+  activeCategory = GALLERY_CATEGORIES[0],
   onChangeCategory,
   activeSubcategory,
   onChangeSubcategory,
   onCustomizeInStudio,
   onAddGalleryItem,
 }) {
-  const subConfig = SUBCATEGORY_CONFIG[activeCategory] || null;
+  const safeCategory = GALLERY_CATEGORIES.includes(activeCategory)
+    ? activeCategory
+    : GALLERY_CATEGORIES[0];
+  const subConfig = SUBCATEGORY_CONFIG[safeCategory] || null;
 
   const filteredItems = GALLERY_ITEMS.filter((item) => {
-    if (item.category !== activeCategory) return false;
+    if (item.category !== safeCategory) return false;
     if (subConfig && activeSubcategory) {
       return item.subcategory === activeSubcategory;
     }
@@ -616,7 +444,7 @@ export default function GallerySection({
         {/* Category Tabs */}
         <div className="flex items-center gap-2.5 overflow-x-auto pb-3 mb-4 scrollbar-none">
           {GALLERY_CATEGORIES.map((category) => {
-            const active = category === activeCategory;
+            const active = category === safeCategory;
             return (
               <button
                 key={category}

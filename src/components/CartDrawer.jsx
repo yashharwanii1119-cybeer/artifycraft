@@ -122,7 +122,7 @@ export default function CartDrawer({
                     Your Atelier Bag is Empty
                   </h4>
                   <p className="text-sm text-[#9EB3AC] max-w-xs mb-6">
-                    Craft a bespoke nameplate in Name Studio or explore our 3D Mandala wall pieces.
+                    Craft a bespoke nameplate in Name Studio or explore our MDF &amp; Acrylic cutouts and clock pieces.
                   </p>
                   <a
                     href="#name-studio"
