@@ -817,6 +817,7 @@ export const GALLERY_ITEMS = [
       ...(i === 2 ? { image: assetUrl('images/clock-face/botanical-mandala-clock-ring-03.png') } : {}),
       ...(i === 4 ? { image: assetUrl('images/clock-face/clock-face-05-4k.webp') } : {}),
       ...(i === 5 ? { image: assetUrl('images/clock-face/clock-face-06-4k.webp') } : {}),
+      ...(i === 6 ? { image: assetUrl('images/clock-face/clock-face-07-4k.webp') } : {}),
       preset: { text: 'ARTIFYCRAFT', fontId: 'cinzel', finishId: 'mirror-gold', widthInches: 14 },
       motif: `cf-${num}`,
       accent: '#E6C775',
