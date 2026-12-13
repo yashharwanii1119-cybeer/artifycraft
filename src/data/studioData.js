@@ -825,6 +825,7 @@ export const GALLERY_ITEMS = [
       ...(i === 11 ? { image: assetUrl('images/clock-face/clock-face-12-4k.webp') } : {}),
       ...(i === 12 ? { image: assetUrl('images/clock-face/clock-face-13-4k.webp') } : {}),
       ...(i === 13 ? { image: assetUrl('images/clock-face/clock-face-14-4k.webp') } : {}),
+      ...(i === 14 ? { image: assetUrl('images/clock-face/clock-face-15-4k.webp') } : {}),
       preset: { text: 'ARTIFYCRAFT', fontId: 'cinzel', finishId: 'mirror-gold', widthInches: 14 },
       motif: `cf-${num}`,
       accent: '#E6C775',
