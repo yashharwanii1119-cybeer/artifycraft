@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import Navbar from './components/Navbar';
-import Hero3DShowcase from './components/Hero3DShowcase';
+import HeroSection from './components/HeroSection';
+import ScrollBackground3D from './components/ScrollBackground3D';
 import NameStudio from './components/NameStudio';
 import GallerySection from './components/GallerySection';
 import CraftsmanshipSection from './components/CraftsmanshipSection';
@@ -143,7 +144,9 @@ export default function App() {
   const totalCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
-    <div className="min-h-screen bg-[#0D1F1A] text-[#F7F3EB] selection:bg-[#D4AF37]/30">
+    <div className="relative min-h-screen bg-[#071D19] text-[#F7F3EB] selection:bg-[#D4AF37]/30">
+      <ScrollBackground3D />
+
       <Navbar
         cartCount={totalCount}
         onOpenCart={() => setCartOpen(true)}
@@ -152,8 +155,8 @@ export default function App() {
         onSelectSubcategory={handleSelectSubcategory}
       />
 
-      <main>
-        <Hero3DShowcase />
+      <main className="relative z-10">
+        <HeroSection />
 
         <NameStudio
           config={studioConfig}

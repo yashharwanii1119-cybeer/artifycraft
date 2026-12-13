@@ -265,7 +265,7 @@ export default function NameStudio({
           </div>
 
           {/* RIGHT COLUMN — 4-Step Control Panel */}
-          <div className="lg:col-span-6 space-y-7 bg-[#153029]/65 border border-[#26493F] rounded-3xl p-5 sm:p-7 lg:p-8 shadow-atelier">
+          <div className="lg:col-span-6 space-y-7 bg-[#153029]/85 backdrop-blur-sm border border-[#26493F] rounded-3xl p-5 sm:p-7 lg:p-8 shadow-atelier">
             {/* STEP 1: Name or Text */}
             <div>
               <div className="flex items-center justify-between mb-2.5">

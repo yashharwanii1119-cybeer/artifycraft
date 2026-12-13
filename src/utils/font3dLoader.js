@@ -263,36 +263,6 @@ export async function build3DTextGeometries({ text, fontConfig, widthInches }) {
   };
 }
 
-/**
- * Generates a single centered 3D extruded label geometry scaled to targetHeight
- * (used for Roman numerals XII, III, VI, IX and ARTIFYCRAFT dial engraving).
- */
-export async function build3DLabelGeometry({
-  text,
-  ttfUrl = '/fonts/cinzel.ttf',
-  targetHeight = 0.24,
-  depth = 0.065,
-  bevel = true,
-}) {
-  const shaped = await shapeTextRuns(text, ttfUrl);
-  if (!shaped) return null;
-
-  const { allShapes, rawHeight, centerX, centerY } = shaped;
-  const s = targetHeight / rawHeight;
-  const centeredShapes = allShapes.map((sh) => transformShape(sh, centerX, centerY, s));
-
-  const geo = new THREE.ExtrudeGeometry(centeredShapes, {
-    depth,
-    bevelEnabled: bevel,
-    bevelThickness: bevel ? 0.006 : 0,
-    bevelSize: bevel ? 0.004 : 0,
-    bevelSegments: 2,
-    curveSegments: 12,
-  });
-  geo.computeVertexNormals();
-  return geo;
-}
-
 function transformCurve(curve, cx, cy, s) {
   if (curve.isLineCurve) {
     return new THREE.LineCurve(

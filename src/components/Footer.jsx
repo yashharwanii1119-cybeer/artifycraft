@@ -4,7 +4,7 @@ import { WHATSAPP_NUMBER } from '../data/studioData';
 
 export default function Footer() {
   return (
-    <footer className="bg-[#091612] border-t border-[#26493F]/70 pt-16 pb-10">
+    <footer className="relative z-10 bg-[#091612]/90 backdrop-blur-sm border-t border-[#26493F]/70 pt-16 pb-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid md:grid-cols-12 gap-10 pb-12 border-b border-[#26493F]/60">
           {/* Brand Column */}
