@@ -779,8 +779,8 @@ export const GALLERY_ITEMS = [
     motif: 'clock-numbers',
     accent: '#D4AF37',
   },
-  // Clock Face Designs (18 extracted ring & dial designs; update exact prices/codes as needed)
-  ...Array.from({ length: 18 }, (_, i) => {
+  // Clock Face Designs (22 ring & dial designs; update exact prices/codes as needed)
+  ...Array.from({ length: 22 }, (_, i) => {
     const num = String(i + 1).padStart(2, '0');
     const titles = [
       'Roman Numeral Clock Ring 01',
@@ -801,6 +801,10 @@ export const GALLERY_ITEMS = [
       'Honeycomb Mandala Clock Face 16',
       'Heritage Peacock Clock Face 17',
       'Radial Geometric Clock Face 18',
+      'Hexagram Geometric Clock Face 19',
+      'Sacred Mandala Clock Ring 20',
+      'Dodecagon Lattice Clock Face 21',
+      'Spiral Starburst Clock Face 22',
     ];
     return {
       id: `cf-design-${num}`,
@@ -829,6 +833,9 @@ export const GALLERY_ITEMS = [
       ...(i === 15 ? { image: assetUrl('images/clock-face/clock-face-16-4k.webp') } : {}),
       ...(i === 16 ? { image: assetUrl('images/clock-face/clock-face-17-4k.webp') } : {}),
       ...(i === 17 ? { image: assetUrl('images/clock-face/clock-face-18-4k.webp') } : {}),
+      ...(i === 18 ? { image: assetUrl('images/clock-face/clock-face-19-4k.webp') } : {}),
+      ...(i === 20 ? { image: assetUrl('images/clock-face/clock-face-21-4k.webp') } : {}),
+      ...(i === 21 ? { image: assetUrl('images/clock-face/clock-face-22-4k.webp') } : {}),
       preset: { text: 'ARTIFYCRAFT', fontId: 'cinzel', finishId: 'mirror-gold', widthInches: 14 },
       motif: `cf-${num}`,
       accent: '#E6C775',
