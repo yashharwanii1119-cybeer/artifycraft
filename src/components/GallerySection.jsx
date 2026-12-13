@@ -2,10 +2,22 @@ import React from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { Sliders, ShoppingBag, Layers } from 'lucide-react';
 import {
+  CLOCK_ACCESSORIES_SUBCATEGORIES,
   GALLERY_CATEGORIES,
   GALLERY_ITEMS,
   MDF_ACRYLIC_SUBCATEGORIES,
 } from '../data/studioData';
+
+const SUBCATEGORY_CONFIG = {
+  'MDF & Acrylic Cutouts': {
+    allLabel: 'All Cutouts',
+    items: MDF_ACRYLIC_SUBCATEGORIES,
+  },
+  'Clock Accessories': {
+    allLabel: 'All Clock Parts',
+    items: CLOCK_ACCESSORIES_SUBCATEGORIES,
+  },
+};
 
 function MotifArtwork({ item }) {
   const accent = item.accent || '#D4AF37';
@@ -313,6 +325,116 @@ function MotifArtwork({ item }) {
         </svg>
       );
 
+    case 'clock-numbers':
+      return (
+        <svg viewBox="0 0 200 140" className="w-full h-full drop-shadow-[0_12px_18px_rgba(0,0,0,0.55)]">
+          <defs>
+            <linearGradient id={`grad-${item.id}`} x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#FFF4C7" />
+              <stop offset="50%" stopColor={accent} />
+              <stop offset="100%" stopColor="#6D5015" />
+            </linearGradient>
+          </defs>
+          <circle cx="100" cy="70" r="50" fill="none" stroke={accent} strokeOpacity="0.22" strokeWidth="1" strokeDasharray="3 4" />
+          <text x="100" y="32" textAnchor="middle" fill={`url(#grad-${item.id})`} fontFamily="Cinzel, serif" fontSize="16" fontWeight="700">XII</text>
+          <text x="142" y="75" textAnchor="middle" fill={`url(#grad-${item.id})`} fontFamily="Cinzel, serif" fontSize="16" fontWeight="700">III</text>
+          <text x="100" y="118" textAnchor="middle" fill={`url(#grad-${item.id})`} fontFamily="Cinzel, serif" fontSize="16" fontWeight="700">VI</text>
+          <text x="58" y="75" textAnchor="middle" fill={`url(#grad-${item.id})`} fontFamily="Cinzel, serif" fontSize="16" fontWeight="700">IX</text>
+        </svg>
+      );
+
+    case 'clock-face':
+      return (
+        <svg viewBox="0 0 200 140" className="w-full h-full drop-shadow-[0_12px_18px_rgba(0,0,0,0.55)]">
+          <defs>
+            <linearGradient id={`grad-${item.id}`} x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#FFF4C7" />
+              <stop offset="50%" stopColor={accent} />
+              <stop offset="100%" stopColor="#6D5015" />
+            </linearGradient>
+          </defs>
+          <circle cx="100" cy="70" r="50" fill="#0B1613" stroke={`url(#grad-${item.id})`} strokeWidth="2.4" />
+          <circle cx="100" cy="70" r="41" fill="none" stroke={accent} strokeOpacity="0.45" strokeWidth="1" strokeDasharray="2 5" />
+          <circle cx="100" cy="70" r="18" fill="none" stroke={`url(#grad-${item.id})`} strokeWidth="1.2" />
+          <text x="100" y="54" textAnchor="middle" fill={accent} fontFamily="Montserrat, sans-serif" fontSize="7" letterSpacing="2">ARTIFYCRAFT</text>
+          <circle cx="100" cy="70" r="4" fill={`url(#grad-${item.id})`} />
+        </svg>
+      );
+
+    case 'clock-machine':
+      return (
+        <svg viewBox="0 0 200 140" className="w-full h-full drop-shadow-[0_12px_18px_rgba(0,0,0,0.55)]">
+          <defs>
+            <linearGradient id={`grad-${item.id}`} x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#FFF4C7" />
+              <stop offset="50%" stopColor={accent} />
+              <stop offset="100%" stopColor="#6D5015" />
+            </linearGradient>
+          </defs>
+          <rect x="64" y="34" width="72" height="72" rx="8" fill="#101816" stroke={`url(#grad-${item.id})`} strokeWidth="2" />
+          <rect x="74" y="44" width="52" height="24" rx="4" fill="#09110F" stroke={accent} strokeOpacity="0.4" strokeWidth="1" />
+          <circle cx="100" cy="86" r="11" fill={`url(#grad-${item.id})`} />
+          <circle cx="100" cy="86" r="4" fill="#0D1F1A" />
+          <rect x="93" y="24" width="14" height="10" rx="2" fill={`url(#grad-${item.id})`} />
+        </svg>
+      );
+
+    case 'metal-clock-hands':
+      return (
+        <svg viewBox="0 0 200 140" className="w-full h-full drop-shadow-[0_12px_18px_rgba(0,0,0,0.55)]">
+          <defs>
+            <linearGradient id={`grad-${item.id}`} x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#FFFFFF" />
+              <stop offset="50%" stopColor={accent} />
+              <stop offset="100%" stopColor="#4F5861" />
+            </linearGradient>
+          </defs>
+          <circle cx="100" cy="78" r="46" fill="none" stroke={accent} strokeOpacity="0.22" strokeWidth="1.2" />
+          <polygon points="100,20 105,76 100,90 95,76" fill={`url(#grad-${item.id})`} />
+          <polygon points="56,52 103,76 100,82 95,79" fill={`url(#grad-${item.id})`} />
+          <line x1="100" y1="96" x2="134" y2="44" stroke="#D4AF37" strokeWidth="1.8" />
+          <circle cx="100" cy="78" r="6" fill="#D4AF37" stroke="#111" strokeWidth="1.5" />
+        </svg>
+      );
+
+    case 'clock-tools':
+      return (
+        <svg viewBox="0 0 200 140" className="w-full h-full drop-shadow-[0_12px_18px_rgba(0,0,0,0.55)]">
+          <defs>
+            <linearGradient id={`grad-${item.id}`} x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#FFF4C7" />
+              <stop offset="50%" stopColor={accent} />
+              <stop offset="100%" stopColor="#6D5015" />
+            </linearGradient>
+          </defs>
+          <polygon points="72,34 88,34 94,48 80,62 66,48" fill="none" stroke={`url(#grad-${item.id})`} strokeWidth="2.2" />
+          <line x1="80" y1="62" x2="80" y2="108" stroke={`url(#grad-${item.id})`} strokeWidth="5" strokeLinecap="round" />
+          <circle cx="128" cy="54" r="14" fill="none" stroke={`url(#grad-${item.id})`} strokeWidth="3" />
+          <circle cx="128" cy="54" r="5" fill={`url(#grad-${item.id})`} />
+          <polygon points="128,80 140,87 140,101 128,108 116,101 116,87" fill="none" stroke={`url(#grad-${item.id})`} strokeWidth="2.2" />
+        </svg>
+      );
+
+    case 'clock-hanging':
+      return (
+        <svg viewBox="0 0 200 140" className="w-full h-full drop-shadow-[0_12px_18px_rgba(0,0,0,0.55)]">
+          <defs>
+            <linearGradient id={`grad-${item.id}`} x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#FFF4C7" />
+              <stop offset="50%" stopColor={accent} />
+              <stop offset="100%" stopColor="#6D5015" />
+            </linearGradient>
+          </defs>
+          <rect x="66" y="26" width="68" height="88" rx="10" fill="#0B1613" stroke={`url(#grad-${item.id})`} strokeWidth="2.2" />
+          <circle cx="100" cy="54" r="11" fill={`url(#grad-${item.id})`} />
+          <rect x="95" y="60" width="10" height="24" rx="5" fill={`url(#grad-${item.id})`} />
+          <circle cx="80" cy="40" r="3" fill={accent} />
+          <circle cx="120" cy="40" r="3" fill={accent} />
+          <circle cx="80" cy="100" r="3" fill={accent} />
+          <circle cx="120" cy="100" r="3" fill={accent} />
+        </svg>
+      );
+
     default:
       return (
         <svg viewBox="0 0 200 140" className="w-full h-full drop-shadow-[0_12px_18px_rgba(0,0,0,0.55)]">
@@ -459,11 +581,11 @@ export default function GallerySection({
   onCustomizeInStudio,
   onAddGalleryItem,
 }) {
-  const isCutoutCategory = activeCategory === 'MDF & Acrylic Cutouts';
+  const subConfig = SUBCATEGORY_CONFIG[activeCategory] || null;
 
   const filteredItems = GALLERY_ITEMS.filter((item) => {
     if (item.category !== activeCategory) return false;
-    if (isCutoutCategory && activeSubcategory) {
+    if (subConfig && activeSubcategory) {
       return item.subcategory === activeSubcategory;
     }
     return true;
@@ -501,7 +623,7 @@ export default function GallerySection({
                 type="button"
                 onClick={() => {
                   onChangeCategory(category);
-                  if (category !== 'MDF & Acrylic Cutouts') {
+                  if (!SUBCATEGORY_CONFIG[category]) {
                     onChangeSubcategory(null);
                   }
                 }}
@@ -517,8 +639,8 @@ export default function GallerySection({
           })}
         </div>
 
-        {/* Subcategory Chips for MDF & Acrylic Cutouts */}
-        {isCutoutCategory && (
+        {/* Subcategory Chips (MDF & Acrylic Cutouts / Clock Accessories) */}
+        {subConfig ? (
           <div className="flex flex-wrap items-center gap-2 mb-8 pt-2">
             <button
               type="button"
@@ -529,9 +651,9 @@ export default function GallerySection({
                   : 'bg-[#0D1F1A]/75 text-[#9EB3AC] border-[#26493F] hover:text-[#F7F3EB] hover:border-[#D4AF37]/50'
               }`}
             >
-              All Cutouts
+              {subConfig.allLabel}
             </button>
-            {MDF_ACRYLIC_SUBCATEGORIES.map((sub) => {
+            {subConfig.items.map((sub) => {
               const selected = activeSubcategory === sub.slug;
               return (
                 <button
@@ -549,9 +671,9 @@ export default function GallerySection({
               );
             })}
           </div>
+        ) : (
+          <div className="mb-6" />
         )}
-
-        {!isCutoutCategory && <div className="mb-6" />}
 
         {/* 3D Tilt Cards Grid */}
         <div

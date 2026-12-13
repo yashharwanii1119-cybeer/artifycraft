@@ -6,7 +6,11 @@ import GallerySection from './components/GallerySection';
 import CraftsmanshipSection from './components/CraftsmanshipSection';
 import Footer from './components/Footer';
 import CartDrawer from './components/CartDrawer';
-import { GALLERY_CATEGORIES, MDF_ACRYLIC_SUBCATEGORIES } from './data/studioData';
+import {
+  CLOCK_ACCESSORIES_SUBCATEGORIES,
+  GALLERY_CATEGORIES,
+  MDF_ACRYLIC_SUBCATEGORIES,
+} from './data/studioData';
 
 export default function App() {
   const [studioConfig, setStudioConfig] = useState({
@@ -26,7 +30,15 @@ export default function App() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const slug = params.get('category');
-    if (slug && MDF_ACRYLIC_SUBCATEGORIES.some((s) => s.slug === slug)) {
+    if (!slug) return;
+
+    const inCutouts = MDF_ACRYLIC_SUBCATEGORIES.some((s) => s.slug === slug);
+    const inClock = CLOCK_ACCESSORIES_SUBCATEGORIES.some((s) => s.slug === slug);
+
+    if (inClock && !inCutouts) {
+      setActiveCategory('Clock Accessories');
+      setActiveSubcategory(slug);
+    } else if (inCutouts) {
       setActiveCategory('MDF & Acrylic Cutouts');
       setActiveSubcategory(slug);
     }
@@ -42,8 +54,8 @@ export default function App() {
     window.history.replaceState({}, '', url.toString());
   };
 
-  const handleSelectCutoutSubcategory = (sub) => {
-    setActiveCategory('MDF & Acrylic Cutouts');
+  const handleSelectSubcategory = (sub, targetCategory) => {
+    setActiveCategory(targetCategory);
     setActiveSubcategory(sub.slug);
     syncCategoryQueryParam(sub.slug);
 
@@ -55,10 +67,8 @@ export default function App() {
 
   const handleChangeCategory = (category) => {
     setActiveCategory(category);
-    if (category !== 'MDF & Acrylic Cutouts') {
-      setActiveSubcategory(null);
-      syncCategoryQueryParam(null);
-    }
+    setActiveSubcategory(null);
+    syncCategoryQueryParam(null);
   };
 
   const handleChangeSubcategory = (slug) => {
@@ -127,8 +137,9 @@ export default function App() {
       <Navbar
         cartCount={totalCount}
         onOpenCart={() => setCartOpen(true)}
+        activeCategory={activeCategory}
         activeSubcategory={activeSubcategory}
-        onSelectCutoutSubcategory={handleSelectCutoutSubcategory}
+        onSelectSubcategory={handleSelectSubcategory}
       />
 
       <main>

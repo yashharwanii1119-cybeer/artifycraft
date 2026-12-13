@@ -1,20 +1,41 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ShoppingBag, Sparkles, Menu, X, ChevronDown } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MDF_ACRYLIC_SUBCATEGORIES } from '../data/studioData';
+import {
+  CLOCK_ACCESSORIES_SUBCATEGORIES,
+  MDF_ACRYLIC_SUBCATEGORIES,
+} from '../data/studioData';
+
+const DROPDOWN_MENUS = [
+  {
+    key: 'cutouts',
+    label: 'MDF & Acrylic cutout',
+    panelTitle: 'Cutout Categories',
+    categoryName: 'MDF & Acrylic Cutouts',
+    items: MDF_ACRYLIC_SUBCATEGORIES,
+  },
+  {
+    key: 'clock',
+    label: 'Clock Accessories',
+    panelTitle: 'Clock Components',
+    categoryName: 'Clock Accessories',
+    items: CLOCK_ACCESSORIES_SUBCATEGORIES,
+  },
+];
 
 export default function Navbar({
   cartCount,
   onOpenCart,
+  activeCategory,
   activeSubcategory,
-  onSelectCutoutSubcategory,
+  onSelectSubcategory,
 }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [desktopDropdownOpen, setDesktopDropdownOpen] = useState(false);
-  const [mobileDropdownOpen, setMobileDropdownOpen] = useState(false);
+  const [openDesktopMenu, setOpenDesktopMenu] = useState(null);
+  const [openMobileMenu, setOpenMobileMenu] = useState(null);
 
-  const dropdownRef = useRef(null);
+  const navContainerRef = useRef(null);
   const hoverCloseTimer = useRef(null);
 
   useEffect(() => {
@@ -25,13 +46,13 @@ export default function Navbar({
 
   useEffect(() => {
     const handleClickOutside = (e) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
-        setDesktopDropdownOpen(false);
+      if (navContainerRef.current && !navContainerRef.current.contains(e.target)) {
+        setOpenDesktopMenu(null);
       }
     };
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
-        setDesktopDropdownOpen(false);
+        setOpenDesktopMenu(null);
         setMobileOpen(false);
       }
     };
@@ -44,32 +65,26 @@ export default function Navbar({
     };
   }, []);
 
-  const openDesktopDropdown = () => {
+  const handleOpenDesktop = (menuKey) => {
     if (hoverCloseTimer.current) clearTimeout(hoverCloseTimer.current);
-    setDesktopDropdownOpen(true);
+    setOpenDesktopMenu(menuKey);
   };
 
-  const scheduleCloseDesktopDropdown = () => {
+  const handleScheduleCloseDesktop = () => {
     if (hoverCloseTimer.current) clearTimeout(hoverCloseTimer.current);
     hoverCloseTimer.current = setTimeout(() => {
-      setDesktopDropdownOpen(false);
+      setOpenDesktopMenu(null);
     }, 140);
   };
 
-  const handleSubcategoryClick = (sub) => {
-    setDesktopDropdownOpen(false);
-    setMobileDropdownOpen(false);
+  const handleSubcategoryClick = (sub, categoryName) => {
+    setOpenDesktopMenu(null);
+    setOpenMobileMenu(null);
     setMobileOpen(false);
-    if (onSelectCutoutSubcategory) {
-      onSelectCutoutSubcategory(sub);
+    if (onSelectSubcategory) {
+      onSelectSubcategory(sub, categoryName);
     }
   };
-
-  const navLinks = [
-    { label: 'Studio', href: '#name-studio' },
-    { label: '3D Gallery', href: '#gallery' },
-    { label: 'Craftsmanship', href: '#craftsmanship' },
-  ];
 
   return (
     <header
@@ -112,112 +127,120 @@ export default function Navbar({
           </div>
         </a>
 
-        {/* Desktop & Tablet Nav */}
-        <nav className="hidden md:flex items-center gap-5 lg:gap-7">
+        {/* Desktop Nav */}
+        <nav ref={navContainerRef} className="hidden lg:flex items-center gap-5 xl:gap-7">
           <a
-            href={navLinks[0].href}
-            className="whitespace-nowrap text-sm font-medium text-[#9EB3AC] hover:text-[#F7F3EB] transition-colors relative py-1 group"
+            href="#name-studio"
+            className="whitespace-nowrap text-[13px] xl:text-sm font-medium text-[#9EB3AC] hover:text-[#F7F3EB] transition-colors relative py-1 group"
           >
-            {navLinks[0].label}
+            Studio
             <span className="absolute bottom-0 left-0 w-0 h-[1.5px] bg-gradient-to-r from-[#D4AF37] to-[#E6C775] transition-all duration-300 group-hover:w-full" />
           </a>
 
-          {/* MDF & Acrylic cutout Dropdown */}
-          <div
-            ref={dropdownRef}
-            className="relative"
-            onMouseEnter={openDesktopDropdown}
-            onMouseLeave={scheduleCloseDesktopDropdown}
-          >
-            <button
-              type="button"
-              aria-expanded={desktopDropdownOpen}
-              aria-haspopup="menu"
-              onClick={() => setDesktopDropdownOpen((prev) => !prev)}
-              className={`whitespace-nowrap inline-flex items-center gap-1.5 text-sm font-medium transition-colors relative py-1 group ${
-                desktopDropdownOpen
-                  ? 'text-[#E6C775]'
-                  : 'text-[#9EB3AC] hover:text-[#F7F3EB]'
-              }`}
-            >
-              <span>MDF &amp; Acrylic cutout</span>
-              <ChevronDown
-                className={`w-4 h-4 text-[#D4AF37] transition-transform duration-200 ${
-                  desktopDropdownOpen ? 'rotate-180' : 'rotate-0'
-                }`}
-              />
-              <span
-                className={`absolute bottom-0 left-0 h-[1.5px] bg-gradient-to-r from-[#D4AF37] to-[#E6C775] transition-all duration-300 ${
-                  desktopDropdownOpen ? 'w-full' : 'w-0 group-hover:w-full'
-                }`}
-              />
-            </button>
-
-            <AnimatePresence>
-              {desktopDropdownOpen && (
-                <motion.div
-                  role="menu"
-                  initial={{ opacity: 0, y: 8, scale: 0.98 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 6, scale: 0.98 }}
-                  transition={{ duration: 0.16, ease: 'easeOut' }}
-                  className="absolute left-0 top-full pt-2.5 z-50 w-64"
+          {DROPDOWN_MENUS.map((menu) => {
+            const isOpen = openDesktopMenu === menu.key;
+            return (
+              <div
+                key={menu.key}
+                className="relative"
+                onMouseEnter={() => handleOpenDesktop(menu.key)}
+                onMouseLeave={handleScheduleCloseDesktop}
+              >
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  aria-haspopup="menu"
+                  onClick={() => setOpenDesktopMenu((prev) => (prev === menu.key ? null : menu.key))}
+                  className={`whitespace-nowrap inline-flex items-center gap-1.5 text-[13px] xl:text-sm font-medium transition-colors relative py-1 group ${
+                    isOpen ? 'text-[#E6C775]' : 'text-[#9EB3AC] hover:text-[#F7F3EB]'
+                  }`}
                 >
-                  <div className="bg-white rounded-2xl shadow-[0_22px_50px_rgba(3,14,11,0.45)] border border-[#0B2B26]/10 py-2 overflow-hidden">
-                    <div className="px-4 py-1.5 mb-1 border-b border-[#0B2B26]/10 flex items-center justify-between">
-                      <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#10332D]">
-                        Cutout Categories
-                      </span>
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
-                    </div>
-                    {MDF_ACRYLIC_SUBCATEGORIES.map((sub) => {
-                      const isActive = activeSubcategory === sub.slug;
-                      return (
-                        <button
-                          key={sub.slug}
-                          type="button"
-                          role="menuitem"
-                          onClick={() => handleSubcategoryClick(sub)}
-                          className={`w-full text-left px-4 py-2.5 text-[13.5px] font-medium flex items-center justify-between transition-colors duration-150 ${
-                            isActive
-                              ? 'bg-[#0B2B26] text-[#F7F3EB]'
-                              : 'text-[#242C29] hover:bg-[#10332D] hover:text-[#F7F3EB]'
-                          }`}
-                        >
-                          <span>{sub.label}</span>
-                          <span
-                            className={`w-1.5 h-1.5 rounded-full transition-opacity ${
-                              isActive
-                                ? 'bg-[#D4AF37] opacity-100'
-                                : 'bg-[#D4AF37] opacity-0 group-hover:opacity-100'
-                            }`}
-                          />
-                        </button>
-                      );
-                    })}
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
+                  <span>{menu.label}</span>
+                  <ChevronDown
+                    className={`w-4 h-4 text-[#D4AF37] transition-transform duration-200 ${
+                      isOpen ? 'rotate-180' : 'rotate-0'
+                    }`}
+                  />
+                  <span
+                    className={`absolute bottom-0 left-0 h-[1.5px] bg-gradient-to-r from-[#D4AF37] to-[#E6C775] transition-all duration-300 ${
+                      isOpen ? 'w-full' : 'w-0 group-hover:w-full'
+                    }`}
+                  />
+                </button>
 
-          {navLinks.slice(1).map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="whitespace-nowrap text-sm font-medium text-[#9EB3AC] hover:text-[#F7F3EB] transition-colors relative py-1 group"
-            >
-              {item.label}
-              <span className="absolute bottom-0 left-0 w-0 h-[1.5px] bg-gradient-to-r from-[#D4AF37] to-[#E6C775] transition-all duration-300 group-hover:w-full" />
-            </a>
-          ))}
+                <AnimatePresence>
+                  {isOpen && (
+                    <motion.div
+                      role="menu"
+                      aria-label={menu.label}
+                      initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: 6, scale: 0.98 }}
+                      transition={{ duration: 0.16, ease: 'easeOut' }}
+                      className="absolute left-0 top-full pt-2.5 z-50 w-64"
+                    >
+                      <div className="bg-white rounded-2xl shadow-[0_22px_50px_rgba(3,14,11,0.45)] border border-[#0B2B26]/10 py-2 overflow-hidden">
+                        <div className="px-4 py-1.5 mb-1 border-b border-[#0B2B26]/10 flex items-center justify-between">
+                          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#10332D]">
+                            {menu.panelTitle}
+                          </span>
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
+                        </div>
+                        {menu.items.map((sub) => {
+                          const isActive =
+                            activeCategory === menu.categoryName &&
+                            activeSubcategory === sub.slug;
+                          return (
+                            <button
+                              key={sub.slug}
+                              type="button"
+                              role="menuitem"
+                              onClick={() => handleSubcategoryClick(sub, menu.categoryName)}
+                              className={`w-full text-left px-4 py-2.5 text-[13.5px] font-medium flex items-center justify-between transition-colors duration-150 ${
+                                isActive
+                                  ? 'bg-[#0B2B26] text-[#F7F3EB]'
+                                  : 'text-[#242C29] hover:bg-[#10332D] hover:text-[#F7F3EB]'
+                              }`}
+                            >
+                              <span>{sub.label}</span>
+                              <span
+                                className={`w-1.5 h-1.5 rounded-full transition-opacity ${
+                                  isActive ? 'bg-[#D4AF37] opacity-100' : 'bg-[#D4AF37] opacity-0'
+                                }`}
+                              />
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            );
+          })}
+
+          <a
+            href="#gallery"
+            className="whitespace-nowrap text-[13px] xl:text-sm font-medium text-[#9EB3AC] hover:text-[#F7F3EB] transition-colors relative py-1 group"
+          >
+            3D Gallery
+            <span className="absolute bottom-0 left-0 w-0 h-[1.5px] bg-gradient-to-r from-[#D4AF37] to-[#E6C775] transition-all duration-300 group-hover:w-full" />
+          </a>
+
+          <a
+            href="#craftsmanship"
+            className="whitespace-nowrap text-[13px] xl:text-sm font-medium text-[#9EB3AC] hover:text-[#F7F3EB] transition-colors relative py-1 group"
+          >
+            Craftsmanship
+            <span className="absolute bottom-0 left-0 w-0 h-[1.5px] bg-gradient-to-r from-[#D4AF37] to-[#E6C775] transition-all duration-300 group-hover:w-full" />
+          </a>
         </nav>
 
         {/* Actions */}
         <div className="flex items-center gap-3 shrink-0">
           <a
             href="#name-studio"
-            className="hidden lg:inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold tracking-wide bg-[#153029] border border-[#D4AF37]/40 text-[#E6C775] hover:bg-[#D4AF37] hover:text-[#0D1F1A] transition-all duration-300"
+            className="hidden xl:inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold tracking-wide bg-[#153029] border border-[#D4AF37]/40 text-[#E6C775] hover:bg-[#D4AF37] hover:text-[#0D1F1A] transition-all duration-300"
           >
             <Sparkles className="w-3.5 h-3.5" />
             Design Studio
@@ -239,7 +262,7 @@ export default function Navbar({
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="md:hidden p-2 rounded-lg bg-[#153029] border border-[#26493F] text-[#F7F3EB]"
+            className="lg:hidden p-2 rounded-lg bg-[#153029] border border-[#26493F] text-[#F7F3EB]"
             aria-label="Toggle Menu"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -247,14 +270,14 @@ export default function Navbar({
         </div>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Mobile & Tablet Menu */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-[#0D1F1A]/95 backdrop-blur-xl border-b border-[#26493F] overflow-hidden"
+            className="lg:hidden bg-[#0D1F1A]/95 backdrop-blur-xl border-b border-[#26493F] overflow-hidden"
           >
             <div className="px-4 py-4 flex flex-col gap-2 max-h-[calc(100vh-4.5rem)] overflow-y-auto">
               <a
@@ -265,67 +288,83 @@ export default function Navbar({
                 Studio
               </a>
 
-              {/* Mobile Tap Accordion for MDF & Acrylic cutout */}
-              <div className="rounded-xl overflow-hidden">
-                <button
-                  type="button"
-                  aria-expanded={mobileDropdownOpen}
-                  onClick={() => setMobileDropdownOpen((prev) => !prev)}
-                  className="w-full py-2.5 px-3 rounded-lg text-sm font-medium text-[#F7F3EB] hover:bg-[#153029] transition-colors flex items-center justify-between"
-                >
-                  <span>MDF &amp; Acrylic cutout</span>
-                  <ChevronDown
-                    className={`w-4 h-4 text-[#D4AF37] transition-transform duration-200 ${
-                      mobileDropdownOpen ? 'rotate-180' : 'rotate-0'
-                    }`}
-                  />
-                </button>
-
-                <AnimatePresence>
-                  {mobileDropdownOpen && (
-                    <motion.div
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: 'auto' }}
-                      exit={{ opacity: 0, height: 0 }}
-                      className="overflow-hidden mt-1.5"
+              {DROPDOWN_MENUS.map((menu) => {
+                const isExpanded = openMobileMenu === menu.key;
+                return (
+                  <div key={menu.key} className="rounded-xl overflow-hidden">
+                    <button
+                      type="button"
+                      aria-expanded={isExpanded}
+                      onClick={() =>
+                        setOpenMobileMenu((prev) => (prev === menu.key ? null : menu.key))
+                      }
+                      className="w-full py-2.5 px-3 rounded-lg text-sm font-medium text-[#F7F3EB] hover:bg-[#153029] transition-colors flex items-center justify-between"
                     >
-                      <div className="bg-white rounded-xl shadow-[0_14px_34px_rgba(3,14,11,0.4)] border border-[#0B2B26]/10 py-1.5">
-                        {MDF_ACRYLIC_SUBCATEGORIES.map((sub) => {
-                          const isActive = activeSubcategory === sub.slug;
-                          return (
-                            <button
-                              key={sub.slug}
-                              type="button"
-                              onClick={() => handleSubcategoryClick(sub)}
-                              className={`w-full text-left px-4 py-2.5 text-sm font-medium flex items-center justify-between transition-colors ${
-                                isActive
-                                  ? 'bg-[#0B2B26] text-[#F7F3EB]'
-                                  : 'text-[#242C29] hover:bg-[#10332D] hover:text-[#F7F3EB]'
-                              }`}
-                            >
-                              <span>{sub.label}</span>
-                              {isActive && (
-                                <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
-                              )}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
+                      <span>{menu.label}</span>
+                      <ChevronDown
+                        className={`w-4 h-4 text-[#D4AF37] transition-transform duration-200 ${
+                          isExpanded ? 'rotate-180' : 'rotate-0'
+                        }`}
+                      />
+                    </button>
 
-              {navLinks.slice(1).map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="py-2.5 px-3 rounded-lg text-sm font-medium text-[#F7F3EB] hover:bg-[#153029] transition-colors"
-                >
-                  {item.label}
-                </a>
-              ))}
+                    <AnimatePresence>
+                      {isExpanded && (
+                        <motion.div
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: 'auto' }}
+                          exit={{ opacity: 0, height: 0 }}
+                          className="overflow-hidden mt-1.5"
+                        >
+                          <div
+                            data-mobile-panel={menu.key}
+                            className="bg-white rounded-xl shadow-[0_14px_34px_rgba(3,14,11,0.4)] border border-[#0B2B26]/10 py-1.5"
+                          >
+                            {menu.items.map((sub) => {
+                              const isActive =
+                                activeCategory === menu.categoryName &&
+                                activeSubcategory === sub.slug;
+                              return (
+                                <button
+                                  key={sub.slug}
+                                  type="button"
+                                  onClick={() => handleSubcategoryClick(sub, menu.categoryName)}
+                                  className={`w-full text-left px-4 py-2.5 text-sm font-medium flex items-center justify-between transition-colors ${
+                                    isActive
+                                      ? 'bg-[#0B2B26] text-[#F7F3EB]'
+                                      : 'text-[#242C29] hover:bg-[#10332D] hover:text-[#F7F3EB]'
+                                  }`}
+                                >
+                                  <span>{sub.label}</span>
+                                  {isActive && (
+                                    <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
+                                  )}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              })}
+
+              <a
+                href="#gallery"
+                onClick={() => setMobileOpen(false)}
+                className="py-2.5 px-3 rounded-lg text-sm font-medium text-[#F7F3EB] hover:bg-[#153029] transition-colors"
+              >
+                3D Gallery
+              </a>
+
+              <a
+                href="#craftsmanship"
+                onClick={() => setMobileOpen(false)}
+                className="py-2.5 px-3 rounded-lg text-sm font-medium text-[#F7F3EB] hover:bg-[#153029] transition-colors"
+              >
+                Craftsmanship
+              </a>
             </div>
           </motion.div>
         )}
