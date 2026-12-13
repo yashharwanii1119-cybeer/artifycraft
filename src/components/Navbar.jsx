@@ -236,14 +236,6 @@ export default function Navbar({
           })}
 
           <a
-            href="#gallery"
-            className="whitespace-nowrap text-[12.5px] xl:text-[13px] font-medium text-[#9EB3AC] hover:text-[#F7F3EB] transition-colors relative py-1 group"
-          >
-            3D Gallery
-            <span className="absolute bottom-0 left-0 w-0 h-[1.5px] bg-gradient-to-r from-[#D4AF37] to-[#E6C775] transition-all duration-300 group-hover:w-full" />
-          </a>
-
-          <a
             href="#craftsmanship"
             className="whitespace-nowrap text-[12.5px] xl:text-[13px] font-medium text-[#9EB3AC] hover:text-[#F7F3EB] transition-colors relative py-1 group"
           >
@@ -365,14 +357,6 @@ export default function Navbar({
                   </div>
                 );
               })}
-
-              <a
-                href="#gallery"
-                onClick={() => setMobileOpen(false)}
-                className="py-2.5 px-3 rounded-lg text-sm font-medium text-[#F7F3EB] hover:bg-[#153029] transition-colors"
-              >
-                3D Gallery
-              </a>
 
               <a
                 href="#craftsmanship"
