@@ -44,6 +44,7 @@ export default function ProductDetailPage({
   const isGaneshaMarble = item?.id === 'np-atelier-03';
   const isSnakePlantMarble = item?.id === 'np-atelier-04';
   const isSukhSagarDirectory = item?.id === 'np-ritwikas-05';
+  const isAuspiciousCircular = item?.id === 'np-ritwikas-06';
   const LINE_MAX_CHARS = { line1: 16, line2: 16, line3: 48, line4: 12 };
   const APT_ROW_PLACEHOLDERS = [
     'e.g., 101 - RAVI THAKUR',
@@ -101,6 +102,13 @@ export default function ProductDetailPage({
     rows: Array.from({ length: 8 }, () => ({ text: '', visible: true })),
   });
   const [sukhData, setSukhData] = useState(makeEmptySukhData);
+  const makeEmptyAuspiciousData = () => ({
+    title: '',
+    couple1: '',
+    couple2: '',
+    flatNo: '',
+  });
+  const [auspiciousData, setAuspiciousData] = useState(makeEmptyAuspiciousData);
   const getFontObj = (id) => STUDIO_FONTS.find((f) => f.id === id) || STUDIO_FONTS[0];
   const updateLine = (key, patch) => {
     setLines((prev) => ({ ...prev, [key]: { ...prev[key], ...patch } }));
@@ -116,6 +124,7 @@ export default function ProductDetailPage({
     setGaneshaData(makeEmptyGaneshaData());
     setSnakeData(makeEmptySnakeData());
     setSukhData(makeEmptySukhData());
+    setAuspiciousData(makeEmptyAuspiciousData());
     setLines({
       line1: { label: 'Line 1 — Primary Title', text: '', visible: true, fontId: 'cinzel', x: 0, y: 0, size: 28 },
       line2: { label: 'Line 2 — Second Title', text: '', visible: true, fontId: 'cinzel', x: 0, y: 0, size: 22 },
@@ -540,6 +549,77 @@ export default function ProductDetailPage({
                               </span>
                             );
                           })}
+                        </div>
+                      </>
+                    ) : isAuspiciousCircular ? (
+                      <>
+                        {/* Zone 1: Upper Main Residence / Family Title */}
+                        <div
+                          style={{ left: '20%', width: '60%', top: '22%', height: '13%' }}
+                          className="absolute z-10 flex items-center justify-center text-center pointer-events-none overflow-hidden"
+                        >
+                          {auspiciousData.title && (
+                            <span
+                              style={{ fontFamily: "'Cinzel', 'Noto Sans Devanagari', serif" }}
+                              className={`${
+                                auspiciousData.title.length > 12
+                                  ? 'text-[clamp(0.85rem,2vw,1.2rem)]'
+                                  : 'text-[clamp(1.05rem,2.6vw,1.5rem)]'
+                              } font-bold text-[#B8862D] leading-tight whitespace-nowrap`}
+                            >
+                              {auspiciousData.title}
+                            </span>
+                          )}
+                        </div>
+
+                        {/* Zone 2: Upper Couple / Elder Names Line */}
+                        <div
+                          style={{ left: '18%', width: '64%', top: '36%', height: '9.5%' }}
+                          className="absolute z-10 flex items-center justify-center text-center pointer-events-none overflow-hidden"
+                        >
+                          {auspiciousData.couple1 && (
+                            <span
+                              style={{ fontFamily: "'Great Vibes', cursive" }}
+                              className={`${
+                                auspiciousData.couple1.length > 18
+                                  ? 'text-[clamp(0.75rem,1.7vw,1rem)]'
+                                  : 'text-[clamp(0.9rem,2.1vw,1.25rem)]'
+                              } text-[#A67524] leading-tight whitespace-nowrap`}
+                            >
+                              {auspiciousData.couple1}
+                            </span>
+                          )}
+                        </div>
+
+                        {/* Zone 3: Lower Family / Next-Generation Names Line */}
+                        <div
+                          style={{ left: '22%', width: '56%', top: '52.5%', height: '8.5%' }}
+                          className="absolute z-10 flex items-center justify-center text-center pointer-events-none overflow-hidden"
+                        >
+                          {auspiciousData.couple2 && (
+                            <span
+                              style={{ fontFamily: "'Great Vibes', cursive" }}
+                              className={`${
+                                auspiciousData.couple2.length > 18
+                                  ? 'text-[clamp(0.7rem,1.6vw,0.95rem)]'
+                                  : 'text-[clamp(0.85rem,2vw,1.15rem)]'
+                              } text-[#A67524] leading-tight whitespace-nowrap`}
+                            >
+                              {auspiciousData.couple2}
+                            </span>
+                          )}
+                        </div>
+
+                        {/* Zone 4: Bottom Center House / Flat Number */}
+                        <div
+                          style={{ left: '30%', width: '40%', top: '62%', height: '8%' }}
+                          className="absolute z-10 flex items-center justify-center text-center pointer-events-none overflow-hidden"
+                        >
+                          {auspiciousData.flatNo && (
+                            <span className="text-[clamp(0.8rem,1.9vw,1.05rem)] font-bold tracking-[0.1em] text-[#B8862D] whitespace-nowrap">
+                              {auspiciousData.flatNo}
+                            </span>
+                          )}
                         </div>
                       </>
                     ) : (
@@ -1149,6 +1229,83 @@ export default function ProductDetailPage({
                   ))}
                 </div>
               </div>
+            ) : isNameplate && isAuspiciousCircular ? (
+              <div
+                data-testid="nameplate-personalizer"
+                className="rounded-2xl bg-[#F7FAF8] border border-[#D1E3D8] p-4 sm:p-5 space-y-3"
+              >
+                <span className="block text-xs font-semibold uppercase tracking-[0.18em] text-[#14532D]">
+                  Circular Marble &amp; Ganesha Layout
+                </span>
+
+                <div className="rounded-xl bg-white border border-[#D1E3D8] p-2.5">
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-[11px] font-semibold text-[#0F1F17]">Main Title / Family Name</span>
+                    <span className="text-[10px] text-[#475569]">{auspiciousData.title.length}/18</span>
+                  </div>
+                  <input
+                    type="text"
+                    maxLength={18}
+                    value={auspiciousData.title}
+                    onChange={(e) =>
+                      setAuspiciousData((p) => ({ ...p, title: e.target.value.slice(0, 18) }))
+                    }
+                    placeholder="e.g., विनायक / VINAYAK"
+                    className="w-full px-2.5 py-1.5 rounded-lg bg-[#F7FAF8] border border-[#D1E3D8] text-sm text-[#0F1F17]"
+                  />
+                </div>
+
+                <div className="rounded-xl bg-white border border-[#D1E3D8] p-2.5">
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-[11px] font-semibold text-[#0F1F17]">Primary Names Line</span>
+                    <span className="text-[10px] text-[#475569]">{auspiciousData.couple1.length}/26</span>
+                  </div>
+                  <input
+                    type="text"
+                    maxLength={26}
+                    value={auspiciousData.couple1}
+                    onChange={(e) =>
+                      setAuspiciousData((p) => ({ ...p, couple1: e.target.value.slice(0, 26) }))
+                    }
+                    placeholder="e.g., Kiran & Madhu"
+                    className="w-full px-2.5 py-1.5 rounded-lg bg-[#F7FAF8] border border-[#D1E3D8] text-sm text-[#0F1F17]"
+                  />
+                </div>
+
+                <div className="rounded-xl bg-white border border-[#D1E3D8] p-2.5">
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-[11px] font-semibold text-[#0F1F17]">Secondary Names Line</span>
+                    <span className="text-[10px] text-[#475569]">{auspiciousData.couple2.length}/28</span>
+                  </div>
+                  <input
+                    type="text"
+                    maxLength={28}
+                    value={auspiciousData.couple2}
+                    onChange={(e) =>
+                      setAuspiciousData((p) => ({ ...p, couple2: e.target.value.slice(0, 28) }))
+                    }
+                    placeholder="e.g., Abhishek & Prateek"
+                    className="w-full px-2.5 py-1.5 rounded-lg bg-[#F7FAF8] border border-[#D1E3D8] text-sm text-[#0F1F17]"
+                  />
+                </div>
+
+                <div className="rounded-xl bg-white border border-[#D1E3D8] p-2.5">
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-[11px] font-semibold text-[#0F1F17]">House / Flat Number</span>
+                    <span className="text-[10px] text-[#475569]">{auspiciousData.flatNo.length}/10</span>
+                  </div>
+                  <input
+                    type="text"
+                    maxLength={10}
+                    value={auspiciousData.flatNo}
+                    onChange={(e) =>
+                      setAuspiciousData((p) => ({ ...p, flatNo: e.target.value.slice(0, 10) }))
+                    }
+                    placeholder="e.g., B-204"
+                    className="w-full px-2.5 py-1.5 rounded-lg bg-[#F7FAF8] border border-[#D1E3D8] text-sm text-[#0F1F17]"
+                  />
+                </div>
+              </div>
             ) : isNameplate && (
               <div
                 data-testid="nameplate-personalizer"
@@ -1449,6 +1606,15 @@ export default function ProductDetailPage({
                             .join(' • '),
                           houseNumber: sukhData.blockNo,
                           fontName: 'Montserrat',
+                        }
+                      : isAuspiciousCircular
+                      ? {
+                          houseName: auspiciousData.title,
+                          familyNames: [auspiciousData.couple1, auspiciousData.couple2]
+                            .filter(Boolean)
+                            .join(' • '),
+                          houseNumber: auspiciousData.flatNo,
+                          fontName: 'Cinzel',
                         }
                       : isNameplate
                       ? {
