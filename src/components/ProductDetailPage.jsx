@@ -210,14 +210,8 @@ export default function ProductDetailPage({
                 {isNameplate ? (
                   <div
                     data-testid="live-nameplate-plate"
-                    className="relative aspect-square w-full max-w-[340px] rounded-xl overflow-hidden flex items-center justify-center text-center border border-[#D4AF37]/40 shadow-[0_22px_48px_rgba(15,31,23,0.28)] bg-white"
+                    className="relative aspect-square w-full max-w-[340px] rounded-xl overflow-hidden flex items-center justify-center text-center border border-[#D4AF37]/40 shadow-xl bg-white"
                   >
-                    {/* 4 Corner Mounting Studs */}
-                    <span className="absolute top-3 left-3 z-20 w-2.5 h-2.5 rounded-full bg-gradient-to-br from-[#FFF1C1] to-[#B08423] shadow-sm" />
-                    <span className="absolute top-3 right-3 z-20 w-2.5 h-2.5 rounded-full bg-gradient-to-br from-[#FFF1C1] to-[#B08423] shadow-sm" />
-                    <span className="absolute bottom-3 left-3 z-20 w-2.5 h-2.5 rounded-full bg-gradient-to-br from-[#FFF1C1] to-[#B08423] shadow-sm" />
-                    <span className="absolute bottom-3 right-3 z-20 w-2.5 h-2.5 rounded-full bg-gradient-to-br from-[#FFF1C1] to-[#B08423] shadow-sm" />
-
                     {(item.blankImage || item.image) && (
                       <img
                         src={item.blankImage || item.image}
