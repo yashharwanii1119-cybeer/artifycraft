@@ -116,7 +116,7 @@ export default function NameStudio({
   });
 
   return (
-    <section id="name-studio" className="relative py-20 sm:py-28 border-t border-[#D1E3D8]">
+    <section id="name-studio" className="relative py-20 sm:py-28 ">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header Row */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-14">
@@ -451,7 +451,7 @@ export default function NameStudio({
             </div>
 
             {/* Action Bar below Step 4 */}
-            <div className="pt-5 border-t border-[#D1E3D8] space-y-4">
+            <div className="pt-5  space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 {/* Quantity Selector */}
                 <div className="flex items-center gap-3">

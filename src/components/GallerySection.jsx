@@ -660,7 +660,7 @@ function TiltGalleryCard({ item, onCustomizeInStudio, onAddGalleryItem }) {
       </div>
 
       {/* Compact Footer Control Strip (Expand Toggle + Open in New Tab Link) */}
-      <div className="flex items-center justify-between gap-2 pt-3.5 mt-4 border-t border-[#D1E3D8]">
+      <div className="flex items-center justify-between gap-2 pt-3.5 mt-4 ">
         <button
           type="button"
           data-testid="card-toggle"
@@ -703,7 +703,7 @@ function TiltGalleryCard({ item, onCustomizeInStudio, onAddGalleryItem }) {
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden"
           >
-            <div className="pt-4 mt-4 border-t border-[#D1E3D8] space-y-4">
+            <div className="pt-4 mt-4  space-y-4">
               <p className="text-xs sm:text-sm text-[#374151] leading-relaxed">
                 {item.subtitle}
               </p>
@@ -813,7 +813,7 @@ export default function GallerySection({
   return (
     <section
       id="gallery"
-      className={`relative ${isFullCatalog ? "pt-28 sm:pt-32 pb-20 sm:pb-28" : "py-20 sm:py-28"} border-t border-[#D1E3D8]/60 bg-white/20 backdrop-blur-[2px]`}
+      className={`relative ${isFullCatalog ? "pt-28 sm:pt-32 pb-20 sm:pb-28" : "py-20 sm:py-28"}  bg-white/20 backdrop-blur-[2px]`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
@@ -897,7 +897,7 @@ export default function GallerySection({
             {showClockBaseShapes && (
               <div
                 data-testid="mdf-clock-base-shapes"
-                className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#D1E3D8]"
+                className="flex flex-wrap items-center gap-2 pt-2 "
               >
                 <span className="text-[11px] uppercase tracking-[0.18em] text-[#14532D] mr-1">
                   MDF Clock Base Shapes:

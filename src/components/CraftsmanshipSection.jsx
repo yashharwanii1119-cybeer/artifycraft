@@ -36,7 +36,7 @@ export default function CraftsmanshipSection() {
   return (
     <section
       id="craftsmanship"
-      className="relative py-20 sm:py-28 border-t border-[#D1E3D8] bg-white/60 backdrop-blur-sm"
+      className="relative py-20 sm:py-28  bg-white/60 backdrop-blur-sm"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
@@ -85,7 +85,7 @@ export default function CraftsmanshipSection() {
                   </p>
                 </div>
 
-                <ul className="space-y-2 pt-5 border-t border-[#D1E3D8]">
+                <ul className="space-y-2 pt-5 ">
                   {pillar.specs.map((spec) => (
                     <li key={spec} className="flex items-center gap-2.5 text-xs text-[#0F1F17]">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#14532D]" />
