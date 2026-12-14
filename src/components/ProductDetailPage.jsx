@@ -86,6 +86,158 @@ export default function ProductDetailPage({
   const isGaneshaRoofSquare = item?.id === 'np-ritwikas-08';
   const isRadhaKrishnaHorizontal = item?.id === 'np-ritwikas-09';
   const isMarbleChevron = item?.id === 'np-ritwikas-10';
+  const WA_PLATE_CONFIGS = {
+    'np-ritwikas-11': {
+      layoutName: 'Black & Rose-Gold Copper Plaque Layout',
+      fields: [
+        { key: 'topText', label: 'Top Mantra / Prefix', placeholder: 'e.g., || जय श्री श्याम ||', maxLength: 24 },
+        { key: 'mainTitle', label: 'Main Residence Title', placeholder: 'e.g., KRISHNA\nNIWAS', maxLength: 24, multiline: true },
+        { key: 'subNames', label: 'Family / Couple Names', placeholder: 'e.g., KISHAN & MADHU', maxLength: 28 },
+        { key: 'flatNo', label: 'House / Flat Number', placeholder: 'e.g., B-204', maxLength: 10 },
+      ],
+      zones: {
+        topText: { left: '16%', top: '12%', width: '35%', height: '9%', align: 'center', fontFamily: "'Cinzel', serif", fontWeight: 600, color: '#E8C5B0', maxFontPx: 14, minFontPx: 8 },
+        mainTitle: { left: '14%', top: '24%', width: '39%', height: '38%', align: 'center', fontFamily: "'Oswald', sans-serif", fontWeight: 800, color: '#F5E6DC', maxFontPx: 30, minFontPx: 12, uppercase: true, tracking: '0.03em' },
+        subNames: { left: '16%', top: '67%', width: '35%', height: '12%', align: 'center', fontFamily: "'Oswald', sans-serif", fontWeight: 700, color: '#E8C5B0', maxFontPx: 15, minFontPx: 8, uppercase: true },
+        flatNo: { left: '61%', top: '39%', width: '27%', height: '22%', align: 'center', fontFamily: "'Oswald', sans-serif", fontWeight: 800, color: '#181412', maxFontPx: 26, minFontPx: 11 },
+      },
+    },
+    'np-ritwikas-12': {
+      layoutName: 'Circular Ganesha Side-Medallion Layout',
+      fields: [
+        { key: 'topText', label: 'Greeting / Prefix', placeholder: 'e.g., Welcome to our', maxLength: 22 },
+        { key: 'mainTitle', label: 'Main Residence Title', placeholder: 'e.g., Happy\nPlace', maxLength: 24, multiline: true },
+        { key: 'subNames', label: 'Family / Couple Names', placeholder: 'e.g., RAVI\nKAVITA', maxLength: 28, multiline: true },
+        { key: 'flatNo', label: 'House / Flat Number', placeholder: 'e.g., B-204', maxLength: 10 },
+      ],
+      zones: {
+        topText: { left: '22%', top: '25%', width: '36%', height: '7%', align: 'center', fontFamily: "'Great Vibes', cursive", fontWeight: 500, color: '#E8C476', maxFontPx: 15, minFontPx: 9 },
+        mainTitle: { left: '18%', top: '33%', width: '44%', height: '26%', align: 'center', fontFamily: "'Great Vibes', cursive", fontWeight: 600, color: '#E6B84C', maxFontPx: 34, minFontPx: 14 },
+        subNames: { left: '22%', top: '63%', width: '36%', height: '18%', align: 'center', fontFamily: "'Oswald', sans-serif", fontWeight: 700, color: '#F3E2B3', maxFontPx: 18, minFontPx: 9, uppercase: true },
+        flatNo: { left: '65%', top: '43%', width: '21%', height: '14%', align: 'center', fontFamily: "'Oswald', sans-serif", fontWeight: 800, color: '#1A1510', maxFontPx: 20, minFontPx: 9 },
+      },
+    },
+    'np-ritwikas-13': {
+      layoutName: 'Circular Marble & Gold Bottom-Medallion Layout',
+      fields: [
+        { key: 'mainTitle', label: 'Main Residence Title', placeholder: 'e.g., Shreeji\nKrupa', maxLength: 24, multiline: true },
+        { key: 'flatNo', label: 'House / Flat Number', placeholder: 'e.g., B-204', maxLength: 10 },
+      ],
+      zones: {
+        mainTitle: { left: '20%', top: '20%', width: '60%', height: '38%', align: 'center', fontFamily: "'Great Vibes', cursive", fontWeight: 600, color: '#E6C26B', maxFontPx: 42, minFontPx: 16 },
+        flatNo: { left: '38%', top: '71%', width: '24%', height: '14%', align: 'center', fontFamily: "'Oswald', sans-serif", fontWeight: 800, color: '#141210', maxFontPx: 22, minFontPx: 10 },
+      },
+    },
+    'np-ritwikas-14': {
+      layoutName: 'Panchmukhi Hanuman & Golden Flute Layout',
+      fields: [
+        { key: 'flatNo', label: 'House / Flat Number', placeholder: 'e.g., 422', maxLength: 10 },
+        { key: 'mainTitle', label: 'Main Residence Title', placeholder: 'e.g., Hanumat Kripa', maxLength: 22 },
+        { key: 'subNames', label: 'Family / Surname', placeholder: "e.g., Sharma's", maxLength: 22 },
+      ],
+      zones: {
+        flatNo: { left: '72%', top: '19%', width: '18%', height: '14%', align: 'center', fontFamily: "'Oswald', sans-serif", fontWeight: 800, color: '#4A2C11', maxFontPx: 24, minFontPx: 11 },
+        mainTitle: { left: '50%', top: '48%', width: '43%', height: '19%', align: 'center', fontFamily: "'Cinzel', serif", fontWeight: 800, color: '#4A2C11', maxFontPx: 26, minFontPx: 12 },
+        subNames: { left: '54%', top: '69%', width: '36%', height: '13%', align: 'center', fontFamily: "'Great Vibes', cursive", fontWeight: 600, color: '#4A2C11', maxFontPx: 24, minFontPx: 11 },
+      },
+    },
+    'np-ritwikas-15': {
+      layoutName: 'Cream & Walnut Pendant-Lamp Layout',
+      fields: [
+        { key: 'topText', label: 'Greeting / Prefix', placeholder: 'e.g., Welcome to our', maxLength: 22 },
+        { key: 'mainTitle', label: 'Main Residence Title', placeholder: 'e.g., Happy Place', maxLength: 24 },
+        { key: 'subNames', label: 'Family / Couple Names', placeholder: 'e.g., RAHUL & PRIYA SHARMA', maxLength: 32 },
+        { key: 'flatNo', label: 'House / Flat Number', placeholder: 'e.g., B-204', maxLength: 10 },
+      ],
+      zones: {
+        topText: { left: '34%', top: '23%', width: '36%', height: '9%', align: 'center', fontFamily: "'Great Vibes', cursive", fontWeight: 500, color: '#4A2E14', maxFontPx: 18, minFontPx: 10 },
+        mainTitle: { left: '30%', top: '34%', width: '44%', height: '20%', align: 'center', fontFamily: "'Great Vibes', cursive", fontWeight: 600, color: '#3E240D', maxFontPx: 34, minFontPx: 14 },
+        subNames: { left: '30%', top: '57%', width: '44%', height: '11%', align: 'center', fontFamily: "'Oswald', sans-serif", fontWeight: 700, color: '#2B1B0E', maxFontPx: 15, minFontPx: 8, uppercase: true },
+        flatNo: { left: '41%', top: '74%', width: '22%', height: '10%', align: 'center', fontFamily: "'Oswald', sans-serif", fontWeight: 800, color: '#2A1D12', maxFontPx: 20, minFontPx: 10 },
+      },
+    },
+    'np-ritwikas-16': {
+      layoutName: 'Mountain Lake & Lantern Scenic Layout',
+      fields: [
+        { key: 'flatNo', label: 'House / Flat Number', placeholder: 'e.g., 201', maxLength: 10 },
+        { key: 'topText', label: 'Greeting / Prefix', placeholder: 'e.g., Welcome to', maxLength: 20 },
+        { key: 'mainTitle', label: 'Main Family / Residence Title', placeholder: "e.g., YOGI'S", maxLength: 18 },
+        { key: 'subNames', label: 'Tagline / Subtitle', placeholder: 'e.g., Every Family\nhas a story', maxLength: 30, multiline: true },
+      ],
+      zones: {
+        flatNo: { left: '38%', top: '11%', width: '24%', height: '9%', align: 'center', fontFamily: "'Oswald', sans-serif", fontWeight: 700, color: '#1E293B', maxFontPx: 18, minFontPx: 10 },
+        topText: { left: '28%', top: '32%', width: '44%', height: '10%', align: 'center', fontFamily: "'Great Vibes', cursive", fontWeight: 600, color: '#5A3410', maxFontPx: 22, minFontPx: 11 },
+        mainTitle: { left: '22%', top: '42%', width: '56%', height: '16%', align: 'center', fontFamily: "'Cinzel', serif", fontWeight: 800, color: '#1E293B', maxFontPx: 32, minFontPx: 14, uppercase: true },
+        subNames: { left: '28%', top: '59%', width: '44%', height: '16%', align: 'center', fontFamily: "'Cinzel', serif", fontWeight: 700, color: '#7F1D1D', maxFontPx: 16, minFontPx: 9 },
+      },
+    },
+    'np-ritwikas-17': {
+      layoutName: 'Krishna Peacock Feather & Flute Layout',
+      fields: [
+        { key: 'flatNo', label: 'House / Flat Number', placeholder: 'e.g., 3', maxLength: 10 },
+        { key: 'mainTitle', label: 'Main Residence Title', placeholder: 'e.g., कृष्णाय', maxLength: 22 },
+        { key: 'subNames', label: 'Family / Surname', placeholder: "e.g., Jain's", maxLength: 22 },
+      ],
+      zones: {
+        flatNo: { left: '72%', top: '19%', width: '18%', height: '14%', align: 'center', fontFamily: "'Oswald', sans-serif", fontWeight: 800, color: '#3E240D', maxFontPx: 24, minFontPx: 11 },
+        mainTitle: { left: '50%', top: '50%', width: '43%', height: '19%', align: 'center', fontFamily: "'Cinzel', serif", fontWeight: 800, color: '#3E240D', maxFontPx: 28, minFontPx: 12 },
+        subNames: { left: '54%', top: '71%', width: '36%', height: '13%', align: 'center', fontFamily: "'Great Vibes', cursive", fontWeight: 600, color: '#3E240D', maxFontPx: 24, minFontPx: 11 },
+      },
+    },
+    'np-ritwikas-18': {
+      layoutName: 'Wooden Temple Bell & Diya Layout',
+      fields: [
+        { key: 'mainTitle', label: 'Main Residence Title', placeholder: "e.g., JAIN'S", maxLength: 20 },
+        { key: 'subNames', label: 'Family / Couple Names', placeholder: 'e.g., Kishan & Madhu', maxLength: 28 },
+        { key: 'flatNo', label: 'House / Flat Number', placeholder: 'e.g., B-204', maxLength: 10 },
+      ],
+      zones: {
+        mainTitle: { left: '47%', top: '20%', width: '43%', height: '24%', align: 'center', fontFamily: "'Oswald', sans-serif", fontWeight: 800, color: '#2B180A', maxFontPx: 32, minFontPx: 14, uppercase: true },
+        subNames: { left: '47%', top: '56%', width: '43%', height: '14%', align: 'center', fontFamily: "'Great Vibes', cursive", fontWeight: 600, color: '#3A210F', maxFontPx: 22, minFontPx: 10 },
+        flatNo: { left: '54%', top: '72%', width: '29%', height: '11%', align: 'center', fontFamily: "'Oswald', sans-serif", fontWeight: 700, color: '#2B180A', maxFontPx: 18, minFontPx: 9 },
+      },
+    },
+    'np-ritwikas-19': {
+      layoutName: 'Square Marble House & Heart Divider Layout',
+      fields: [
+        { key: 'mainTitle', label: 'Main Residence Title', placeholder: "e.g., Aru's Home", maxLength: 22 },
+        { key: 'subNames', label: 'Family / Couple Names', placeholder: 'e.g., Kishan & Madhu', maxLength: 28 },
+        { key: 'flatNo', label: 'House / Flat Number', placeholder: 'e.g., 302', maxLength: 10 },
+      ],
+      zones: {
+        mainTitle: { left: '16%', top: '43%', width: '68%', height: '15%', align: 'center', fontFamily: "'Oswald', sans-serif", fontWeight: 800, color: '#181512', maxFontPx: 30, minFontPx: 12 },
+        subNames: { left: '20%', top: '65%', width: '60%', height: '12%', align: 'center', fontFamily: "'Great Vibes', cursive", fontWeight: 600, color: '#2A2118', maxFontPx: 24, minFontPx: 11 },
+        flatNo: { left: '34%', top: '79%', width: '32%', height: '10%', align: 'center', fontFamily: "'Oswald', sans-serif", fontWeight: 800, color: '#181512', maxFontPx: 20, minFontPx: 10 },
+      },
+    },
+    'np-ritwikas-20': {
+      layoutName: 'Dark Wood Peacock & Floral Layout',
+      fields: [
+        { key: 'flatNo', label: 'House / Flat Number', placeholder: 'e.g., B-201', maxLength: 10 },
+        { key: 'mainTitle', label: 'Main Residence Title', placeholder: 'e.g., Vrindavan', maxLength: 22 },
+        { key: 'subNames', label: 'Family / Couple Names', placeholder: 'e.g., Sonu & Neeta', maxLength: 28 },
+      ],
+      zones: {
+        flatNo: { left: '72%', top: '13%', width: '18%', height: '9%', align: 'right', fontFamily: "'Oswald', sans-serif", fontWeight: 700, color: '#F3E2B3', maxFontPx: 16, minFontPx: 9 },
+        mainTitle: { left: '46%', top: '24%', width: '44%', height: '24%', align: 'center', fontFamily: "'Great Vibes', cursive", fontWeight: 600, color: '#E6B84C', maxFontPx: 34, minFontPx: 14 },
+        subNames: { left: '46%', top: '62%', width: '44%', height: '15%', align: 'center', fontFamily: "'Cinzel', serif", fontWeight: 700, color: '#E6B84C', maxFontPx: 20, minFontPx: 10 },
+      },
+    },
+    'np-ritwikas-21': {
+      layoutName: 'Wooden Om & Stone Wall Layout',
+      fields: [
+        { key: 'mainTitle', label: 'Main Residence Title', placeholder: 'e.g., SHIV DHAM', maxLength: 22 },
+        { key: 'subNames', label: 'Family / Couple Names', placeholder: 'e.g., Kishan & Madhu', maxLength: 28 },
+        { key: 'flatNo', label: 'House / Flat Number', placeholder: 'e.g., B-204', maxLength: 10 },
+      ],
+      zones: {
+        mainTitle: { left: '38%', top: '19%', width: '53%', height: '24%', align: 'center', fontFamily: "'Oswald', sans-serif", fontWeight: 800, color: '#2B180A', maxFontPx: 32, minFontPx: 14, uppercase: true },
+        subNames: { left: '38%', top: '57%', width: '53%', height: '14%', align: 'center', fontFamily: "'Great Vibes', cursive", fontWeight: 600, color: '#3A210F', maxFontPx: 22, minFontPx: 10 },
+        flatNo: { left: '48%', top: '72%', width: '33%', height: '11%', align: 'center', fontFamily: "'Oswald', sans-serif", fontWeight: 700, color: '#2B180A', maxFontPx: 18, minFontPx: 9 },
+      },
+    },
+  };
+  const waPlateConfig = WA_PLATE_CONFIGS[item?.id] || null;
   const LINE_MAX_CHARS = { line1: 16, line2: 16, line3: 48, line4: 12 };
   const APT_ROW_PLACEHOLDERS = [
     'e.g., 101 - RAVI THAKUR',
@@ -176,6 +328,13 @@ export default function ProductDetailPage({
     flatNo: '',
   });
   const [chevronData, setChevronData] = useState(makeEmptyChevronData);
+  const makeEmptyWaLayoutData = () => ({
+    topText: '',
+    mainTitle: '',
+    subNames: '',
+    flatNo: '',
+  });
+  const [waLayoutData, setWaLayoutData] = useState(makeEmptyWaLayoutData);
   const getFontObj = (id) => STUDIO_FONTS.find((f) => f.id === id) || STUDIO_FONTS[0];
   const updateLine = (key, patch) => {
     setLines((prev) => ({ ...prev, [key]: { ...prev[key], ...patch } }));
@@ -196,6 +355,7 @@ export default function ProductDetailPage({
     setRoofData(makeEmptyRoofData());
     setRkData(makeEmptyRkData());
     setChevronData(makeEmptyChevronData());
+    setWaLayoutData(makeEmptyWaLayoutData());
     setLines({
       line1: { label: 'Line 1 — Primary Title', text: '', visible: true, fontId: 'cinzel', x: 0, y: 0, size: 28 },
       line2: { label: 'Line 2 — Second Title', text: '', visible: true, fontId: 'cinzel', x: 0, y: 0, size: 22 },
@@ -950,6 +1110,72 @@ export default function ProductDetailPage({
                             />
                           )}
                         </div>
+                      </>
+                    ) : waPlateConfig ? (
+                      <>
+                        {waPlateConfig.fields.map((field) => {
+                          const z = waPlateConfig.zones[field.key];
+                          const val = waLayoutData[field.key];
+                          if (!z || !val) return null;
+                          const displayVal = z.uppercase ? val.toUpperCase() : val;
+                          return (
+                            <div
+                              key={field.key}
+                              style={{
+                                left: z.left,
+                                top: z.top,
+                                width: z.width,
+                                height: z.height,
+                                justifyContent:
+                                  z.align === 'left'
+                                    ? 'flex-start'
+                                    : z.align === 'right'
+                                      ? 'flex-end'
+                                      : 'center',
+                                textAlign: z.align || 'center',
+                              }}
+                              className="absolute z-10 flex items-center pointer-events-none overflow-hidden"
+                            >
+                              {field.multiline || displayVal.includes('\n') ? (
+                                <span
+                                  style={{
+                                    fontFamily: z.fontFamily,
+                                    fontWeight: z.fontWeight,
+                                    color: z.color,
+                                    letterSpacing: z.tracking || 'normal',
+                                  }}
+                                  className="leading-[1.08] whitespace-pre-line w-full"
+                                >
+                                  <AutoFitText
+                                    text={displayVal}
+                                    maxFontPx={z.maxFontPx}
+                                    minFontPx={z.minFontPx}
+                                    style={{
+                                      fontFamily: z.fontFamily,
+                                      fontWeight: z.fontWeight,
+                                      color: z.color,
+                                      letterSpacing: z.tracking || 'normal',
+                                    }}
+                                    className="leading-[1.08] whitespace-pre-line"
+                                  />
+                                </span>
+                              ) : (
+                                <AutoFitText
+                                  text={displayVal}
+                                  maxFontPx={z.maxFontPx}
+                                  minFontPx={z.minFontPx}
+                                  style={{
+                                    fontFamily: z.fontFamily,
+                                    fontWeight: z.fontWeight,
+                                    color: z.color,
+                                    letterSpacing: z.tracking || 'normal',
+                                  }}
+                                  className="leading-none"
+                                />
+                              )}
+                            </div>
+                          );
+                        })}
                       </>
                     ) : (
                     <div className="absolute inset-0 z-10 flex flex-col items-center justify-center px-8 py-6 pointer-events-none">
@@ -1925,6 +2151,55 @@ export default function ProductDetailPage({
                   />
                 </div>
               </div>
+            ) : isNameplate && waPlateConfig ? (
+              <div
+                data-testid="nameplate-personalizer"
+                className="rounded-2xl bg-[#F7FAF8] border border-[#D1E3D8] p-4 sm:p-5 space-y-3"
+              >
+                <span className="block text-xs font-semibold uppercase tracking-[0.18em] text-[#14532D]">
+                  {waPlateConfig.layoutName}
+                </span>
+
+                {waPlateConfig.fields.map((field) => (
+                  <div key={field.key} className="rounded-xl bg-white border border-[#D1E3D8] p-2.5">
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="text-[11px] font-semibold text-[#0F1F17]">{field.label}</span>
+                      <span className="text-[10px] text-[#475569]">
+                        {waLayoutData[field.key].length}/{field.maxLength}
+                      </span>
+                    </div>
+                    {field.multiline ? (
+                      <textarea
+                        rows={2}
+                        maxLength={field.maxLength}
+                        value={waLayoutData[field.key]}
+                        onChange={(e) =>
+                          setWaLayoutData((p) => ({
+                            ...p,
+                            [field.key]: e.target.value.slice(0, field.maxLength),
+                          }))
+                        }
+                        placeholder={field.placeholder}
+                        className="w-full px-2.5 py-1.5 rounded-lg bg-[#F7FAF8] border border-[#D1E3D8] text-sm text-[#0F1F17] resize-none"
+                      />
+                    ) : (
+                      <input
+                        type="text"
+                        maxLength={field.maxLength}
+                        value={waLayoutData[field.key]}
+                        onChange={(e) =>
+                          setWaLayoutData((p) => ({
+                            ...p,
+                            [field.key]: e.target.value.slice(0, field.maxLength),
+                          }))
+                        }
+                        placeholder={field.placeholder}
+                        className="w-full px-2.5 py-1.5 rounded-lg bg-[#F7FAF8] border border-[#D1E3D8] text-sm text-[#0F1F17]"
+                      />
+                    )}
+                  </div>
+                ))}
+              </div>
             ) : isNameplate && (
               <div
                 data-testid="nameplate-personalizer"
@@ -2266,6 +2541,13 @@ export default function ProductDetailPage({
                           familyNames: chevronData.members.filter(Boolean).join(' • '),
                           houseNumber: chevronData.flatNo,
                           fontName: 'Oswald',
+                        }
+                      : waPlateConfig
+                      ? {
+                          houseName: [waLayoutData.topText, waLayoutData.mainTitle].filter(Boolean).join(' — '),
+                          familyNames: waLayoutData.subNames,
+                          houseNumber: waLayoutData.flatNo,
+                          fontName: 'Studio Custom',
                         }
                       : isNameplate
                       ? {
