@@ -555,7 +555,7 @@ export default function ProductDetailPage({
                       <>
                         {/* Zone 1: Upper Main Residence / Family Title */}
                         <div
-                          style={{ left: '20%', width: '60%', top: '21%', height: '10.5%' }}
+                          style={{ left: '20%', width: '60%', top: '21%', height: '15.5%' }}
                           className="absolute z-10 flex items-center justify-center text-center pointer-events-none overflow-hidden"
                         >
                           {auspiciousData.title && (
@@ -574,7 +574,7 @@ export default function ProductDetailPage({
 
                         {/* Zone 2: Upper Couple / Elder Names Line */}
                         <div
-                          style={{ left: '18%', width: '64%', top: '32.5%', height: '6.5%' }}
+                          style={{ left: '18%', width: '64%', top: '44.5%', height: '7%' }}
                           className="absolute z-10 flex items-center justify-center text-center pointer-events-none overflow-hidden"
                         >
                           {auspiciousData.couple1 && (
@@ -593,7 +593,7 @@ export default function ProductDetailPage({
 
                         {/* Zone 3: Lower Family / Next-Generation Names Line */}
                         <div
-                          style={{ left: '22%', width: '56%', top: '44.5%', height: '7%' }}
+                          style={{ left: '18%', width: '64%', top: '51.5%', height: '7%' }}
                           className="absolute z-10 flex items-center justify-center text-center pointer-events-none overflow-hidden"
                         >
                           {auspiciousData.couple2 && (
@@ -612,7 +612,7 @@ export default function ProductDetailPage({
 
                         {/* Zone 4: Bottom Center House / Flat Number */}
                         <div
-                          style={{ left: '30%', width: '40%', top: '53.5%', height: '7.5%' }}
+                          style={{ left: '30%', width: '40%', top: '59%', height: '7.5%' }}
                           className="absolute z-10 flex items-center justify-center text-center pointer-events-none overflow-hidden"
                         >
                           {auspiciousData.flatNo && (
