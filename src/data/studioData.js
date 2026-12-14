@@ -1030,6 +1030,25 @@ export const GALLERY_ITEMS = [
     motif: 'print-vishnu',
     accent: '#E6C775',
   },
+  ...Array.from({ length: 50 }, (_, idx) => {
+    const num = String(idx + 1).padStart(2, '0');
+    const isWooden = idx % 3 === 0;
+    return {
+      id: `np-atelier-${num}`,
+      category: 'Nameplates',
+      subcategory: isWooden ? 'wooden-nameplate' : 'nameplate',
+      title: isWooden ? `Bespoke Wood & Acrylic Nameplate ${num}` : `Bespoke Mirror Acrylic Nameplate ${num}`,
+      subtitle: 'Custom laser-cut luxury nameplate with raised 3D lettering, mirror acrylic accents & concealed mounting',
+      material: isWooden ? 'Seasoned Timber + 3mm Mirror Acrylic' : '5mm Cast Acrylic + Mirror Gold',
+      dimensions: '14" × 6" • 5mm',
+      price: isWooden ? 1450 : 1290,
+      finishes: ['Mirror Gold', 'Mirror Silver', 'Rose Gold', 'Matte Black'],
+      image: `${import.meta.env.BASE_URL}images/nameplates/nameplate-${num}.png`,
+      preset: { text: 'Aarohi', fontId: 'great-vibes', finishId: 'mirror-gold', widthInches: 14 },
+      motif: 'nameplate',
+      accent: '#D4AF37',
+    };
+  }),
 ];
 
 export const WHATSAPP_NUMBER = '919820000000'; // Replaceable studio concierge number
