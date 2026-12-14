@@ -564,7 +564,6 @@ export function MotifArtwork({ item }) {
 }
 
 function TiltGalleryCard({ item, onCustomizeInStudio, onAddGalleryItem }) {
-  const [isExpanded, setIsExpanded] = React.useState(false);
   const [selectedFinish, setSelectedFinish] = React.useState(item.finishes?.[0] || null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -599,21 +598,12 @@ function TiltGalleryCard({ item, onCustomizeInStudio, onAddGalleryItem }) {
       onMouseLeave={handleMouseLeave}
       style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
       onClick={() => { window.location.hash = `#/product/${item.id}`; }}
-      className={`group relative rounded-3xl bg-white/80 backdrop-blur-md border p-5 sm:p-6 flex flex-col cursor-pointer transition-colors duration-300 shadow-[0_12px_32px_rgba(15,31,23,0.06)] ${
-        isExpanded
-          ? 'border-[#14532D]/50'
-          : 'border-[#D1E3D8] hover:border-[#14532D]/40'
-      }`}
+      className="group relative rounded-3xl bg-white/80 backdrop-blur-md border border-[#D1E3D8] hover:border-[#14532D]/40 p-5 sm:p-6 flex flex-col cursor-pointer transition-colors duration-300 shadow-[0_12px_32px_rgba(15,31,23,0.06)]"
     >
       {/* Artwork Stage — Minimal Closed Header Visual */}
       <button
         type="button"
-        aria-expanded={isExpanded}
         aria-label={`Toggle details for ${item.title}`}
-        onClick={(e) => {
-          e.stopPropagation();
-          setIsExpanded((prev) => !prev);
-        }}
         style={{ transform: 'translateZ(20px)' }}
         className="relative w-full aspect-[4/3] rounded-2xl bg-[#F7FAF8] border border-[#D1E3D8] overflow-hidden flex items-center justify-center p-4 mb-4 text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#14532D]/30"
       >
@@ -659,90 +649,6 @@ function TiltGalleryCard({ item, onCustomizeInStudio, onAddGalleryItem }) {
           </span>
         )}
       </div>
-
-      {/* Smooth Inline Expansion Drawer */}
-      <AnimatePresence initial={false}>
-        {isExpanded && (
-          <motion.div
-            data-testid="card-expanded-body"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden"
-          >
-            <div className="pt-4 mt-4  space-y-4">
-              <p className="text-xs sm:text-sm text-[#374151] leading-relaxed">
-                {item.subtitle}
-              </p>
-
-              <div className="space-y-1.5 text-[11px] font-medium text-[#475569]">
-                <div className="flex items-center gap-1.5">
-                  <Layers className="w-3.5 h-3.5 text-[#14532D] shrink-0" />
-                  <span>{item.material}</span>
-                </div>
-                {item.dimensions && (
-                  <div className="flex items-center gap-1.5">
-                    <Ruler className="w-3.5 h-3.5 text-[#14532D] shrink-0" />
-                    <span>{item.dimensions}</span>
-                  </div>
-                )}
-              </div>
-
-              {item.finishes && item.finishes.length > 0 && (
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {item.finishes.map((finish) => {
-                    const active = selectedFinish === finish;
-                    return (
-                      <button
-                        key={finish}
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setSelectedFinish(finish);
-                        }}
-                        className={`px-2.5 py-1 rounded-md text-[11px] font-medium border transition-all ${
-                          active
-                            ? 'bg-[linear-gradient(135deg,#E8C86B_0%,#CFA239_55%,#B08423_100%)] text-[#14261B] font-semibold border-[#F6E29E] shadow-[0_4px_16px_rgba(212,175,55,0.32)]'
-                            : 'bg-[#F7FAF8] hover:bg-[#F0F6F2] text-[#374151] border-[#D1E3D8]'
-                        }`}
-                      >
-                        {finish}
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-
-              <div className="grid grid-cols-2 gap-2.5 pt-1">
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onCustomizeInStudio(item.preset);
-                  }}
-                  className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#F7FAF8] hover:bg-[#F0F6F2] border border-[#D1E3D8] hover:border-[#14532D]/50 text-[#0F1F17] text-xs font-medium transition-all"
-                >
-                  <Sliders className="w-3.5 h-3.5 text-[#14532D]" />
-                  Customize
-                </button>
-
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onAddGalleryItem(item, selectedFinish);
-                  }}
-                  className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#14532D] hover:bg-[#15803D] text-white text-xs font-bold hover:brightness-110 transition-all"
-                >
-                  <ShoppingBag className="w-3.5 h-3.5" />
-                  Add Piece
-                </button>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </motion.article>
   );
 }
