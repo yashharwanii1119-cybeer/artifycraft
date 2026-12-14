@@ -252,6 +252,21 @@ export default function ProductDetailPage({
         subNames: { left: '36%', top: '57%', width: '53%', height: '17%', align: 'center', fontFamily: "'Great Vibes', cursive", fontWeight: 600, color: '#3B1E0B', maxFontPx: 22, minFontPx: 10 },
       },
     },
+    'np-ritwikas-wooden-02': {
+      layoutName: 'Live-Edge Organic Wood Slab Layout',
+      fields: [
+        { key: 'topText', label: 'Top Greeting / Prefix', placeholder: 'e.g., Welcome to', maxLength: 22 },
+        { key: 'mainTitle', label: 'Main Residence / Family Title', placeholder: 'e.g., SHARMA\nFARM HOUSE', maxLength: 26, multiline: true },
+        { key: 'subNames', label: 'Family Member Names', placeholder: 'e.g., Ravi & Madhu', maxLength: 36, multiline: true },
+        { key: 'flatNo', label: 'Flat / Plot Number', placeholder: 'e.g., PLOT 24', maxLength: 12 },
+      ],
+      zones: {
+        topText: { left: '25%', top: '24%', width: '48%', height: '11%', align: 'center', fontFamily: "'Great Vibes', cursive", fontWeight: 600, color: '#F5D58E', maxFontPx: 20, minFontPx: 10 },
+        mainTitle: { left: '18%', top: '36%', width: '62%', height: '24%', align: 'center', fontFamily: "'Cinzel', serif", fontWeight: 700, color: '#F7D994', maxFontPx: 30, minFontPx: 12, uppercase: true },
+        subNames: { left: '22%', top: '61%', width: '54%', height: '14%', align: 'center', fontFamily: "'Great Vibes', cursive", fontWeight: 600, color: '#FCEBC7', maxFontPx: 22, minFontPx: 10 },
+        flatNo: { left: '34%', top: '75%', width: '30%', height: '10%', align: 'center', fontFamily: "'Oswald', sans-serif", fontWeight: 700, color: '#F5D58E', maxFontPx: 20, minFontPx: 10 },
+      },
+    },
   };
   const waPlateConfig = WA_PLATE_CONFIGS[item?.id] || null;
   const LINE_MAX_CHARS = { line1: 16, line2: 16, line3: 48, line4: 12 };
