@@ -267,6 +267,19 @@ export default function ProductDetailPage({
         flatNo: { left: '34%', top: '75%', width: '30%', height: '10%', align: 'center', fontFamily: "'Oswald', sans-serif", fontWeight: 700, color: '#F5D58E', maxFontPx: 20, minFontPx: 10 },
       },
     },
+    'np-ritwikas-wooden-03': {
+      layoutName: 'Krishna Face Outline Wooden Layout',
+      fields: [
+        { key: 'flatNo', label: 'Top Greeting / House No.', placeholder: 'e.g., B-204', maxLength: 16 },
+        { key: 'mainTitle', label: 'Main Residence / Family Title', placeholder: 'e.g., KRISHNA\nNIWAS', maxLength: 26, multiline: true },
+        { key: 'subNames', label: 'Family Member Names', placeholder: 'e.g., Kishan & Madhu', maxLength: 36, multiline: true },
+      ],
+      zones: {
+        flatNo: { left: '37%', top: '21%', width: '55%', height: '12%', align: 'center', fontFamily: "'Oswald', sans-serif", fontWeight: 700, color: '#3A1D0E', maxFontPx: 20, minFontPx: 10 },
+        mainTitle: { left: '36%', top: '35%', width: '57%', height: '25%', align: 'center', fontFamily: "'Cinzel', serif", fontWeight: 700, color: '#24130A', maxFontPx: 30, minFontPx: 12, uppercase: true },
+        subNames: { left: '37%', top: '62%', width: '55%', height: '18%', align: 'center', fontFamily: "'Great Vibes', cursive", fontWeight: 600, color: '#4A2613', maxFontPx: 22, minFontPx: 10 },
+      },
+    },
   };
   const waPlateConfig = WA_PLATE_CONFIGS[item?.id] || null;
   const LINE_MAX_CHARS = { line1: 16, line2: 16, line3: 48, line4: 12 };
