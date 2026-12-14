@@ -42,6 +42,7 @@ export default function ProductDetailPage({
   const isNameplate = item?.category === 'Nameplates';
   const isApartmentDirectory = item?.id === 'np-atelier-02';
   const isGaneshaMarble = item?.id === 'np-atelier-03';
+  const isSnakePlantMarble = item?.id === 'np-atelier-04';
   const LINE_MAX_CHARS = { line1: 16, line2: 16, line3: 48, line4: 12 };
   const APT_ROW_PLACEHOLDERS = [
     'e.g., 101 - RAVI THAKUR',
@@ -83,6 +84,14 @@ export default function ProductDetailPage({
     members: Array.from({ length: 4 }, () => ({ text: '', visible: true })),
   });
   const [ganeshaData, setGaneshaData] = useState(makeEmptyGaneshaData);
+  const SNAKE_PLACEHOLDERS = ['e.g., Kishan', 'e.g., Madhu', 'e.g., Anurag', 'e.g., Abhi'];
+  const makeEmptySnakeData = () => ({
+    flatNo: '',
+    line1: '',
+    line2: '',
+    members: Array.from({ length: 4 }, () => ({ text: '', visible: true })),
+  });
+  const [snakeData, setSnakeData] = useState(makeEmptySnakeData);
   const getFontObj = (id) => STUDIO_FONTS.find((f) => f.id === id) || STUDIO_FONTS[0];
   const updateLine = (key, patch) => {
     setLines((prev) => ({ ...prev, [key]: { ...prev[key], ...patch } }));
@@ -96,6 +105,7 @@ export default function ProductDetailPage({
     setAptData(makeEmptyAptData());
     setOpenAptRow(null);
     setGaneshaData(makeEmptyGaneshaData());
+    setSnakeData(makeEmptySnakeData());
     setLines({
       line1: { label: 'Line 1 — Primary Title', text: '', visible: true, fontId: 'cinzel', x: 0, y: 0, size: 28 },
       line2: { label: 'Line 2 — Second Title', text: '', visible: true, fontId: 'cinzel', x: 0, y: 0, size: 22 },
@@ -402,6 +412,60 @@ export default function ProductDetailPage({
                               {ganeshaData.flatNo}
                             </span>
                           )}
+                        </div>
+                      </>
+                    ) : isSnakePlantMarble ? (
+                      <>
+                        {/* Zone 1: Top-Left Flat / House Number */}
+                        <div
+                          style={{ left: '12%', width: '46%', top: '9%', height: '7%' }}
+                          className="absolute z-10 flex items-center justify-start text-left pointer-events-none overflow-hidden"
+                        >
+                          {snakeData.flatNo && (
+                            <span className="text-[clamp(0.7rem,1.6vw,0.95rem)] font-bold text-[#111827] whitespace-nowrap">
+                              {snakeData.flatNo}
+                            </span>
+                          )}
+                        </div>
+
+                        {/* Zone 2: Upper-Left Main Family / Home Title */}
+                        <div
+                          style={{ left: '11%', width: '48%', top: '16%', height: '21%' }}
+                          className="absolute z-10 flex flex-col items-start justify-center text-left pointer-events-none overflow-hidden"
+                        >
+                          {snakeData.line1 && (
+                            <span className="text-[clamp(0.95rem,2.3vw,1.35rem)] font-bold text-[#141414] leading-tight whitespace-nowrap">
+                              {snakeData.line1}
+                            </span>
+                          )}
+                          {snakeData.line2 && (
+                            <span className="text-[clamp(0.85rem,2vw,1.15rem)] font-bold text-[#141414] leading-tight whitespace-nowrap">
+                              {snakeData.line2}
+                            </span>
+                          )}
+                          {(snakeData.line1 ||
+                            snakeData.line2 ||
+                            snakeData.members.some((m) => m.visible && m.text.trim())) && (
+                            <div className="w-3/4 h-[1px] bg-[#8C6D3F] mt-1.5" />
+                          )}
+                        </div>
+
+                        {/* Zone 3: Lower-Left Family Member Names */}
+                        <div
+                          style={{ left: '11%', width: '46%', top: '42%', height: '36%' }}
+                          className="absolute z-10 flex flex-col items-start justify-start text-left pointer-events-none space-y-0.5 overflow-hidden"
+                        >
+                          {snakeData.members.map((m, idx) => {
+                            if (!m.visible || !m.text.trim()) return null;
+                            return (
+                              <span
+                                key={idx}
+                                className="text-[clamp(0.65rem,1.4vw,0.85rem)] font-semibold text-[#111827] leading-snug whitespace-nowrap"
+                              >
+                                {m.text}
+                              </span>
+                            );
+                          })}
                         </div>
                       </>
                     ) : (
@@ -781,6 +845,112 @@ export default function ProductDetailPage({
                   />
                 </div>
               </div>
+            ) : isNameplate && isSnakePlantMarble ? (
+              <div
+                data-testid="nameplate-personalizer"
+                className="rounded-2xl bg-[#F7FAF8] border border-[#D1E3D8] p-4 sm:p-5 space-y-3"
+              >
+                <span className="block text-xs font-semibold uppercase tracking-[0.18em] text-[#14532D]">
+                  Marble &amp; Snake-Plant Nameplate
+                </span>
+
+                <div className="rounded-xl bg-white border border-[#D1E3D8] p-2.5">
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-[11px] font-semibold text-[#0F1F17]">Flat / House Number</span>
+                    <span className="text-[10px] text-[#475569]">{snakeData.flatNo.length}/10</span>
+                  </div>
+                  <input
+                    type="text"
+                    maxLength={10}
+                    value={snakeData.flatNo}
+                    onChange={(e) =>
+                      setSnakeData((p) => ({ ...p, flatNo: e.target.value.slice(0, 10) }))
+                    }
+                    placeholder="e.g., B-204"
+                    className="w-full px-2.5 py-1.5 rounded-lg bg-[#F7FAF8] border border-[#D1E3D8] text-sm text-[#0F1F17]"
+                  />
+                </div>
+
+                <div className="grid grid-cols-2 gap-2.5">
+                  <div className="rounded-xl bg-white border border-[#D1E3D8] p-2.5">
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="text-[11px] font-semibold text-[#0F1F17]">Line 1</span>
+                      <span className="text-[10px] text-[#475569]">{snakeData.line1.length}/14</span>
+                    </div>
+                    <input
+                      type="text"
+                      maxLength={14}
+                      value={snakeData.line1}
+                      onChange={(e) =>
+                        setSnakeData((p) => ({ ...p, line1: e.target.value.slice(0, 14) }))
+                      }
+                      placeholder="e.g., JAIN'S"
+                      className="w-full px-2.5 py-1.5 rounded-lg bg-[#F7FAF8] border border-[#D1E3D8] text-sm text-[#0F1F17]"
+                    />
+                  </div>
+                  <div className="rounded-xl bg-white border border-[#D1E3D8] p-2.5">
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="text-[11px] font-semibold text-[#0F1F17]">Line 2</span>
+                      <span className="text-[10px] text-[#475569]">{snakeData.line2.length}/14</span>
+                    </div>
+                    <input
+                      type="text"
+                      maxLength={14}
+                      value={snakeData.line2}
+                      onChange={(e) =>
+                        setSnakeData((p) => ({ ...p, line2: e.target.value.slice(0, 14) }))
+                      }
+                      placeholder="e.g., HOME"
+                      className="w-full px-2.5 py-1.5 rounded-lg bg-[#F7FAF8] border border-[#D1E3D8] text-sm text-[#0F1F17]"
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  {snakeData.members.map((m, idx) => (
+                    <div key={idx} className="rounded-xl bg-white border border-[#D1E3D8] p-2.5 space-y-1.5">
+                      <div className="flex items-center justify-between">
+                        <span className="text-[11px] font-semibold text-[#0F1F17]">
+                          Member {idx + 1} ({m.text.length}/18)
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setSnakeData((p) => ({
+                              ...p,
+                              members: p.members.map((item, i) =>
+                                i === idx ? { ...item, visible: !item.visible } : item
+                              ),
+                            }))
+                          }
+                          className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border ${
+                            m.visible
+                              ? 'bg-[#14532D] text-white border-[#14532D]'
+                              : 'bg-[#F7FAF8] text-[#475569] border-[#D1E3D8]'
+                          }`}
+                        >
+                          {m.visible ? 'Show' : 'Hide'}
+                        </button>
+                      </div>
+                      <input
+                        type="text"
+                        maxLength={18}
+                        value={m.text}
+                        placeholder={SNAKE_PLACEHOLDERS[idx]}
+                        onChange={(e) =>
+                          setSnakeData((p) => ({
+                            ...p,
+                            members: p.members.map((item, i) =>
+                              i === idx ? { ...item, text: e.target.value.slice(0, 18) } : item
+                            ),
+                          }))
+                        }
+                        className="w-full px-2.5 py-1.5 rounded-lg bg-[#F7FAF8] border border-[#D1E3D8] text-xs text-[#0F1F17]"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
             ) : isNameplate && (
               <div
                 data-testid="nameplate-personalizer"
@@ -1058,6 +1228,16 @@ export default function ProductDetailPage({
                             .map((m) => m.text.trim())
                             .join(' • '),
                           houseNumber: ganeshaData.flatNo,
+                          fontName: 'Montserrat',
+                        }
+                      : isSnakePlantMarble
+                      ? {
+                          houseName: [snakeData.line1, snakeData.line2].filter(Boolean).join(' '),
+                          familyNames: snakeData.members
+                            .filter((m) => m.visible && m.text.trim())
+                            .map((m) => m.text.trim())
+                            .join(' • '),
+                          houseNumber: snakeData.flatNo,
                           fontName: 'Montserrat',
                         }
                       : isNameplate
