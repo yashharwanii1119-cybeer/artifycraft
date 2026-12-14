@@ -735,7 +735,7 @@ function TiltGalleryCard({ item, onCustomizeInStudio, onAddGalleryItem }) {
                         }}
                         className={`px-2.5 py-1 rounded-md text-[11px] font-medium border transition-all ${
                           active
-                            ? 'bg-[#14532D] text-white border-[#14532D] font-semibold'
+                            ? 'bg-[linear-gradient(135deg,#E8C86B_0%,#CFA239_55%,#B08423_100%)] text-[#16261C] font-semibold border-[#F3DC94] shadow-[0_4px_16px_rgba(212,175,55,0.28)]'
                             : 'bg-[#F7FAF8] hover:bg-[#F0F6F2] text-[#374151] border-[#D1E3D8]'
                         }`}
                       >
@@ -848,8 +848,8 @@ export default function GallerySection({
                 }}
                 className={`whitespace-nowrap px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium border transition-all ${
                   active
-                    ? 'bg-[#14532D] text-white border-[#14532D] font-semibold shadow-sm'
-                    : 'bg-[#F7FAF8] hover:bg-[#F0F6F2] text-[#374151] border-[#D1E3D8] hover:text-[#0F1F17] hover:border-[#14532D]/40'
+                    ? 'bg-[linear-gradient(135deg,#E8C86B_0%,#CFA239_55%,#B08423_100%)] text-[#16261C] font-semibold border-[#F3DC94] shadow-[0_4px_16px_rgba(212,175,55,0.28)]'
+                    : 'bg-[linear-gradient(135deg,rgba(212,175,55,0.16),rgba(180,142,38,0.08))] backdrop-blur-[10px] text-[#5C4308] border-[#D4AF37]/45 hover:border-[#D4AF37]/80 hover:-translate-y-[1px] hover:bg-[linear-gradient(135deg,rgba(212,175,55,0.24),rgba(180,142,38,0.14))]'
                 }`}
               >
                 {category}
@@ -867,8 +867,8 @@ export default function GallerySection({
                 onClick={() => onChangeSubcategory(null)}
                 className={`px-4 py-1.5 rounded-full text-xs font-medium tracking-wider border transition-all duration-300 ease-out ${
                   !activeSubcategory
-                    ? 'bg-[#166534] text-white border-[#166534] font-semibold'
-                    : 'bg-[#F7FAF8] hover:bg-[#F0F6F2] text-[#374151] border-[#D1E3D8] hover:text-[#0F1F17] hover:border-[#14532D]/40'
+                    ? 'bg-[linear-gradient(135deg,#E8C86B_0%,#CFA239_55%,#B08423_100%)] text-[#16261C] font-semibold border-[#F3DC94] shadow-[0_4px_16px_rgba(212,175,55,0.28)]'
+                    : 'bg-[linear-gradient(135deg,rgba(212,175,55,0.16),rgba(180,142,38,0.08))] backdrop-blur-[10px] text-[#5C4308] border-[#D4AF37]/45 hover:border-[#D4AF37]/80 hover:-translate-y-[1px] hover:bg-[linear-gradient(135deg,rgba(212,175,55,0.24),rgba(180,142,38,0.14))]'
                 }`}
               >
                 {subConfig.allLabel}
@@ -884,8 +884,8 @@ export default function GallerySection({
                     onClick={() => onChangeSubcategory(sub.slug)}
                     className={`px-4 py-1.5 rounded-full text-xs font-medium tracking-wider border transition-all duration-300 ease-out ${
                       selected
-                        ? 'bg-[#166534] text-white border-[#166534] font-semibold'
-                        : 'bg-[#F7FAF8] hover:bg-[#F0F6F2] text-[#374151] border-[#D1E3D8] hover:text-[#0F1F17] hover:border-[#14532D]/40'
+                        ? 'bg-[linear-gradient(135deg,#E8C86B_0%,#CFA239_55%,#B08423_100%)] text-[#16261C] font-semibold border-[#F3DC94] shadow-[0_4px_16px_rgba(212,175,55,0.28)]'
+                        : 'bg-[linear-gradient(135deg,rgba(212,175,55,0.16),rgba(180,142,38,0.08))] backdrop-blur-[10px] text-[#5C4308] border-[#D4AF37]/45 hover:border-[#D4AF37]/80 hover:-translate-y-[1px] hover:bg-[linear-gradient(135deg,rgba(212,175,55,0.24),rgba(180,142,38,0.14))]'
                     }`}
                   >
                     {sub.label}
@@ -907,8 +907,8 @@ export default function GallerySection({
                   onClick={() => onChangeSubcategory('mdf-clock-base')}
                   className={`px-3 py-1 rounded-full text-xs font-medium border transition-all ${
                     activeSubcategory === 'mdf-clock-base'
-                      ? 'bg-[#14532D] text-white border-[#14532D] font-semibold'
-                      : 'bg-[#F7FAF8] hover:bg-[#F0F6F2] text-[#374151] border-[#D1E3D8] hover:text-[#0F1F17]'
+                      ? 'bg-[linear-gradient(135deg,#E8C86B_0%,#CFA239_55%,#B08423_100%)] text-[#16261C] font-semibold border-[#F3DC94] shadow-[0_4px_16px_rgba(212,175,55,0.28)]'
+                      : 'bg-[linear-gradient(135deg,rgba(212,175,55,0.16),rgba(180,142,38,0.08))] backdrop-blur-[10px] text-[#5C4308] border-[#D4AF37]/45 hover:border-[#D4AF37]/80 hover:-translate-y-[1px] hover:bg-[linear-gradient(135deg,rgba(212,175,55,0.24),rgba(180,142,38,0.14))]'
                   }`}
                 >
                   All 4 Shapes
@@ -922,8 +922,8 @@ export default function GallerySection({
                       onClick={() => onChangeSubcategory(shape.slug)}
                       className={`px-3 py-1 rounded-full text-xs font-medium border transition-all ${
                         selected
-                          ? 'bg-[#14532D] text-white border-[#14532D] font-semibold'
-                          : 'bg-[#F7FAF8] hover:bg-[#F0F6F2] text-[#374151] border-[#D1E3D8] hover:text-[#0F1F17]'
+                          ? 'bg-[linear-gradient(135deg,#E8C86B_0%,#CFA239_55%,#B08423_100%)] text-[#16261C] font-semibold border-[#F3DC94] shadow-[0_4px_16px_rgba(212,175,55,0.28)]'
+                          : 'bg-[linear-gradient(135deg,rgba(212,175,55,0.16),rgba(180,142,38,0.08))] backdrop-blur-[10px] text-[#5C4308] border-[#D4AF37]/45 hover:border-[#D4AF37]/80 hover:-translate-y-[1px] hover:bg-[linear-gradient(135deg,rgba(212,175,55,0.24),rgba(180,142,38,0.14))]'
                       }`}
                     >
                       {shape.label}
