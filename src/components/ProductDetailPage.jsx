@@ -35,7 +35,8 @@ function AutoFitText({
       let size = maxFontPx;
       el.style.fontSize = `${size}px`;
       const maxW = parent.clientWidth - 4;
-      while (el.scrollWidth > maxW && size > minFontPx) {
+      const maxH = parent.clientHeight - 2;
+      while ((el.scrollWidth > maxW || (maxH > 0 && el.scrollHeight > maxH)) && size > minFontPx) {
         size -= 0.5;
         el.style.fontSize = `${size}px`;
       }
