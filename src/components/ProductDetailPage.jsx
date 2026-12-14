@@ -207,7 +207,7 @@ export default function ProductDetailPage({
               </div>
 
               <div className="relative z-10 flex-1 min-h-[15rem] flex items-center justify-center">
-                {isNameplate && previewMode === 'customizer' ? (
+                {isNameplate ? (
                   <div
                     data-testid="live-nameplate-plate"
                     className="relative aspect-square w-full max-w-[340px] rounded-xl overflow-hidden flex items-center justify-center text-center border border-[#D4AF37]/40 shadow-[0_22px_48px_rgba(15,31,23,0.28)] bg-white"
@@ -288,33 +288,6 @@ export default function ProductDetailPage({
                   </div>
                 )}
               </div>
-
-              {isNameplate && (
-                <div className="relative z-10 flex items-center justify-center gap-2 pt-4">
-                  <button
-                    type="button"
-                    onClick={() => setPreviewMode('customizer')}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all ${
-                      previewMode === 'customizer'
-                        ? 'bg-[#14532D] text-white border-[#14532D]'
-                        : 'bg-white text-[#374151] border-[#D1E3D8] hover:border-[#14532D]/40'
-                    }`}
-                  >
-                    1 — Live Plate
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setPreviewMode('photo')}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all ${
-                      previewMode === 'photo'
-                        ? 'bg-[#14532D] text-white border-[#14532D]'
-                        : 'bg-white text-[#374151] border-[#D1E3D8] hover:border-[#14532D]/40'
-                    }`}
-                  >
-                    2 — Full Wall Mockup
-                  </button>
-                </div>
-              )}
             </div>
           </div>
 
