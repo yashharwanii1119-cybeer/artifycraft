@@ -635,11 +635,11 @@ export default function ProductDetailPage({
                       <>
                         {/* Zone 1: Top Center Flat / House Number */}
                         <div
-                          style={{ left: '28%', width: '44%', top: '7.5%', height: '8.5%' }}
+                          style={{ left: '14%', width: '70%', top: '6.5%', height: '9%' }}
                           className="absolute z-10 flex items-center justify-center text-center pointer-events-none overflow-hidden"
                         >
                           {floralTealData.flatNo && (
-                            <span className="text-[clamp(0.7rem,1.6vw,0.95rem)] font-bold text-[#111827] whitespace-nowrap">
+                            <span className="text-[clamp(18px,3.2vw,30px)] font-extrabold tracking-[0.03em] text-[#111827] whitespace-nowrap">
                               {floralTealData.flatNo}
                             </span>
                           )}
@@ -647,13 +647,16 @@ export default function ProductDetailPage({
 
                         {/* Zone 2: Upper-Middle Greeting / Prefix Line */}
                         <div
-                          style={{ left: '24%', width: '52%', top: '17.5%', height: '10%' }}
+                          style={{ left: '14%', width: '70%', top: '16.5%', height: '9.5%' }}
                           className="absolute z-10 flex items-center justify-center text-center pointer-events-none overflow-hidden"
                         >
                           {floralTealData.greeting && (
                             <span
-                              style={{ fontFamily: "'Great Vibes', cursive" }}
-                              className="text-[clamp(0.85rem,2vw,1.2rem)] text-[#111827] leading-tight whitespace-nowrap"
+                              style={{
+                                fontFamily: "'Great Vibes', cursive",
+                                WebkitTextStroke: '0.3px currentColor',
+                              }}
+                              className="text-[clamp(16px,2.7vw,26px)] text-[#111827] leading-tight whitespace-nowrap"
                             >
                               {floralTealData.greeting}
                             </span>
@@ -662,16 +665,20 @@ export default function ProductDetailPage({
 
                         {/* Zone 3: Center Main Residence / Family Title */}
                         <div
-                          style={{ left: '14%', width: '72%', top: '29%', height: '27%' }}
+                          style={{ left: '14%', width: '70%', top: '26.5%', height: '29%' }}
                           className="absolute z-10 flex items-center justify-center text-center pointer-events-none overflow-hidden"
                         >
                           {floralTealData.mainTitle && (
                             <span
-                              style={{ fontFamily: "'Great Vibes', cursive" }}
+                              style={{
+                                fontFamily: "'Great Vibes', cursive",
+                                WebkitTextStroke: '0.6px currentColor',
+                                textShadow: '0 1px 1px rgba(14,77,78,0.18)',
+                              }}
                               className={`${
                                 floralTealData.mainTitle.length > 14
-                                  ? 'text-[clamp(1.2rem,2.8vw,1.8rem)]'
-                                  : 'text-[clamp(1.5rem,3.6vw,2.4rem)]'
+                                  ? 'text-[clamp(28px,5.2vw,52px)]'
+                                  : 'text-[clamp(42px,7.6vw,76px)]'
                               } text-[#0E4D4E] leading-tight whitespace-nowrap`}
                             >
                               {floralTealData.mainTitle}
@@ -681,16 +688,16 @@ export default function ProductDetailPage({
 
                         {/* Zone 4: Bottom Center Family Member Names Row */}
                         <div
-                          style={{ left: '18%', width: '64%', top: '66%', height: '11.5%' }}
+                          style={{ left: '14%', width: '70%', top: '65.5%', height: '12.5%' }}
                           className="absolute z-10 flex items-center justify-center text-center pointer-events-none overflow-hidden"
                         >
                           {floralTealData.members && (
                             <span
                               className={`${
                                 floralTealData.members.length > 28
-                                  ? 'text-[clamp(0.5rem,1.1vw,0.68rem)]'
-                                  : 'text-[clamp(0.6rem,1.3vw,0.8rem)]'
-                              } font-bold tracking-[0.08em] text-[#111827] whitespace-nowrap`}
+                                  ? 'text-[clamp(12px,2vw,19px)]'
+                                  : 'text-[clamp(16px,2.8vw,27px)]'
+                              } font-extrabold tracking-[0.04em] text-[#111827] whitespace-nowrap`}
                             >
                               {floralTealData.members}
                             </span>
