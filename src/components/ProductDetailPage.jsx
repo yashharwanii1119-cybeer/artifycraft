@@ -759,17 +759,17 @@ export default function ProductDetailPage({
                       <>
                         {/* Zone 1: Upper-Right Residence / House Title */}
                         <div
-                          style={{ left: '51%', width: '31%', top: '11%', height: '20%' }}
-                          className="absolute z-10 flex flex-col items-center justify-center text-center pointer-events-none overflow-hidden"
+                          style={{ left: '49.5%', width: '32.5%', top: '8.5%', height: '25%' }}
+                          className="absolute z-10 flex items-center justify-center text-center pointer-events-none overflow-hidden"
                         >
                           {roofData.residence && (
                             <span
                               style={{ fontFamily: "'Great Vibes', cursive" }}
                               className={`${
                                 roofData.residence.length > 14
-                                  ? 'text-[clamp(0.85rem,1.9vw,1.2rem)]'
-                                  : 'text-[clamp(1.1rem,2.5vw,1.55rem)]'
-                              } text-[#6E4718] leading-[1.12] whitespace-pre-line text-center`}
+                                  ? 'text-[clamp(0.95rem,2.1vw,1.35rem)]'
+                                  : 'text-[clamp(1.25rem,2.8vw,1.8rem)]'
+                              } text-[#5A3410] leading-[1.08] whitespace-pre-line text-center`}
                             >
                               {roofData.residence}
                             </span>
@@ -778,47 +778,49 @@ export default function ProductDetailPage({
 
                         {/* Zone 2: Center Primary Names Banner */}
                         <div
-                          style={{ left: '28%', width: '44%', top: '45%', height: '15%' }}
+                          style={{ left: '25%', width: '50%', top: '47.5%', height: '9.5%' }}
                           className="absolute z-10 flex items-center justify-center text-center pointer-events-none overflow-hidden"
                         >
                           {roofData.primaryNames && (
                             <AutoFitText
                               text={roofData.primaryNames}
-                              maxFontPx={24}
+                              maxFontPx={22}
                               minFontPx={10}
-                              style={{ fontFamily: "'Cinzel', serif" }}
-                              className="font-bold text-[#F3D38B] leading-tight drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]"
+                              style={{ fontFamily: "'Oswald', 'Barlow Condensed', sans-serif" }}
+                              className="font-extrabold text-[#F2C96B] leading-tight tracking-[0.02em] drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]"
                             />
                           )}
                         </div>
 
                         {/* Zone 3: Lower Wood Sub-Band Names Line */}
                         <div
-                          style={{ left: '26%', width: '48%', top: '66.5%', height: '7%' }}
+                          style={{ left: '25%', width: '50%', top: '56.5%', height: '7.5%' }}
                           className="absolute z-10 flex items-center justify-center text-center pointer-events-none overflow-hidden"
                         >
                           {roofData.secondaryNames && (
-                            <span
-                              className={`${
-                                roofData.secondaryNames.length > 22
-                                  ? 'text-[clamp(10px,1.4vw,14px)]'
-                                  : 'text-[clamp(12px,1.8vw,18px)]'
-                              } font-semibold text-[#E8C476] whitespace-nowrap`}
-                            >
-                              {roofData.secondaryNames}
-                            </span>
+                            <AutoFitText
+                              text={roofData.secondaryNames}
+                              maxFontPx={18}
+                              minFontPx={9}
+                              style={{ fontFamily: "'Oswald', 'Barlow Condensed', sans-serif" }}
+                              className="font-bold text-[#E6B84C] leading-tight tracking-[0.02em] drop-shadow-[0_1px_2px_rgba(0,0,0,0.4)]"
+                            />
                           )}
                         </div>
 
                         {/* Zone 4: Bottom Center House / Flat Number */}
                         <div
-                          style={{ left: '30%', width: '40%', top: '76.5%', height: '10%' }}
+                          style={{ left: '30%', width: '40%', top: '74%', height: '10%' }}
                           className="absolute z-10 flex items-center justify-center text-center pointer-events-none overflow-hidden"
                         >
                           {roofData.flatNo && (
-                            <span className="text-[clamp(14px,2.2vw,22px)] font-extrabold tracking-[0.06em] text-[#1F1A14] whitespace-nowrap">
-                              {roofData.flatNo}
-                            </span>
+                            <AutoFitText
+                              text={roofData.flatNo}
+                              maxFontPx={24}
+                              minFontPx={11}
+                              style={{ fontFamily: "'Oswald', 'Barlow Condensed', sans-serif" }}
+                              className="font-extrabold tracking-[0.06em] text-[#2A2118] leading-none"
+                            />
                           )}
                         </div>
                       </>
