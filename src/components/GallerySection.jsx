@@ -598,7 +598,8 @@ function TiltGalleryCard({ item, onCustomizeInStudio, onAddGalleryItem }) {
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
-      className={`group relative rounded-3xl bg-white/80 backdrop-blur-md border p-5 sm:p-6 flex flex-col transition-colors duration-300 shadow-[0_12px_32px_rgba(15,31,23,0.06)] ${
+      onClick={() => { window.location.hash = `#/product/${item.id}`; }}
+      className={`group relative rounded-3xl bg-white/80 backdrop-blur-md border p-5 sm:p-6 flex flex-col cursor-pointer transition-colors duration-300 shadow-[0_12px_32px_rgba(15,31,23,0.06)] ${
         isExpanded
           ? 'border-[#14532D]/50'
           : 'border-[#D1E3D8] hover:border-[#14532D]/40'
@@ -614,7 +615,7 @@ function TiltGalleryCard({ item, onCustomizeInStudio, onAddGalleryItem }) {
           setIsExpanded((prev) => !prev);
         }}
         style={{ transform: 'translateZ(20px)' }}
-        className="relative w-full h-48 rounded-2xl bg-[#F7FAF8] border border-[#D1E3D8] overflow-hidden flex items-center justify-center p-4 mb-4 text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#14532D]/30"
+        className="relative w-full aspect-video rounded-2xl bg-[#F7FAF8] border border-[#D1E3D8] overflow-hidden flex items-center justify-center p-4 mb-4 text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#14532D]/30"
       >
         <div
           aria-hidden="true"
@@ -657,39 +658,6 @@ function TiltGalleryCard({ item, onCustomizeInStudio, onAddGalleryItem }) {
             {formatGalleryPrice(item)}
           </span>
         )}
-      </div>
-
-      {/* Compact Footer Control Strip (Expand Toggle + Open in New Tab Link) */}
-      <div className="flex items-center justify-between gap-2 pt-3.5 mt-4 ">
-        <button
-          type="button"
-          data-testid="card-toggle"
-          aria-expanded={isExpanded}
-          onClick={(e) => {
-            e.stopPropagation();
-            setIsExpanded((prev) => !prev);
-          }}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F7FAF8] hover:bg-[#F0F6F2] border border-[#D1E3D8] hover:border-[#14532D]/50 text-xs font-medium text-[#0F1F17] transition-all"
-        >
-          <span>{isExpanded ? 'Close' : 'Details'}</span>
-          <ChevronDown
-            className={`w-3.5 h-3.5 text-[#14532D] transition-transform duration-200 ${
-              isExpanded ? 'rotate-180' : 'rotate-0'
-            }`}
-          />
-        </button>
-
-        <a
-          href={productHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          data-testid="open-product-link"
-          onClick={(e) => e.stopPropagation()}
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#374151] hover:text-[#14532D] transition-colors py-1 px-1.5"
-        >
-          <span>Open Product Page</span>
-          <ExternalLink className="w-3.5 h-3.5 text-[#14532D]" />
-        </a>
       </div>
 
       {/* Smooth Inline Expansion Drawer */}
