@@ -4,25 +4,25 @@
 
 @layer base {
   html {
-    background-color: #0B1110;
-    color: #F8F6F0;
+    background-color: #F7FAF8;
+    color: #0F1F17;
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   }
 
-  /* Custom subtle obsidian-gold scrollbar */
+  /* Custom subtle mint-emerald scrollbar */
   ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
   }
   ::-webkit-scrollbar-track {
-    background: #0B1110;
+    background: #F0F6F2;
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.14);
+    background: rgba(20, 83, 45, 0.22);
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #D4AF37;
+    background: #14532D;
   }
 }
 
@@ -78,9 +78,9 @@
   animation: sheenSweep 6s ease-in-out infinite;
 }
 
-/* Gold gradient text helper */
+/* Emerald gradient text helper */
 .text-gold-gradient {
-  background: linear-gradient(135deg, #FFF1C1 0%, #E6C775 28%, #D4AF37 58%, #A67C21 100%);
+  background: linear-gradient(135deg, #14532D 0%, #166534 45%, #15803D 80%, #0F3D22 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }

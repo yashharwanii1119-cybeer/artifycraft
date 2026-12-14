@@ -116,19 +116,19 @@ export default function NameStudio({
   });
 
   return (
-    <section id="name-studio" className="relative py-20 sm:py-28 border-t border-white/10">
+    <section id="name-studio" className="relative py-20 sm:py-28 border-t border-[#D1E3D8]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header Row */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-14">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#D4AF37] mb-3">
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#14532D] mb-3">
               NAME STUDIO
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#F8F6F0] tracking-tight">
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#0F1F17] tracking-tight">
               Your name, cut in acrylic.
             </h2>
           </div>
-          <p className="text-sm sm:text-base text-[#C8CEC9] lg:text-right max-w-md leading-relaxed">
+          <p className="text-sm sm:text-base text-[#374151] lg:text-right max-w-md leading-relaxed">
             What you see is what we cut. Width is measured end to end; height follows the font.
           </p>
         </div>
@@ -139,7 +139,7 @@ export default function NameStudio({
           <div className="lg:col-span-6 sticky top-[68px] sm:top-[84px] lg:top-24 z-30 lg:z-10">
             <div className="bg-[#0B1110]/80 lg:bg-transparent backdrop-blur-md lg:backdrop-blur-none pb-3 pt-1 lg:p-0 -mx-2 px-2 sm:mx-0 sm:px-0 rounded-2xl">
               <div
-                className={`relative rounded-3xl overflow-hidden border border-white/15 shadow-atelier transition-all duration-500 ${activeBackdrop.className}`}
+                className={`relative rounded-3xl overflow-hidden border border-[#D1E3D8] shadow-atelier transition-all duration-500 ${activeBackdrop.className}`}
               >
                 {/* Specular Sheen Overlay */}
                 <div
@@ -155,7 +155,7 @@ export default function NameStudio({
                     className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium backdrop-blur-md border ${
                       activeBackdrop.isLight
                         ? 'bg-white/75 text-[#0B1110] border-[#0B1110]/15'
-                        : 'bg-[#0B1110]/65 text-[#E5C158] border-[#D4AF37]/25'
+                        : 'bg-[#0B1110]/65 text-[#14532D] border-[#14532D]/25'
                     }`}
                   >
                     <Sparkles className="w-3 h-3" />
@@ -166,7 +166,7 @@ export default function NameStudio({
                     className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium backdrop-blur-md border ${
                       activeBackdrop.isLight
                         ? 'bg-white/75 text-[#0B1110] border-[#0B1110]/15'
-                        : 'bg-[#0B1110]/65 text-[#C8CEC9] border-white/15'
+                        : 'bg-[#0B1110]/65 text-[#374151] border-[#D1E3D8]'
                     }`}
                   >
                     3mm Cast Acrylic • {activeWidth.inches}&quot;
@@ -202,7 +202,7 @@ export default function NameStudio({
                       className={`px-3 py-0.5 mx-2 rounded-full text-[11px] sm:text-xs font-semibold tracking-wider whitespace-nowrap border ${
                         activeBackdrop.isLight
                           ? 'bg-white/75 text-[#0B1110] border-[#0F1816]/25'
-                          : 'bg-[#0B1110]/75 text-[#E5C158] border-[#D4AF37]/35'
+                          : 'bg-[#0B1110]/75 text-[#14532D] border-[#14532D]/40'
                       }`}
                     >
                       {activeWidth.inches} inch
@@ -225,7 +225,7 @@ export default function NameStudio({
                   className={`relative z-10 px-4 sm:px-6 py-2.5 flex items-center justify-between text-[11px] border-t ${
                     activeBackdrop.isLight
                       ? 'bg-white/45 border-[#0B1110]/10 text-[#0F1816]'
-                      : 'bg-[#0B1110]/55 border-white/10 text-[#949E98]'
+                      : 'bg-[#0B1110]/55 border-[#D1E3D8] text-[#475569]'
                   }`}
                 >
                   <span>Wall Preview: {activeBackdrop.name}</span>
@@ -235,7 +235,7 @@ export default function NameStudio({
 
               {/* 4 Backdrop Swatches Centered Below Preview Card */}
               <div className="flex items-center justify-center gap-3.5 mt-4">
-                <span className="text-[11px] uppercase tracking-[0.2em] text-[#949E98] hidden sm:inline">
+                <span className="text-[11px] uppercase tracking-[0.2em] text-[#475569] hidden sm:inline">
                   Test Wall:
                 </span>
                 {STUDIO_BACKDROPS.map((bg) => {
@@ -265,17 +265,17 @@ export default function NameStudio({
           </div>
 
           {/* RIGHT COLUMN — 4-Step Control Panel */}
-          <div className="lg:col-span-6 space-y-7 bg-[#0F1816]/50 backdrop-blur-xl border border-white/10 rounded-3xl p-5 sm:p-7 lg:p-8 shadow-atelier">
+          <div className="lg:col-span-6 space-y-7 bg-[#0F1816]/50 backdrop-blur-xl border border-[#D1E3D8] rounded-3xl p-5 sm:p-7 lg:p-8 shadow-atelier">
             {/* STEP 1: Name or Text */}
             <div>
               <div className="flex items-center justify-between mb-2.5">
                 <label
                   htmlFor="studio-name-input"
-                  className="text-sm font-semibold text-[#F8F6F0] tracking-wide"
+                  className="text-sm font-semibold text-[#0F1F17] tracking-wide"
                 >
                   1. Name or text
                 </label>
-                <span className="text-xs font-medium text-[#949E98]">
+                <span className="text-xs font-medium text-[#475569]">
                   {config.text.length} / 20
                 </span>
               </div>
@@ -287,12 +287,12 @@ export default function NameStudio({
                 value={config.text}
                 onChange={handleTextChange}
                 placeholder="Type your name or शब्द..."
-                className="w-full px-4 py-3.5 rounded-xl bg-[#0B1110]/60 border border-white/[0.12] focus:border-[#D4AF37] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/25 text-[#F8F6F0] placeholder:text-[#949E98]/60 text-base sm:text-lg transition-all"
+                className="w-full px-4 py-3.5 rounded-xl bg-white/90 border border-[#D1E3D8] focus:border-[#D4AF37] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/25 text-[#0F1F17] placeholder:text-[#475569]/60 text-base sm:text-lg transition-all"
               />
 
               {/* Quick Sample Inspiration Chips (incl. Devanagari) */}
               <div className="flex flex-wrap items-center gap-2 mt-2.5">
-                <span className="text-[11px] text-[#949E98]">Quick test:</span>
+                <span className="text-[11px] text-[#475569]">Quick test:</span>
                 {[
                   { label: 'Aarohi', fontId: 'great-vibes' },
                   { label: 'आरोही', fontId: 'noto-devanagari' },
@@ -309,7 +309,7 @@ export default function NameStudio({
                         fontId: sample.fontId,
                       })
                     }
-                    className="px-2.5 py-1 rounded-md text-[11px] bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.12] text-[#C8CEC9] hover:text-[#E5C158] hover:border-[#D4AF37]/45 transition-colors"
+                    className="px-2.5 py-1 rounded-md text-[11px] bg-[#F7FAF8] hover:bg-[#F0F6F2] border border-[#D1E3D8] text-[#374151] hover:text-[#14532D] hover:border-[#14532D]/50 transition-colors"
                   >
                     {sample.label}
                   </button>
@@ -320,10 +320,10 @@ export default function NameStudio({
             {/* STEP 2: Font (5x2 Grid of 10 Cards) */}
             <div>
               <div className="flex items-center justify-between mb-3">
-                <span className="text-sm font-semibold text-[#F8F6F0] tracking-wide">
+                <span className="text-sm font-semibold text-[#0F1F17] tracking-wide">
                   2. Font
                 </span>
-                <span className="text-xs font-medium text-[#E5C158]">
+                <span className="text-xs font-medium text-[#14532D]">
                   {activeFont.name}
                 </span>
               </div>
@@ -339,12 +339,12 @@ export default function NameStudio({
                       className={`group relative flex flex-col items-center justify-center p-3 rounded-xl border text-center transition-all duration-200 ${
                         active
                           ? 'bg-[#D4AF37]/[0.12] border-[#D4AF37] shadow-[0_0_0_1px_#D4AF37,0_10px_24px_-8px_rgba(212,175,55,0.28)]'
-                          : 'bg-white/[0.04] border-white/[0.12] hover:border-[#D4AF37]/45 hover:bg-white/[0.08]'
+                          : 'bg-[#F7FAF8] border-[#D1E3D8] hover:border-[#14532D]/50 hover:bg-white/[0.08]'
                       }`}
                     >
                       <span
                         className={`text-2xl leading-none mb-1.5 transition-transform group-hover:scale-105 ${
-                          active ? 'text-[#E5C158]' : 'text-[#F8F6F0]'
+                          active ? 'text-[#14532D]' : 'text-[#0F1F17]'
                         }`}
                         style={{
                           fontFamily: font.family,
@@ -353,7 +353,7 @@ export default function NameStudio({
                       >
                         {font.glyph}
                       </span>
-                      <span className="text-[10px] leading-tight text-[#949E98] truncate w-full">
+                      <span className="text-[10px] leading-tight text-[#475569] truncate w-full">
                         {font.name.replace('Noto Sans ', '')}
                       </span>
                     </button>
@@ -365,10 +365,10 @@ export default function NameStudio({
             {/* STEP 3: Finish (6 Circular Metallic/Acrylic Swatches) */}
             <div>
               <div className="flex items-center justify-between mb-3">
-                <span className="text-sm font-semibold text-[#F8F6F0] tracking-wide">
+                <span className="text-sm font-semibold text-[#0F1F17] tracking-wide">
                   3. Finish
                 </span>
-                <span className="text-xs font-medium text-[#E5C158]">
+                <span className="text-xs font-medium text-[#14532D]">
                   {activeFinish.name}
                 </span>
               </div>
@@ -384,7 +384,7 @@ export default function NameStudio({
                       className={`flex flex-col items-center gap-2 p-2.5 rounded-xl border transition-all ${
                         active
                           ? 'bg-[#D4AF37]/[0.12] border-[#D4AF37]'
-                          : 'bg-white/[0.04] border-white/[0.12] hover:bg-white/[0.08] hover:border-[#D4AF37]/45'
+                          : 'bg-[#F7FAF8] border-[#D1E3D8] hover:bg-white/[0.08] hover:border-[#14532D]/50'
                       }`}
                     >
                       <span
@@ -395,7 +395,7 @@ export default function NameStudio({
                         }`}
                         style={{ background: finish.swatchGradient }}
                       />
-                      <span className="text-[10px] leading-tight text-center text-[#949E98]">
+                      <span className="text-[10px] leading-tight text-center text-[#475569]">
                         {finish.name}
                       </span>
                     </button>
@@ -407,11 +407,11 @@ export default function NameStudio({
             {/* STEP 4: Width (9 Size + INR Price Cards) */}
             <div>
               <div className="flex items-center justify-between mb-3">
-                <span className="text-sm font-semibold text-[#F8F6F0] tracking-wide flex items-center gap-1.5">
+                <span className="text-sm font-semibold text-[#0F1F17] tracking-wide flex items-center gap-1.5">
                   4. Width
-                  <Ruler className="w-3.5 h-3.5 text-[#D4AF37]" />
+                  <Ruler className="w-3.5 h-3.5 text-[#14532D]" />
                 </span>
-                <span className="text-xs font-medium text-[#E5C158]">
+                <span className="text-xs font-medium text-[#14532D]">
                   {activeWidth.inches}&quot; End-to-End • ₹{activeWidth.price}
                 </span>
               </div>
@@ -427,19 +427,19 @@ export default function NameStudio({
                       className={`flex flex-col items-center justify-center py-2.5 px-2 rounded-xl border transition-all ${
                         active
                           ? 'bg-[#D4AF37]/[0.12] border-[#D4AF37] shadow-[0_0_0_1px_#D4AF37]'
-                          : 'bg-white/[0.04] border-white/[0.12] hover:bg-white/[0.08] hover:border-[#D4AF37]/45'
+                          : 'bg-[#F7FAF8] border-[#D1E3D8] hover:bg-white/[0.08] hover:border-[#14532D]/50'
                       }`}
                     >
                       <span
                         className={`text-sm font-bold ${
-                          active ? 'text-[#F8F6F0]' : 'text-[#F8F6F0]/90'
+                          active ? 'text-[#0F1F17]' : 'text-[#0F1F17]/90'
                         }`}
                       >
                         {tier.inches}&quot;
                       </span>
                       <span
                         className={`text-xs font-medium mt-0.5 ${
-                          active ? 'text-[#E5C158]' : 'text-[#949E98]'
+                          active ? 'text-[#14532D]' : 'text-[#475569]'
                         }`}
                       >
                         ₹{tier.price}
@@ -451,28 +451,28 @@ export default function NameStudio({
             </div>
 
             {/* Action Bar below Step 4 */}
-            <div className="pt-5 border-t border-white/10 space-y-4">
+            <div className="pt-5 border-t border-[#D1E3D8] space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 {/* Quantity Selector */}
                 <div className="flex items-center gap-3">
-                  <span className="text-xs uppercase tracking-wider text-[#949E98]">Qty</span>
-                  <div className="inline-flex items-center rounded-full bg-white/[0.04] border border-white/[0.12] p-1">
+                  <span className="text-xs uppercase tracking-wider text-[#475569]">Qty</span>
+                  <div className="inline-flex items-center rounded-full bg-[#F7FAF8] border border-[#D1E3D8] p-1">
                     <button
                       type="button"
                       onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                       aria-label="Decrease quantity"
-                      className="w-8 h-8 rounded-full flex items-center justify-center text-[#949E98] hover:text-[#F8F6F0] hover:bg-white/[0.08] transition-colors"
+                      className="w-8 h-8 rounded-full flex items-center justify-center text-[#475569] hover:text-[#0F1F17] hover:bg-white/[0.08] transition-colors"
                     >
                       <Minus className="w-3.5 h-3.5" />
                     </button>
-                    <span className="w-8 text-center text-sm font-semibold text-[#F8F6F0]">
+                    <span className="w-8 text-center text-sm font-semibold text-[#0F1F17]">
                       {quantity}
                     </span>
                     <button
                       type="button"
                       onClick={() => setQuantity((q) => Math.min(25, q + 1))}
                       aria-label="Increase quantity"
-                      className="w-8 h-8 rounded-full flex items-center justify-center text-[#949E98] hover:text-[#F8F6F0] hover:bg-white/[0.08] transition-colors"
+                      className="w-8 h-8 rounded-full flex items-center justify-center text-[#475569] hover:text-[#0F1F17] hover:bg-white/[0.08] transition-colors"
                     >
                       <Plus className="w-3.5 h-3.5" />
                     </button>
@@ -481,10 +481,10 @@ export default function NameStudio({
 
                 {/* Live Calculated Total */}
                 <div className="text-right">
-                  <p className="text-[11px] uppercase tracking-[0.18em] text-[#949E98]">
+                  <p className="text-[11px] uppercase tracking-[0.18em] text-[#475569]">
                     Studio Total
                   </p>
-                  <p className="font-serif text-3xl text-[#E5C158] font-semibold">
+                  <p className="font-serif text-3xl text-[#14532D] font-semibold">
                     ₹{totalPrice.toLocaleString('en-IN')}
                   </p>
                 </div>
@@ -495,7 +495,7 @@ export default function NameStudio({
                 <button
                   type="button"
                   onClick={handleAdd}
-                  className="sm:col-span-12 inline-flex items-center justify-center gap-2.5 w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-[#D4AF37] via-[#E5C158] to-[#C5A059] text-[#0B1110] font-bold text-sm sm:text-base shadow-gold-glow hover:brightness-110 active:scale-[0.99] transition-all"
+                  className="sm:col-span-12 inline-flex items-center justify-center gap-2.5 w-full py-4 px-6 rounded-2xl bg-[#14532D] hover:bg-[#15803D] text-white font-bold text-sm sm:text-base shadow-gold-glow hover:brightness-110 active:scale-[0.99] transition-all"
                 >
                   {justAdded ? (
                     <>
@@ -514,9 +514,9 @@ export default function NameStudio({
                   type="button"
                   onClick={handleDownloadPng}
                   disabled={downloading}
-                  className="sm:col-span-6 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.12] hover:border-[#D4AF37]/45 text-[#F8F6F0] text-xs sm:text-sm font-medium transition-all"
+                  className="sm:col-span-6 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#F7FAF8] hover:bg-[#F0F6F2] border border-[#D1E3D8] hover:border-[#14532D]/50 text-[#0F1F17] text-xs sm:text-sm font-medium transition-all"
                 >
-                  <Download className="w-4 h-4 text-[#D4AF37]" />
+                  <Download className="w-4 h-4 text-[#14532D]" />
                   {downloading ? 'Rendering PNG…' : 'Download Spec Preview (PNG)'}
                 </button>
 
@@ -524,7 +524,7 @@ export default function NameStudio({
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="sm:col-span-6 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.12] hover:border-[#25D366]/60 text-[#F8F6F0] text-xs sm:text-sm font-medium transition-all"
+                  className="sm:col-span-6 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#F7FAF8] hover:bg-[#F0F6F2] border border-[#D1E3D8] hover:border-[#25D366]/60 text-[#0F1F17] text-xs sm:text-sm font-medium transition-all"
                 >
                   <MessageCircle className="w-4 h-4 text-[#25D366]" />
                   Order via WhatsApp

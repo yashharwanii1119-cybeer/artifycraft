@@ -197,7 +197,7 @@ export default function App() {
   const totalCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
-    <div className="relative min-h-screen bg-[#0B1110] text-[#F8F6F0] selection:bg-[#D4AF37]/30">
+    <div className="relative min-h-screen bg-[#F7FAF8]/20 text-[#0F1F17] selection:bg-[#14532D]/15">
       <ScrollBackground3D />
 
       <Navbar

@@ -36,19 +36,19 @@ export default function CraftsmanshipSection() {
   return (
     <section
       id="craftsmanship"
-      className="relative py-20 sm:py-28 border-t border-white/10"
+      className="relative py-20 sm:py-28 border-t border-[#D1E3D8] bg-white/60 backdrop-blur-sm"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#D4AF37] mb-3">
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#14532D] mb-3">
               MATERIAL &amp; ENGINEERING
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#F8F6F0] tracking-tight">
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#0F1F17] tracking-tight">
               Architectural Craftsmanship
             </h2>
           </div>
-          <p className="text-sm sm:text-base text-[#C8CEC9] max-w-md">
+          <p className="text-sm sm:text-base text-[#374151] max-w-md">
             Every custom order includes a 1:1 laser-cut placement template so cursive loops and
             detached accents align effortlessly on your wall.
           </p>
@@ -64,31 +64,31 @@ export default function CraftsmanshipSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{ duration: 0.55, delay: idx * 0.1 }}
-                className="relative rounded-3xl bg-[#0F1816]/50 backdrop-blur-md border border-white/10 p-7 sm:p-8 flex flex-col justify-between hover:border-[#D4AF37]/35 transition-colors"
+                className="relative rounded-3xl bg-white/95 backdrop-blur-md border border-[#D1E3D8] p-7 sm:p-8 flex flex-col justify-between shadow-sm hover:border-[#14532D]/40 transition-colors"
               >
                 <div>
                   <div className="flex items-center justify-between mb-6">
-                    <div className="w-12 h-12 rounded-2xl bg-white/[0.04] border border-[#D4AF37]/25 flex items-center justify-center text-[#D4AF37]">
+                    <div className="w-12 h-12 rounded-2xl bg-[#F0F6F2] border border-[#14532D]/20 flex items-center justify-center text-[#14532D]">
                       <Icon className="w-6 h-6" />
                     </div>
-                    <span className="font-serif text-3xl text-white/15 font-semibold">
+                    <span className="font-serif text-3xl text-[#14532D]/20 font-semibold">
                       {pillar.number}
                     </span>
                   </div>
 
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E5C158] mb-2">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#15803D] mb-2">
                     {pillar.metric}
                   </p>
-                  <h3 className="font-serif text-2xl text-[#F8F6F0] mb-3">{pillar.title}</h3>
-                  <p className="text-sm text-[#C8CEC9] leading-relaxed mb-6">
+                  <h3 className="font-serif text-2xl text-[#0F1F17] mb-3">{pillar.title}</h3>
+                  <p className="text-sm text-[#374151] leading-relaxed mb-6">
                     {pillar.description}
                   </p>
                 </div>
 
-                <ul className="space-y-2 pt-5 border-t border-white/10">
+                <ul className="space-y-2 pt-5 border-t border-[#D1E3D8]">
                   {pillar.specs.map((spec) => (
-                    <li key={spec} className="flex items-center gap-2.5 text-xs text-[#F8F6F0]/90">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
+                    <li key={spec} className="flex items-center gap-2.5 text-xs text-[#0F1F17]">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#14532D]" />
                       {spec}
                     </li>
                   ))}

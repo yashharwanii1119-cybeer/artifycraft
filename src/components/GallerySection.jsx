@@ -598,10 +598,10 @@ function TiltGalleryCard({ item, onCustomizeInStudio, onAddGalleryItem }) {
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
-      className={`group relative rounded-3xl bg-[#0F1816]/50 backdrop-blur-md border p-5 sm:p-6 flex flex-col transition-colors duration-300 shadow-atelier ${
+      className={`group relative rounded-3xl bg-white/95 backdrop-blur-md border p-5 sm:p-6 flex flex-col transition-colors duration-300 shadow-[0_12px_32px_rgba(15,31,23,0.06)] ${
         isExpanded
-          ? 'border-[#D4AF37]/45'
-          : 'border-white/10 hover:border-[#D4AF37]/35'
+          ? 'border-[#14532D]/50'
+          : 'border-[#D1E3D8] hover:border-[#14532D]/40'
       }`}
     >
       {/* Artwork Stage — Minimal Closed Header Visual */}
@@ -614,25 +614,25 @@ function TiltGalleryCard({ item, onCustomizeInStudio, onAddGalleryItem }) {
           setIsExpanded((prev) => !prev);
         }}
         style={{ transform: 'translateZ(20px)' }}
-        className="relative w-full h-48 rounded-2xl bg-gradient-to-br from-[#0F1816]/85 to-[#090F0E]/90 border border-white/10 overflow-hidden flex items-center justify-center p-4 mb-4 text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/40"
+        className="relative w-full h-48 rounded-2xl bg-[#F7FAF8] border border-[#D1E3D8] overflow-hidden flex items-center justify-center p-4 mb-4 text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#14532D]/30"
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_35%_25%,rgba(212,175,55,0.12),transparent_65%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_35%_25%,rgba(34,197,94,0.08),transparent_65%)]"
         />
         <div className="w-full h-full flex items-center justify-center transform group-hover:scale-105 transition-transform duration-500">
           {item.image ? (
             <img
               src={item.image}
               alt={item.title}
-              className="max-h-full max-w-full object-contain drop-shadow-[0_14px_22px_rgba(0,0,0,0.55)]"
+              className="max-h-full max-w-full object-contain drop-shadow-[0_12px_20px_rgba(15,31,23,0.14)]"
             />
           ) : (
             <MotifArtwork item={item} />
           )}
         </div>
         {item.dimensions && (
-          <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#0B1110]/70 backdrop-blur-md border border-white/15 text-[10px] font-medium text-[#E5C158]">
+          <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-md border border-[#D1E3D8] text-[10px] font-medium text-[#14532D]">
             {item.dimensions}
           </span>
         )}
@@ -640,27 +640,27 @@ function TiltGalleryCard({ item, onCustomizeInStudio, onAddGalleryItem }) {
 
       {/* Compact Closed Card Title & Price Row */}
       <div className="flex items-start justify-between gap-3">
-        <h3 className="font-serif text-lg sm:text-xl text-[#F8F6F0] group-hover:text-[#E5C158] transition-colors leading-snug">
+        <h3 className="font-serif text-lg sm:text-xl text-[#0F1F17] group-hover:text-[#14532D] transition-colors leading-snug">
           {item.title}
         </h3>
         {item.compareAtPrice ? (
           <div className="text-right shrink-0">
-            <span className="font-serif text-lg font-semibold text-[#D4AF37] block leading-tight">
+            <span className="font-serif text-lg font-semibold text-[#14532D] block leading-tight">
               {formatGalleryPrice(item)}
             </span>
-            <span className="text-xs text-[#949E98] line-through block">
+            <span className="text-xs text-[#475569] line-through block">
               ₹{item.compareAtPrice.toFixed(2)}
             </span>
           </div>
         ) : (
-          <span className="font-serif text-lg font-semibold text-[#D4AF37] shrink-0">
+          <span className="font-serif text-lg font-semibold text-[#14532D] shrink-0">
             {formatGalleryPrice(item)}
           </span>
         )}
       </div>
 
       {/* Compact Footer Control Strip (Expand Toggle + Open in New Tab Link) */}
-      <div className="flex items-center justify-between gap-2 pt-3.5 mt-4 border-t border-white/10">
+      <div className="flex items-center justify-between gap-2 pt-3.5 mt-4 border-t border-[#D1E3D8]">
         <button
           type="button"
           data-testid="card-toggle"
@@ -669,11 +669,11 @@ function TiltGalleryCard({ item, onCustomizeInStudio, onAddGalleryItem }) {
             e.stopPropagation();
             setIsExpanded((prev) => !prev);
           }}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.12] hover:border-[#D4AF37]/45 text-xs font-medium text-[#F8F6F0] transition-all"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F7FAF8] hover:bg-[#F0F6F2] border border-[#D1E3D8] hover:border-[#14532D]/50 text-xs font-medium text-[#0F1F17] transition-all"
         >
           <span>{isExpanded ? 'Close' : 'Details'}</span>
           <ChevronDown
-            className={`w-3.5 h-3.5 text-[#D4AF37] transition-transform duration-200 ${
+            className={`w-3.5 h-3.5 text-[#14532D] transition-transform duration-200 ${
               isExpanded ? 'rotate-180' : 'rotate-0'
             }`}
           />
@@ -685,10 +685,10 @@ function TiltGalleryCard({ item, onCustomizeInStudio, onAddGalleryItem }) {
           rel="noopener noreferrer"
           data-testid="open-product-link"
           onClick={(e) => e.stopPropagation()}
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#C8CEC9] hover:text-[#E5C158] transition-colors py-1 px-1.5"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#374151] hover:text-[#14532D] transition-colors py-1 px-1.5"
         >
           <span>Open Product Page</span>
-          <ExternalLink className="w-3.5 h-3.5 text-[#D4AF37]" />
+          <ExternalLink className="w-3.5 h-3.5 text-[#14532D]" />
         </a>
       </div>
 
@@ -703,19 +703,19 @@ function TiltGalleryCard({ item, onCustomizeInStudio, onAddGalleryItem }) {
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden"
           >
-            <div className="pt-4 mt-4 border-t border-white/10 space-y-4">
-              <p className="text-xs sm:text-sm text-[#C8CEC9] leading-relaxed">
+            <div className="pt-4 mt-4 border-t border-[#D1E3D8] space-y-4">
+              <p className="text-xs sm:text-sm text-[#374151] leading-relaxed">
                 {item.subtitle}
               </p>
 
-              <div className="space-y-1.5 text-[11px] font-medium text-[#949E98]">
+              <div className="space-y-1.5 text-[11px] font-medium text-[#475569]">
                 <div className="flex items-center gap-1.5">
-                  <Layers className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
+                  <Layers className="w-3.5 h-3.5 text-[#14532D] shrink-0" />
                   <span>{item.material}</span>
                 </div>
                 {item.dimensions && (
                   <div className="flex items-center gap-1.5">
-                    <Ruler className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
+                    <Ruler className="w-3.5 h-3.5 text-[#14532D] shrink-0" />
                     <span>{item.dimensions}</span>
                   </div>
                 )}
@@ -735,8 +735,8 @@ function TiltGalleryCard({ item, onCustomizeInStudio, onAddGalleryItem }) {
                         }}
                         className={`px-2.5 py-1 rounded-md text-[11px] font-medium border transition-all ${
                           active
-                            ? 'bg-[#D4AF37] text-[#0B1110] border-[#E5C158] font-semibold'
-                            : 'bg-white/[0.04] hover:bg-white/[0.08] text-[#C8CEC9] border-white/[0.12]'
+                            ? 'bg-[#14532D] text-white border-[#14532D] font-semibold'
+                            : 'bg-[#F7FAF8] hover:bg-[#F0F6F2] text-[#374151] border-[#D1E3D8]'
                         }`}
                       >
                         {finish}
@@ -753,9 +753,9 @@ function TiltGalleryCard({ item, onCustomizeInStudio, onAddGalleryItem }) {
                     e.stopPropagation();
                     onCustomizeInStudio(item.preset);
                   }}
-                  className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.12] hover:border-[#D4AF37]/45 text-[#F8F6F0] text-xs font-medium transition-all"
+                  className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#F7FAF8] hover:bg-[#F0F6F2] border border-[#D1E3D8] hover:border-[#14532D]/50 text-[#0F1F17] text-xs font-medium transition-all"
                 >
-                  <Sliders className="w-3.5 h-3.5 text-[#D4AF37]" />
+                  <Sliders className="w-3.5 h-3.5 text-[#14532D]" />
                   Customize
                 </button>
 
@@ -765,7 +765,7 @@ function TiltGalleryCard({ item, onCustomizeInStudio, onAddGalleryItem }) {
                     e.stopPropagation();
                     onAddGalleryItem(item, selectedFinish);
                   }}
-                  className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#C5A059] text-[#0B1110] text-xs font-bold hover:brightness-110 transition-all"
+                  className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#14532D] hover:bg-[#15803D] text-white text-xs font-bold hover:brightness-110 transition-all"
                 >
                   <ShoppingBag className="w-3.5 h-3.5" />
                   Add Piece
@@ -810,20 +810,20 @@ export default function GallerySection({
   return (
     <section
       id="gallery"
-      className="relative py-20 sm:py-28 border-t border-white/10 bg-[#0F1615]/35 backdrop-blur-[2px]"
+      className="relative py-20 sm:py-28 border-t border-[#D1E3D8] bg-[#F7FAF8]/75 backdrop-blur-sm"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#D4AF37] mb-3">
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#14532D] mb-3">
               3D CURATED COLLECTIONS
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#F8F6F0] tracking-tight">
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#0F1F17] tracking-tight">
               Architectural Wall Art &amp; Signage
             </h2>
           </div>
-          <p className="text-sm sm:text-base text-[#C8CEC9] max-w-md">
+          <p className="text-sm sm:text-base text-[#374151] max-w-md">
             Hover to inspect the 3D relief angle, or load any silhouette straight into Name Studio
             to personalize the typography and mirror finish.
           </p>
@@ -845,8 +845,8 @@ export default function GallerySection({
                 }}
                 className={`whitespace-nowrap px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium border transition-all ${
                   active
-                    ? 'bg-[#D4AF37] text-[#0B1110] border-[#E5C158] font-semibold shadow-gold-glow'
-                    : 'bg-white/[0.04] hover:bg-white/[0.08] text-[#C8CEC9] border-white/[0.12] hover:text-[#F8F6F0] hover:border-[#D4AF37]/40'
+                    ? 'bg-[#14532D] text-white border-[#14532D] font-semibold shadow-sm'
+                    : 'bg-[#F7FAF8] hover:bg-[#F0F6F2] text-[#374151] border-[#D1E3D8] hover:text-[#0F1F17] hover:border-[#14532D]/40'
                 }`}
               >
                 {category}
@@ -864,8 +864,8 @@ export default function GallerySection({
                 onClick={() => onChangeSubcategory(null)}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all ${
                   !activeSubcategory
-                    ? 'bg-[#F5F3EE] text-[#0B1110] border-[#F5F3EE] font-semibold'
-                    : 'bg-white/[0.04] hover:bg-white/[0.08] text-[#C8CEC9] border-white/[0.12] hover:text-[#F8F6F0] hover:border-[#D4AF37]/40'
+                    ? 'bg-[#166534] text-white border-[#166534] font-semibold'
+                    : 'bg-[#F7FAF8] hover:bg-[#F0F6F2] text-[#374151] border-[#D1E3D8] hover:text-[#0F1F17] hover:border-[#14532D]/40'
                 }`}
               >
                 {subConfig.allLabel}
@@ -881,8 +881,8 @@ export default function GallerySection({
                     onClick={() => onChangeSubcategory(sub.slug)}
                     className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all ${
                       selected
-                        ? 'bg-[#F5F3EE] text-[#0B1110] border-[#F5F3EE] font-semibold'
-                        : 'bg-white/[0.04] hover:bg-white/[0.08] text-[#C8CEC9] border-white/[0.12] hover:text-[#F8F6F0] hover:border-[#D4AF37]/40'
+                        ? 'bg-[#166534] text-white border-[#166534] font-semibold'
+                        : 'bg-[#F7FAF8] hover:bg-[#F0F6F2] text-[#374151] border-[#D1E3D8] hover:text-[#0F1F17] hover:border-[#14532D]/40'
                     }`}
                   >
                     {sub.label}
@@ -894,9 +894,9 @@ export default function GallerySection({
             {showClockBaseShapes && (
               <div
                 data-testid="mdf-clock-base-shapes"
-                className="flex flex-wrap items-center gap-2 pt-2 border-t border-white/10"
+                className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#D1E3D8]"
               >
-                <span className="text-[11px] uppercase tracking-[0.18em] text-[#D4AF37] mr-1">
+                <span className="text-[11px] uppercase tracking-[0.18em] text-[#14532D] mr-1">
                   MDF Clock Base Shapes:
                 </span>
                 <button
@@ -904,8 +904,8 @@ export default function GallerySection({
                   onClick={() => onChangeSubcategory('mdf-clock-base')}
                   className={`px-3 py-1 rounded-full text-xs font-medium border transition-all ${
                     activeSubcategory === 'mdf-clock-base'
-                      ? 'bg-[#D4AF37] text-[#0B1110] border-[#E5C158] font-semibold'
-                      : 'bg-white/[0.04] hover:bg-white/[0.08] text-[#C8CEC9] border-white/[0.12] hover:text-[#F8F6F0]'
+                      ? 'bg-[#14532D] text-white border-[#14532D] font-semibold'
+                      : 'bg-[#F7FAF8] hover:bg-[#F0F6F2] text-[#374151] border-[#D1E3D8] hover:text-[#0F1F17]'
                   }`}
                 >
                   All 4 Shapes
@@ -919,8 +919,8 @@ export default function GallerySection({
                       onClick={() => onChangeSubcategory(shape.slug)}
                       className={`px-3 py-1 rounded-full text-xs font-medium border transition-all ${
                         selected
-                          ? 'bg-[#D4AF37] text-[#0B1110] border-[#E5C158] font-semibold'
-                          : 'bg-white/[0.04] hover:bg-white/[0.08] text-[#C8CEC9] border-white/[0.12] hover:text-[#F8F6F0]'
+                          ? 'bg-[#14532D] text-white border-[#14532D] font-semibold'
+                          : 'bg-[#F7FAF8] hover:bg-[#F0F6F2] text-[#374151] border-[#D1E3D8] hover:text-[#0F1F17]'
                       }`}
                     >
                       {shape.label}
