@@ -231,9 +231,9 @@ export default function ProductDetailPage({
         { key: 'flatNo', label: 'House / Flat Number', placeholder: 'e.g., B-204', maxLength: 10 },
       ],
       zones: {
-        mainTitle: { left: '36%', top: '16%', width: '56%', height: '22%', align: 'center', fontFamily: "'Oswald', sans-serif", fontWeight: 800, color: '#2E1506', maxFontPx: 38, minFontPx: 14, uppercase: true },
-        subNames: { left: '41%', top: '64.5%', width: '46%', height: '8.5%', align: 'center', fontFamily: "'Great Vibes', cursive", fontWeight: 600, color: '#2E1506', maxFontPx: 20, minFontPx: 10 },
-        flatNo: { left: '48%', top: '74%', width: '34%', height: '8.5%', align: 'center', fontFamily: "'Oswald', sans-serif", fontWeight: 800, color: '#241409', maxFontPx: 18, minFontPx: 9 },
+        mainTitle: { left: '39.5%', top: '17%', width: '50.5%', height: '23%', align: 'center', fontFamily: "'Oswald', sans-serif", fontWeight: 800, color: '#2C1406', maxFontPx: 38, minFontPx: 14, uppercase: true },
+        subNames: { left: '41%', top: '63%', width: '47%', height: '9%', align: 'center', fontFamily: "'Great Vibes', cursive", fontWeight: 600, color: '#3B1E0B', maxFontPx: 22, minFontPx: 10 },
+        flatNo: { left: '52%', top: '72%', width: '26%', height: '8.5%', align: 'center', fontFamily: "'Oswald', sans-serif", fontWeight: 800, color: '#2C1406', maxFontPx: 18, minFontPx: 9 },
       },
     },
   };
