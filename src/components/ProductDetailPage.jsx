@@ -759,9 +759,9 @@ export default function ProductDetailPage({
                               style={{ fontFamily: "'Great Vibes', cursive" }}
                               className={`${
                                 roofData.residence.length > 14
-                                  ? 'text-[clamp(0.9rem,2vw,1.25rem)]'
+                                  ? 'text-[clamp(0.85rem,1.9vw,1.2rem)]'
                                   : 'text-[clamp(1.1rem,2.5vw,1.55rem)]'
-                              } text-[#6E4718] leading-tight whitespace-nowrap`}
+                              } text-[#6E4718] leading-[1.12] whitespace-pre-line text-center`}
                             >
                               {roofData.residence}
                             </span>
@@ -1588,17 +1588,17 @@ export default function ProductDetailPage({
                 <div className="rounded-xl bg-white border border-[#D1E3D8] p-2.5">
                   <div className="flex items-center justify-between mb-1">
                     <span className="text-[11px] font-semibold text-[#0F1F17]">Residence / House Title</span>
-                    <span className="text-[10px] text-[#475569]">{roofData.residence.length}/20</span>
+                    <span className="text-[10px] text-[#475569]">{roofData.residence.length}/28</span>
                   </div>
-                  <input
-                    type="text"
-                    maxLength={20}
+                  <textarea
+                    rows={2}
+                    maxLength={28}
                     value={roofData.residence}
                     onChange={(e) =>
-                      setRoofData((p) => ({ ...p, residence: e.target.value.slice(0, 20) }))
+                      setRoofData((p) => ({ ...p, residence: e.target.value.slice(0, 28) }))
                     }
-                    placeholder="e.g., Ganesha Dham"
-                    className="w-full px-2.5 py-1.5 rounded-lg bg-[#F7FAF8] border border-[#D1E3D8] text-sm text-[#0F1F17]"
+                    placeholder="e.g., Ganesh&#10;Dham"
+                    className="w-full px-2.5 py-1.5 rounded-lg bg-[#F7FAF8] border border-[#D1E3D8] text-sm text-[#0F1F17] resize-none"
                   />
                 </div>
 
