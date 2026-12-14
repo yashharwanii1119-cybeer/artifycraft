@@ -218,12 +218,14 @@ export default function ProductDetailPage({
                     <span className="absolute bottom-3 left-3 z-20 w-2.5 h-2.5 rounded-full bg-gradient-to-br from-[#FFF1C1] to-[#B08423] shadow-sm" />
                     <span className="absolute bottom-3 right-3 z-20 w-2.5 h-2.5 rounded-full bg-gradient-to-br from-[#FFF1C1] to-[#B08423] shadow-sm" />
 
-                    {item.image && (
+                    {(item.blankImage || item.image) && (
                       <img
-                        src={item.image.replace('/images/nameplates/', '/images/nameplates/clean/')}
+                        src={item.blankImage || item.image}
                         alt={item.title}
                         onError={(e) => {
-                          e.currentTarget.src = item.image;
+                          if (item.image && e.currentTarget.src !== item.image) {
+                            e.currentTarget.src = item.image;
+                          }
                         }}
                         className="w-full h-full object-cover select-none"
                       />
@@ -256,10 +258,15 @@ export default function ProductDetailPage({
                                 style={{
                                   transform: `translate(${ln.x}px, ${ln.y}px)`,
                                   fontFamily: fontObj.family,
-                                  fontWeight: fontObj.fontWeight || 600,
+                                  fontWeight: ln.bold ? 700 : (fontObj.fontWeight || 600),
+                                  fontStyle: ln.italic ? 'italic' : 'normal',
+                                  letterSpacing: `${ln.tracking ?? 0}em`,
+                                  textAlign: ln.align || 'center',
                                   fontSize: `${ln.size}px`,
                                 }}
-                                className={`leading-snug whitespace-pre-line break-words drop-shadow-[0_2px_3px_rgba(0,0,0,0.28)] ${finishColor}`}
+                                className={`w-full leading-snug whitespace-pre-line break-words drop-shadow-[0_2px_3px_rgba(0,0,0,0.28)] ${
+                                  ln.color || finishColor
+                                }`}
                               >
                                 {ln.text}
                               </div>
@@ -471,6 +478,66 @@ export default function ProductDetailPage({
                                   <span className="block text-[9px] truncate mt-0.5">
                                     {f.name.replace('Noto Sans ', '')}
                                   </span>
+                                </button>
+                              ))}
+                            </div>
+
+                            <div className="flex flex-wrap items-center gap-1.5 text-[10px]">
+                              <button
+                                type="button"
+                                onClick={() => updateLine(key, { bold: !ln.bold })}
+                                className={`px-2 py-1 rounded border font-bold ${
+                                  ln.bold
+                                    ? 'bg-[#14532D] text-white border-[#14532D]'
+                                    : 'bg-[#F7FAF8] text-[#374151] border-[#D1E3D8]'
+                                }`}
+                              >
+                                B
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => updateLine(key, { italic: !ln.italic })}
+                                className={`px-2 py-1 rounded border italic ${
+                                  ln.italic
+                                    ? 'bg-[#14532D] text-white border-[#14532D]'
+                                    : 'bg-[#F7FAF8] text-[#374151] border-[#D1E3D8]'
+                                }`}
+                              >
+                                I
+                              </button>
+                              {(['left', 'center', 'right']).map((al) => (
+                                <button
+                                  key={al}
+                                  type="button"
+                                  onClick={() => updateLine(key, { align: al })}
+                                  className={`px-2 py-1 rounded border capitalize ${
+                                    (ln.align || 'center') === al
+                                      ? 'bg-[#14532D] text-white border-[#14532D]'
+                                      : 'bg-[#F7FAF8] text-[#374151] border-[#D1E3D8]'
+                                  }`}
+                                >
+                                  {al}
+                                </button>
+                              ))}
+                              {[
+                                { label: 'Gold', cls: 'text-[#8C6214]' },
+                                { label: 'Silver', cls: 'text-[#475569]' },
+                                { label: 'Rose', cls: 'text-[#9F4A54]' },
+                                { label: 'Black', cls: 'text-[#111827]' },
+                                { label: 'White', cls: 'text-[#FFFFFF]' },
+                                { label: 'Emerald', cls: 'text-[#14532D]' },
+                              ].map((c) => (
+                                <button
+                                  key={c.label}
+                                  type="button"
+                                  onClick={() => updateLine(key, { color: c.cls })}
+                                  className={`px-2 py-1 rounded border ${
+                                    ln.color === c.cls
+                                      ? 'bg-[#FDF6DF] border-[#D4AF37] text-[#12261A] font-semibold'
+                                      : 'bg-[#F7FAF8] border-[#D1E3D8] text-[#374151]'
+                                  }`}
+                                >
+                                  {c.label}
                                 </button>
                               ))}
                             </div>

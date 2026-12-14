@@ -1044,6 +1044,7 @@ export const GALLERY_ITEMS = [
       price: isWooden ? 1450 : 1290,
       finishes: ['Mirror Gold', 'Mirror Silver', 'Rose Gold', 'Matte Black'],
       image: `${import.meta.env.BASE_URL}images/nameplates/nameplate-${num}.png`,
+      blankImage: `${import.meta.env.BASE_URL}images/nameplates/blank/nameplate-${num}.png`,
       preset: { text: 'Aarohi', fontId: 'great-vibes', finishId: 'mirror-gold', widthInches: 14 },
       motif: 'nameplate',
       accent: '#D4AF37',
