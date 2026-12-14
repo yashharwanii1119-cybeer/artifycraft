@@ -46,6 +46,7 @@ export default function ProductDetailPage({
   const isSukhSagarDirectory = item?.id === 'np-ritwikas-05';
   const isAuspiciousCircular = item?.id === 'np-ritwikas-06';
   const isFloralTealHorizontal = item?.id === 'np-ritwikas-07';
+  const isGaneshaRoofSquare = item?.id === 'np-ritwikas-08';
   const LINE_MAX_CHARS = { line1: 16, line2: 16, line3: 48, line4: 12 };
   const APT_ROW_PLACEHOLDERS = [
     'e.g., 101 - RAVI THAKUR',
@@ -117,6 +118,13 @@ export default function ProductDetailPage({
     members: '',
   });
   const [floralTealData, setFloralTealData] = useState(makeEmptyFloralTealData);
+  const makeEmptyRoofData = () => ({
+    residence: '',
+    primaryNames: '',
+    secondaryNames: '',
+    flatNo: '',
+  });
+  const [roofData, setRoofData] = useState(makeEmptyRoofData);
   const getFontObj = (id) => STUDIO_FONTS.find((f) => f.id === id) || STUDIO_FONTS[0];
   const updateLine = (key, patch) => {
     setLines((prev) => ({ ...prev, [key]: { ...prev[key], ...patch } }));
@@ -134,6 +142,7 @@ export default function ProductDetailPage({
     setSukhData(makeEmptySukhData());
     setAuspiciousData(makeEmptyAuspiciousData());
     setFloralTealData(makeEmptyFloralTealData());
+    setRoofData(makeEmptyRoofData());
     setLines({
       line1: { label: 'Line 1 — Primary Title', text: '', visible: true, fontId: 'cinzel', x: 0, y: 0, size: 28 },
       line2: { label: 'Line 2 — Second Title', text: '', visible: true, fontId: 'cinzel', x: 0, y: 0, size: 22 },
@@ -700,6 +709,76 @@ export default function ProductDetailPage({
                               } font-extrabold tracking-[0.04em] text-[#111827] whitespace-nowrap`}
                             >
                               {floralTealData.members}
+                            </span>
+                          )}
+                        </div>
+                      </>
+                    ) : isGaneshaRoofSquare ? (
+                      <>
+                        {/* Zone 1: Upper-Right Residence / House Title */}
+                        <div
+                          style={{ left: '49%', width: '32%', top: '10%', height: '24%' }}
+                          className="absolute z-10 flex flex-col items-center justify-center text-center pointer-events-none overflow-hidden"
+                        >
+                          {roofData.residence && (
+                            <span
+                              style={{ fontFamily: "'Great Vibes', cursive" }}
+                              className={`${
+                                roofData.residence.length > 14
+                                  ? 'text-[clamp(0.9rem,2.1vw,1.3rem)]'
+                                  : 'text-[clamp(1.15rem,2.7vw,1.65rem)]'
+                              } text-[#6E4718] leading-tight whitespace-nowrap`}
+                            >
+                              {roofData.residence}
+                            </span>
+                          )}
+                        </div>
+
+                        {/* Zone 2: Center Primary Names Banner */}
+                        <div
+                          style={{ left: '24%', width: '52%', top: '43%', height: '18%' }}
+                          className="absolute z-10 flex items-center justify-center text-center pointer-events-none overflow-hidden"
+                        >
+                          {roofData.primaryNames && (
+                            <span
+                              style={{ fontFamily: "'Cinzel', serif" }}
+                              className={`${
+                                roofData.primaryNames.length > 18
+                                  ? 'text-[clamp(0.75rem,1.8vw,1.1rem)]'
+                                  : 'text-[clamp(0.95rem,2.3vw,1.4rem)]'
+                              } font-bold text-[#F3D38B] leading-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.7)] whitespace-nowrap`}
+                            >
+                              {roofData.primaryNames}
+                            </span>
+                          )}
+                        </div>
+
+                        {/* Zone 3: Lower Wood Sub-Band Names Line */}
+                        <div
+                          style={{ left: '24%', width: '52%', top: '66.5%', height: '7.5%' }}
+                          className="absolute z-10 flex items-center justify-center text-center pointer-events-none overflow-hidden"
+                        >
+                          {roofData.secondaryNames && (
+                            <span
+                              className={`${
+                                roofData.secondaryNames.length > 22
+                                  ? 'text-[clamp(0.5rem,1.1vw,0.68rem)]'
+                                  : 'text-[clamp(0.6rem,1.3vw,0.8rem)]'
+                              } font-semibold text-[#E8C476] whitespace-nowrap`}
+                            >
+                              {roofData.secondaryNames}
+                            </span>
+                          )}
+                        </div>
+
+                        {/* Zone 4: Bottom Center House / Flat Number */}
+                        <div
+                          style={{ left: '28%', width: '44%', top: '76%', height: '11%' }}
+                          className="absolute z-10 flex items-center justify-center text-center pointer-events-none overflow-hidden"
+                        >
+                          {roofData.flatNo && (
+                            <span className="text-[clamp(0.85rem,2vw,1.15rem)] font-extrabold tracking-[0.06em] text-[#1F1A14] whitespace-nowrap">
+                              {roofData.flatNo}
                             </span>
                           )}
                         </div>
@@ -1466,6 +1545,83 @@ export default function ProductDetailPage({
                   />
                 </div>
               </div>
+            ) : isNameplate && isGaneshaRoofSquare ? (
+              <div
+                data-testid="nameplate-personalizer"
+                className="rounded-2xl bg-[#F7FAF8] border border-[#D1E3D8] p-4 sm:p-5 space-y-3"
+              >
+                <span className="block text-xs font-semibold uppercase tracking-[0.18em] text-[#14532D]">
+                  Ganesha Wood-Roof Square Layout
+                </span>
+
+                <div className="rounded-xl bg-white border border-[#D1E3D8] p-2.5">
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-[11px] font-semibold text-[#0F1F17]">Residence / House Title</span>
+                    <span className="text-[10px] text-[#475569]">{roofData.residence.length}/20</span>
+                  </div>
+                  <input
+                    type="text"
+                    maxLength={20}
+                    value={roofData.residence}
+                    onChange={(e) =>
+                      setRoofData((p) => ({ ...p, residence: e.target.value.slice(0, 20) }))
+                    }
+                    placeholder="e.g., Ganesha Dham"
+                    className="w-full px-2.5 py-1.5 rounded-lg bg-[#F7FAF8] border border-[#D1E3D8] text-sm text-[#0F1F17]"
+                  />
+                </div>
+
+                <div className="rounded-xl bg-white border border-[#D1E3D8] p-2.5">
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-[11px] font-semibold text-[#0F1F17]">Primary Names (Couple / Family)</span>
+                    <span className="text-[10px] text-[#475569]">{roofData.primaryNames.length}/28</span>
+                  </div>
+                  <input
+                    type="text"
+                    maxLength={28}
+                    value={roofData.primaryNames}
+                    onChange={(e) =>
+                      setRoofData((p) => ({ ...p, primaryNames: e.target.value.slice(0, 28) }))
+                    }
+                    placeholder="e.g., Rajendra & Shanti"
+                    className="w-full px-2.5 py-1.5 rounded-lg bg-[#F7FAF8] border border-[#D1E3D8] text-sm text-[#0F1F17]"
+                  />
+                </div>
+
+                <div className="rounded-xl bg-white border border-[#D1E3D8] p-2.5">
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-[11px] font-semibold text-[#0F1F17]">Secondary Names Line</span>
+                    <span className="text-[10px] text-[#475569]">{roofData.secondaryNames.length}/32</span>
+                  </div>
+                  <input
+                    type="text"
+                    maxLength={32}
+                    value={roofData.secondaryNames}
+                    onChange={(e) =>
+                      setRoofData((p) => ({ ...p, secondaryNames: e.target.value.slice(0, 32) }))
+                    }
+                    placeholder="e.g., Raju • Ram • Restam"
+                    className="w-full px-2.5 py-1.5 rounded-lg bg-[#F7FAF8] border border-[#D1E3D8] text-sm text-[#0F1F17]"
+                  />
+                </div>
+
+                <div className="rounded-xl bg-white border border-[#D1E3D8] p-2.5">
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-[11px] font-semibold text-[#0F1F17]">House / Flat Number</span>
+                    <span className="text-[10px] text-[#475569]">{roofData.flatNo.length}/10</span>
+                  </div>
+                  <input
+                    type="text"
+                    maxLength={10}
+                    value={roofData.flatNo}
+                    onChange={(e) =>
+                      setRoofData((p) => ({ ...p, flatNo: e.target.value.slice(0, 10) }))
+                    }
+                    placeholder="e.g., B-204"
+                    className="w-full px-2.5 py-1.5 rounded-lg bg-[#F7FAF8] border border-[#D1E3D8] text-sm text-[#0F1F17]"
+                  />
+                </div>
+              </div>
             ) : isNameplate && (
               <div
                 data-testid="nameplate-personalizer"
@@ -1784,6 +1940,15 @@ export default function ProductDetailPage({
                           familyNames: floralTealData.members,
                           houseNumber: floralTealData.flatNo,
                           fontName: 'Great Vibes',
+                        }
+                      : isGaneshaRoofSquare
+                      ? {
+                          houseName: roofData.residence,
+                          familyNames: [roofData.primaryNames, roofData.secondaryNames]
+                            .filter(Boolean)
+                            .join(' • '),
+                          houseNumber: roofData.flatNo,
+                          fontName: 'Cinzel',
                         }
                       : isNameplate
                       ? {
