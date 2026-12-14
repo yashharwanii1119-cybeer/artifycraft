@@ -232,8 +232,8 @@ export default function ProductDetailPage({
       ],
       zones: {
         mainTitle: { left: '36%', top: '16%', width: '56%', height: '22%', align: 'center', fontFamily: "'Oswald', sans-serif", fontWeight: 800, color: '#2E1506', maxFontPx: 38, minFontPx: 14, uppercase: true },
-        subNames: { left: '37%', top: '39%', width: '54%', height: '15%', align: 'center', fontFamily: "'Great Vibes', cursive", fontWeight: 600, color: '#2E1506', maxFontPx: 26, minFontPx: 11 },
-        flatNo: { left: '46%', top: '73%', width: '38%', height: '11%', align: 'center', fontFamily: "'Oswald', sans-serif", fontWeight: 800, color: '#241409', maxFontPx: 22, minFontPx: 10 },
+        subNames: { left: '41%', top: '64.5%', width: '46%', height: '8.5%', align: 'center', fontFamily: "'Great Vibes', cursive", fontWeight: 600, color: '#2E1506', maxFontPx: 20, minFontPx: 10 },
+        flatNo: { left: '48%', top: '74%', width: '34%', height: '8.5%', align: 'center', fontFamily: "'Oswald', sans-serif", fontWeight: 800, color: '#241409', maxFontPx: 18, minFontPx: 9 },
       },
     },
   };
