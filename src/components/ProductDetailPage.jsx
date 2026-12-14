@@ -231,9 +231,9 @@ export default function ProductDetailPage({
         { key: 'flatNo', label: 'House / Flat Number', placeholder: 'e.g., B-204', maxLength: 10 },
       ],
       zones: {
-        mainTitle: { left: '39.5%', top: '17%', width: '50.5%', height: '23%', align: 'center', fontFamily: "'Oswald', sans-serif", fontWeight: 800, color: '#2C1406', maxFontPx: 38, minFontPx: 14, uppercase: true },
-        subNames: { left: '41%', top: '63%', width: '47%', height: '9%', align: 'center', fontFamily: "'Great Vibes', cursive", fontWeight: 600, color: '#3B1E0B', maxFontPx: 22, minFontPx: 10 },
-        flatNo: { left: '52%', top: '72%', width: '26%', height: '8.5%', align: 'center', fontFamily: "'Oswald', sans-serif", fontWeight: 800, color: '#2C1406', maxFontPx: 18, minFontPx: 9 },
+        mainTitle: { left: '39.5%', top: '17%', width: '50.5%', height: '23%', align: 'center', fontFamily: "'Oswald', sans-serif", fontWeight: 800, color: '#2C1406', maxFontPx: 42, minFontPx: 15, uppercase: true },
+        subNames: { left: '40%', top: '63.5%', width: '48%', height: '9.5%', align: 'center', fontFamily: "'Great Vibes', cursive", fontWeight: 600, color: '#3B1E0B', maxFontPx: 26, minFontPx: 12 },
+        flatNo: { left: '52%', top: '73%', width: '26%', height: '8.5%', align: 'center', fontFamily: "'Oswald', sans-serif", fontWeight: 800, color: '#2C1406', maxFontPx: 21, minFontPx: 10 },
       },
     },
   };
@@ -527,7 +527,7 @@ export default function ProductDetailPage({
                             e.currentTarget.src = item.image;
                           }
                         }}
-                        className="block max-h-[380px] w-auto h-auto object-contain select-none"
+                        className="block max-h-[430px] sm:max-h-[480px] lg:max-h-[520px] w-auto h-auto object-contain select-none"
                       />
                     )}
 
