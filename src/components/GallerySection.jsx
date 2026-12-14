@@ -865,7 +865,7 @@ export default function GallerySection({
               <button
                 type="button"
                 onClick={() => onChangeSubcategory(null)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all ${
+                className={`px-4 py-1.5 rounded-full text-xs font-medium tracking-wider border transition-all duration-300 ease-out ${
                   !activeSubcategory
                     ? 'bg-[#166534] text-white border-[#166534] font-semibold'
                     : 'bg-[#F7FAF8] hover:bg-[#F0F6F2] text-[#374151] border-[#D1E3D8] hover:text-[#0F1F17] hover:border-[#14532D]/40'
@@ -882,7 +882,7 @@ export default function GallerySection({
                     key={sub.slug}
                     type="button"
                     onClick={() => onChangeSubcategory(sub.slug)}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all ${
+                    className={`px-4 py-1.5 rounded-full text-xs font-medium tracking-wider border transition-all duration-300 ease-out ${
                       selected
                         ? 'bg-[#166534] text-white border-[#166534] font-semibold'
                         : 'bg-[#F7FAF8] hover:bg-[#F0F6F2] text-[#374151] border-[#D1E3D8] hover:text-[#0F1F17] hover:border-[#14532D]/40'
