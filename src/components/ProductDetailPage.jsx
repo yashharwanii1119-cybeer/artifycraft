@@ -40,6 +40,7 @@ export default function ProductDetailPage({
   });
 
   const isNameplate = item?.category === 'Nameplates';
+  const LINE_MAX_CHARS = { line1: 16, line2: 16, line3: 48, line4: 12 };
   const getFontObj = (id) => STUDIO_FONTS.find((f) => f.id === id) || STUDIO_FONTS[0];
   const updateLine = (key, patch) => {
     setLines((prev) => ({ ...prev, [key]: { ...prev[key], ...patch } }));
@@ -377,13 +378,26 @@ export default function ProductDetailPage({
                   {(['line1', 'line2', 'line3', 'line4']).map((key) => {
                     const ln = lines[key];
                     const isToolsOpen = openLineTool === key;
+                    const maxChars = LINE_MAX_CHARS[key];
+                    const atLimit = ln.text.length >= maxChars;
                     return (
                       <div
                         key={key}
                         className="rounded-xl bg-white border border-[#D1E3D8] p-3 space-y-2.5"
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-xs font-semibold text-[#0F1F17]">{ln.label}</span>
+                          <div className="flex items-center gap-2">
+                            <span className="text-xs font-semibold text-[#0F1F17]">{ln.label}</span>
+                            <span
+                              className={`text-[10px] font-semibold px-1.5 py-0.5 rounded ${
+                                atLimit
+                                  ? 'bg-[#FEF3C7] text-[#92400E]'
+                                  : 'bg-[#F0F6F2] text-[#475569]'
+                              }`}
+                            >
+                              {ln.text.length}/{maxChars}
+                            </span>
+                          </div>
                           <div className="flex items-center gap-2">
                             <button
                               type="button"
@@ -409,15 +423,21 @@ export default function ProductDetailPage({
                         {key === 'line3' ? (
                           <textarea
                             rows={2}
+                            maxLength={maxChars}
                             value={ln.text}
-                            onChange={(e) => updateLine(key, { text: e.target.value })}
+                            onChange={(e) =>
+                              updateLine(key, { text: e.target.value.slice(0, maxChars) })
+                            }
                             className="w-full px-3 py-1.5 rounded-lg bg-[#F7FAF8] border border-[#D1E3D8] focus:border-[#14532D] focus:outline-none text-sm text-[#0F1F17]"
                           />
                         ) : (
                           <input
                             type="text"
+                            maxLength={maxChars}
                             value={ln.text}
-                            onChange={(e) => updateLine(key, { text: e.target.value })}
+                            onChange={(e) =>
+                              updateLine(key, { text: e.target.value.slice(0, maxChars) })
+                            }
                             className="w-full px-3 py-1.5 rounded-lg bg-[#F7FAF8] border border-[#D1E3D8] focus:border-[#14532D] focus:outline-none text-sm text-[#0F1F17]"
                           />
                         )}
