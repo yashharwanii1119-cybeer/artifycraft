@@ -40,7 +40,35 @@ export default function ProductDetailPage({
   });
 
   const isNameplate = item?.category === 'Nameplates';
+  const isApartmentDirectory = item?.id === 'np-atelier-02';
   const LINE_MAX_CHARS = { line1: 16, line2: 16, line3: 48, line4: 12 };
+  const APT_ROW_PLACEHOLDERS = [
+    'e.g., 101 - RAVI THAKUR',
+    'e.g., 102 - DEV SHARMA',
+    'e.g., 203 - ANIL VERMA',
+    'e.g., 204 - SUNITA PATEL',
+    'e.g., 305 - ROHIT MEHTA',
+    'e.g., 306 - PRIYA NAIR',
+    'e.g., 407 - VIKAS GUPTA',
+    'e.g., 408 - MADHU RAJ',
+  ];
+  const makeEmptyAptData = () => ({
+    plaqueLetter: '',
+    plaqueNumber: '',
+    buildingName: '',
+    buildingSubtitle: '',
+    rows: Array.from({ length: 8 }, () => ({
+      text: '',
+      visible: true,
+      fontId: 'montserrat',
+      color: 'text-white',
+      x: 0,
+      y: 0,
+      size: 10,
+    })),
+  });
+  const [aptData, setAptData] = useState(makeEmptyAptData);
+  const [openAptRow, setOpenAptRow] = useState(null);
   const getFontObj = (id) => STUDIO_FONTS.find((f) => f.id === id) || STUDIO_FONTS[0];
   const updateLine = (key, patch) => {
     setLines((prev) => ({ ...prev, [key]: { ...prev[key], ...patch } }));
@@ -51,6 +79,8 @@ export default function ProductDetailPage({
     window.scrollTo({ top: 0, behavior: 'instant' });
     setQuantity(1);
     setPreviewMode('customizer');
+    setAptData(makeEmptyAptData());
+    setOpenAptRow(null);
     setLines({
       line1: { label: 'Line 1 — Primary Title', text: '', visible: true, fontId: 'cinzel', x: 0, y: 0, size: 28 },
       line2: { label: 'Line 2 — Second Title', text: '', visible: true, fontId: 'cinzel', x: 0, y: 0, size: 22 },
@@ -226,6 +256,70 @@ export default function ProductDetailPage({
                       />
                     )}
 
+                    {isApartmentDirectory ? (
+                      <>
+                        {/* Zone 1: Top-Left Gold Plaque */}
+                        <div
+                          style={{ left: '14%', width: '28%', top: '19%', height: '18%' }}
+                          className="absolute z-10 flex flex-col items-center justify-center text-center pointer-events-none px-1"
+                        >
+                          {aptData.plaqueLetter && (
+                            <span className="text-lg sm:text-xl font-extrabold text-[#111827] leading-none">
+                              {aptData.plaqueLetter}
+                            </span>
+                          )}
+                          {aptData.plaqueNumber && (
+                            <span className="text-sm sm:text-base font-bold text-[#111827] leading-tight mt-0.5">
+                              {aptData.plaqueNumber}
+                            </span>
+                          )}
+                        </div>
+
+                        {/* Zone 2: Top-Right Building Title */}
+                        <div
+                          style={{ left: '44%', width: '52%', top: '8%', height: '28%' }}
+                          className="absolute z-10 flex flex-col items-center justify-center text-center pointer-events-none px-1"
+                        >
+                          {aptData.buildingName && (
+                            <span
+                              style={{ fontFamily: "'Great Vibes', cursive" }}
+                              className="text-2xl sm:text-3xl text-[#E6C27A] leading-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.65)]"
+                            >
+                              {aptData.buildingName}
+                            </span>
+                          )}
+                          {aptData.buildingSubtitle && (
+                            <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#E6C27A] leading-tight mt-0.5 drop-shadow-[0_1px_2px_rgba(0,0,0,0.65)]">
+                              {aptData.buildingSubtitle}
+                            </span>
+                          )}
+                        </div>
+
+                        {/* Zone 3: Lower-Right Directory Column */}
+                        <div
+                          style={{ left: '44%', width: '52%', top: '43%', height: '45%' }}
+                          className="absolute z-10 flex flex-col items-start justify-start text-left pointer-events-none px-1.5 space-y-0.5 overflow-hidden"
+                        >
+                          {aptData.rows.map((row, idx) => {
+                            if (!row.visible || !row.text.trim()) return null;
+                            const rFont = getFontObj(row.fontId);
+                            return (
+                              <span
+                                key={idx}
+                                style={{
+                                  fontFamily: rFont.family,
+                                  fontSize: `${row.size}px`,
+                                  transform: `translate(${row.x}px, ${row.y}px)`,
+                                }}
+                                className={`font-bold tracking-wide leading-tight truncate w-full drop-shadow-[0_1px_2px_rgba(0,0,0,0.75)] ${row.color}`}
+                              >
+                                {row.text}
+                              </span>
+                            );
+                          })}
+                        </div>
+                      </>
+                    ) : (
                     <div className="absolute inset-0 z-10 flex flex-col items-center justify-center px-8 py-6 pointer-events-none">
                       <div className="w-full space-y-1">
                         {(['line1', 'line2', 'line3', 'line4']).map((key) => {
@@ -271,6 +365,7 @@ export default function ProductDetailPage({
                         })}
                       </div>
                     </div>
+                    )}
                   </div>
                 ) : item.image ? (
                   <img
@@ -364,7 +459,138 @@ export default function ProductDetailPage({
             )}
 
             {/* Personalize Your Nameplate (Nameplates Category Only) */}
-            {isNameplate && (
+            {isNameplate && isApartmentDirectory ? (
+              <div
+                data-testid="nameplate-personalizer"
+                className="rounded-2xl bg-[#F7FAF8] border border-[#D1E3D8] p-4 sm:p-5 space-y-3"
+              >
+                <span className="block text-xs font-semibold uppercase tracking-[0.18em] text-[#14532D]">
+                  Apartment Directory Layout
+                </span>
+
+                <div className="grid grid-cols-2 gap-2.5">
+                  <div className="rounded-xl bg-white border border-[#D1E3D8] p-2.5">
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="text-[11px] font-semibold text-[#0F1F17]">Wing / Block</span>
+                      <span className="text-[10px] text-[#475569]">{aptData.plaqueLetter.length}/4</span>
+                    </div>
+                    <input
+                      type="text"
+                      maxLength={4}
+                      value={aptData.plaqueLetter}
+                      onChange={(e) =>
+                        setAptData((p) => ({ ...p, plaqueLetter: e.target.value.slice(0, 4) }))
+                      }
+                      placeholder="e.g., G"
+                      className="w-full px-2.5 py-1.5 rounded-lg bg-[#F7FAF8] border border-[#D1E3D8] text-sm text-[#0F1F17]"
+                    />
+                  </div>
+                  <div className="rounded-xl bg-white border border-[#D1E3D8] p-2.5">
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="text-[11px] font-semibold text-[#0F1F17]">Plaque No.</span>
+                      <span className="text-[10px] text-[#475569]">{aptData.plaqueNumber.length}/6</span>
+                    </div>
+                    <input
+                      type="text"
+                      maxLength={6}
+                      value={aptData.plaqueNumber}
+                      onChange={(e) =>
+                        setAptData((p) => ({ ...p, plaqueNumber: e.target.value.slice(0, 6) }))
+                      }
+                      placeholder="e.g., 204"
+                      className="w-full px-2.5 py-1.5 rounded-lg bg-[#F7FAF8] border border-[#D1E3D8] text-sm text-[#0F1F17]"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2.5">
+                  <div className="rounded-xl bg-white border border-[#D1E3D8] p-2.5">
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="text-[11px] font-semibold text-[#0F1F17]">Building Name</span>
+                      <span className="text-[10px] text-[#475569]">{aptData.buildingName.length}/14</span>
+                    </div>
+                    <input
+                      type="text"
+                      maxLength={14}
+                      value={aptData.buildingName}
+                      onChange={(e) =>
+                        setAptData((p) => ({ ...p, buildingName: e.target.value.slice(0, 14) }))
+                      }
+                      placeholder="e.g., Om"
+                      className="w-full px-2.5 py-1.5 rounded-lg bg-[#F7FAF8] border border-[#D1E3D8] text-sm text-[#0F1F17]"
+                    />
+                  </div>
+                  <div className="rounded-xl bg-white border border-[#D1E3D8] p-2.5">
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="text-[11px] font-semibold text-[#0F1F17]">Subtitle</span>
+                      <span className="text-[10px] text-[#475569]">{aptData.buildingSubtitle.length}/16</span>
+                    </div>
+                    <input
+                      type="text"
+                      maxLength={16}
+                      value={aptData.buildingSubtitle}
+                      onChange={(e) =>
+                        setAptData((p) => ({ ...p, buildingSubtitle: e.target.value.slice(0, 16) }))
+                      }
+                      placeholder="e.g., APARTMENT"
+                      className="w-full px-2.5 py-1.5 rounded-lg bg-[#F7FAF8] border border-[#D1E3D8] text-sm text-[#0F1F17]"
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  {aptData.rows.map((row, idx) => (
+                    <div key={idx} className="rounded-xl bg-white border border-[#D1E3D8] p-2.5 space-y-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[11px] font-semibold text-[#0F1F17]">
+                          Row {idx + 1} ({row.text.length}/24)
+                        </span>
+                        <div className="flex items-center gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setAptData((p) => ({
+                                ...p,
+                                rows: p.rows.map((r, i) => (i === idx ? { ...r, visible: !r.visible } : r)),
+                              }))
+                            }
+                            className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border ${
+                              row.visible
+                                ? 'bg-[#14532D] text-white border-[#14532D]'
+                                : 'bg-[#F7FAF8] text-[#475569] border-[#D1E3D8]'
+                            }`}
+                          >
+                            {row.visible ? 'Show' : 'Hide'}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setOpenAptRow(openAptRow === idx ? null : idx)}
+                            className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-[#F7FAF8] text-[#14532D] border border-[#D1E3D8]"
+                          >
+                            {openAptRow === idx ? 'Done' : 'Style'}
+                          </button>
+                        </div>
+                      </div>
+                      <input
+                        type="text"
+                        maxLength={24}
+                        value={row.text}
+                        placeholder={APT_ROW_PLACEHOLDERS[idx]}
+                        onChange={(e) =>
+                          setAptData((p) => ({
+                            ...p,
+                            rows: p.rows.map((r, i) =>
+                              i === idx ? { ...r, text: e.target.value.slice(0, 24) } : r
+                            ),
+                          }))
+                        }
+                        className="w-full px-2.5 py-1.5 rounded-lg bg-[#F7FAF8] border border-[#D1E3D8] text-xs text-[#0F1F17]"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : isNameplate && (
               <div
                 data-testid="nameplate-personalizer"
                 className="rounded-2xl bg-[#F7FAF8] border border-[#D1E3D8] p-4 sm:p-5 space-y-3"
@@ -616,7 +842,24 @@ export default function ProductDetailPage({
                     item,
                     selectedFinish,
                     quantity,
-                    isNameplate
+                    isApartmentDirectory
+                      ? {
+                          houseName: [
+                            aptData.plaqueLetter,
+                            aptData.plaqueNumber,
+                            aptData.buildingName,
+                            aptData.buildingSubtitle,
+                          ]
+                            .filter(Boolean)
+                            .join(' '),
+                          familyNames: aptData.rows
+                            .filter((r) => r.visible && r.text.trim())
+                            .map((r) => r.text.trim())
+                            .join(' • '),
+                          houseNumber: aptData.plaqueNumber,
+                          fontName: 'Montserrat',
+                        }
+                      : isNameplate
                       ? {
                           houseName: lines.line1.visible ? `${lines.line1.text} ${lines.line2.visible ? lines.line2.text : ''}`.trim() : (lines.line2.visible ? lines.line2.text : ''),
                           familyNames: lines.line3.visible ? lines.line3.text.trim() : '',
