@@ -238,18 +238,26 @@ export default function ProductDetailPage({
                                   ? 'text-[#111827]'
                                   : 'text-[#8C6214]';
                           return (
-                            <div
-                              key={key}
-                              style={{
-                                transform: `translate(${ln.x}px, ${ln.y}px)`,
-                                fontFamily: fontObj.family,
-                                fontWeight: fontObj.fontWeight || 600,
-                                fontSize: `${ln.size}px`,
-                              }}
-                              className={`leading-snug whitespace-pre-line break-words drop-shadow-[0_1px_2px_rgba(255,255,255,0.65)] ${finishColor}`}
-                            >
-                              {ln.text}
-                            </div>
+                            <React.Fragment key={key}>
+                              {key === 'line3' && (
+                                <div className="flex items-center justify-center gap-2 py-0.5 opacity-80">
+                                  <span className="h-[1px] w-10 bg-gradient-to-r from-transparent to-[#D4AF37]" />
+                                  <span className="text-[10px] text-[#D4AF37]">◆</span>
+                                  <span className="h-[1px] w-10 bg-gradient-to-l from-transparent to-[#D4AF37]" />
+                                </div>
+                              )}
+                              <div
+                                style={{
+                                  transform: `translate(${ln.x}px, ${ln.y}px)`,
+                                  fontFamily: fontObj.family,
+                                  fontWeight: fontObj.fontWeight || 600,
+                                  fontSize: `${ln.size}px`,
+                                }}
+                                className={`leading-snug whitespace-pre-line break-words drop-shadow-[0_2px_3px_rgba(0,0,0,0.28)] ${finishColor}`}
+                              >
+                                {ln.text}
+                              </div>
+                            </React.Fragment>
                           );
                         })}
                       </div>
