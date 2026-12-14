@@ -121,14 +121,14 @@ export default function NameStudio({
         {/* Header Row */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-14">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#14532D] mb-3">
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#E8C86B] drop-shadow-[0_1px_2px_rgba(0,0,0,0.75)] mb-3">
               NAME STUDIO
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#0F1F17] tracking-tight">
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#F0D47C] drop-shadow-[0_2px_8px_rgba(0,0,0,0.75)] tracking-tight">
               Your name, cut in acrylic.
             </h2>
           </div>
-          <p className="text-sm sm:text-base text-[#374151] lg:text-right max-w-md leading-relaxed">
+          <p className="text-sm sm:text-base text-[#E2C163] drop-shadow-[0_1px_2px_rgba(0,0,0,0.75)] lg:text-right max-w-md leading-relaxed">
             What you see is what we cut. Width is measured end to end; height follows the font.
           </p>
         </div>
