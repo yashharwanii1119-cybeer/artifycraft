@@ -241,7 +241,7 @@ export default function ProductDetailPage({
                 {isNameplate ? (
                   <div
                     data-testid="live-nameplate-plate"
-                    className="relative w-full max-w-[340px] rounded-xl overflow-hidden flex items-center justify-center text-center border border-[#D4AF37]/40 shadow-xl bg-white"
+                    className="relative inline-block max-w-full rounded-xl overflow-hidden shadow-xl bg-white"
                   >
                     {(item.blankImage || item.image) && (
                       <img
@@ -252,7 +252,7 @@ export default function ProductDetailPage({
                             e.currentTarget.src = item.image;
                           }
                         }}
-                        className="w-full max-h-[380px] object-contain select-none"
+                        className="block max-h-[380px] w-auto h-auto object-contain select-none"
                       />
                     )}
 
@@ -260,16 +260,16 @@ export default function ProductDetailPage({
                       <>
                         {/* Zone 1: Top-Left Gold Plaque */}
                         <div
-                          style={{ left: '14%', width: '28%', top: '19%', height: '18%' }}
-                          className="absolute z-10 flex flex-col items-center justify-center text-center pointer-events-none px-1"
+                          style={{ left: '14.5%', width: '27.5%', top: '20%', height: '17%' }}
+                          className="absolute z-10 flex flex-col items-center justify-center text-center pointer-events-none px-1 overflow-hidden"
                         >
                           {aptData.plaqueLetter && (
-                            <span className="text-lg sm:text-xl font-extrabold text-[#111827] leading-none">
+                            <span className="text-[clamp(0.95rem,2.2vw,1.25rem)] font-extrabold text-[#111827] leading-none">
                               {aptData.plaqueLetter}
                             </span>
                           )}
                           {aptData.plaqueNumber && (
-                            <span className="text-sm sm:text-base font-bold text-[#111827] leading-tight mt-0.5">
+                            <span className="text-[clamp(0.75rem,1.8vw,1rem)] font-bold text-[#111827] leading-tight mt-0.5">
                               {aptData.plaqueNumber}
                             </span>
                           )}
@@ -277,19 +277,19 @@ export default function ProductDetailPage({
 
                         {/* Zone 2: Top-Right Building Title */}
                         <div
-                          style={{ left: '44%', width: '52%', top: '8%', height: '28%' }}
-                          className="absolute z-10 flex flex-col items-center justify-center text-center pointer-events-none px-1"
+                          style={{ left: '44%', width: '46%', top: '8%', height: '28%' }}
+                          className="absolute z-10 flex flex-col items-center justify-center text-center pointer-events-none px-1 overflow-hidden"
                         >
                           {aptData.buildingName && (
                             <span
                               style={{ fontFamily: "'Great Vibes', cursive" }}
-                              className="text-2xl sm:text-3xl text-[#E6C27A] leading-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.65)]"
+                              className="text-[clamp(1.25rem,3vw,1.875rem)] text-[#E6C27A] leading-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.65)] truncate max-w-full"
                             >
                               {aptData.buildingName}
                             </span>
                           )}
                           {aptData.buildingSubtitle && (
-                            <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#E6C27A] leading-tight mt-0.5 drop-shadow-[0_1px_2px_rgba(0,0,0,0.65)]">
+                            <span className="text-[clamp(0.6rem,1.3vw,0.75rem)] font-bold uppercase tracking-[0.18em] text-[#E6C27A] leading-tight mt-0.5 drop-shadow-[0_1px_2px_rgba(0,0,0,0.65)] truncate max-w-full">
                               {aptData.buildingSubtitle}
                             </span>
                           )}
@@ -297,8 +297,8 @@ export default function ProductDetailPage({
 
                         {/* Zone 3: Lower-Right Directory Column */}
                         <div
-                          style={{ left: '44%', width: '52%', top: '43%', height: '45%' }}
-                          className="absolute z-10 flex flex-col items-start justify-start text-left pointer-events-none px-1.5 space-y-0.5 overflow-hidden"
+                          style={{ left: '45%', width: '45%', top: '43%', height: '45%' }}
+                          className="absolute z-10 flex flex-col items-start justify-start text-left pointer-events-none px-1 space-y-0.5 overflow-hidden"
                         >
                           {aptData.rows.map((row, idx) => {
                             if (!row.visible || !row.text.trim()) return null;
