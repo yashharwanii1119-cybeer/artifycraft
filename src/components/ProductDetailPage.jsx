@@ -226,14 +226,14 @@ export default function ProductDetailPage({
     'np-ritwikas-21': {
       layoutName: 'Wooden Om & Stone Wall Layout',
       fields: [
-        { key: 'mainTitle', label: 'Main Residence Title', placeholder: 'e.g., SHIV DHAM', maxLength: 22 },
+        { key: 'mainTitle', label: 'Main Residence Title', placeholder: 'e.g., SHIV DHAM', maxLength: 22, multiline: true },
         { key: 'subNames', label: 'Family / Couple Names', placeholder: 'e.g., Kishan & Madhu', maxLength: 28 },
         { key: 'flatNo', label: 'House / Flat Number', placeholder: 'e.g., B-204', maxLength: 10 },
       ],
       zones: {
-        mainTitle: { left: '36.5%', top: '17%', width: '55.5%', height: '22%', align: 'center', fontFamily: "'Oswald', sans-serif", fontWeight: 800, color: '#331807', maxFontPx: 38, minFontPx: 14, uppercase: true },
-        subNames: { left: '43%', top: '63%', width: '44%', height: '9%', align: 'center', fontFamily: "'Great Vibes', cursive", fontWeight: 600, color: '#3B1E0B', maxFontPx: 24, minFontPx: 11 },
-        flatNo: { left: '48%', top: '72%', width: '34%', height: '9%', align: 'center', fontFamily: "'Oswald', sans-serif", fontWeight: 800, color: '#241409', maxFontPx: 20, minFontPx: 10 },
+        mainTitle: { left: '36%', top: '16%', width: '56%', height: '22%', align: 'center', fontFamily: "'Oswald', sans-serif", fontWeight: 800, color: '#2E1506', maxFontPx: 38, minFontPx: 14, uppercase: true },
+        subNames: { left: '37%', top: '39%', width: '54%', height: '15%', align: 'center', fontFamily: "'Great Vibes', cursive", fontWeight: 600, color: '#2E1506', maxFontPx: 26, minFontPx: 11 },
+        flatNo: { left: '46%', top: '73%', width: '38%', height: '11%', align: 'center', fontFamily: "'Oswald', sans-serif", fontWeight: 800, color: '#241409', maxFontPx: 22, minFontPx: 10 },
       },
     },
   };
