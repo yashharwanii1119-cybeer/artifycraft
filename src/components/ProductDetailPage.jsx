@@ -211,7 +211,7 @@ export default function ProductDetailPage({
                 {isNameplate ? (
                   <div
                     data-testid="live-nameplate-plate"
-                    className="relative aspect-square w-full max-w-[340px] rounded-xl overflow-hidden flex items-center justify-center text-center border border-[#D4AF37]/40 shadow-xl bg-white"
+                    className="relative w-full max-w-[340px] rounded-xl overflow-hidden flex items-center justify-center text-center border border-[#D4AF37]/40 shadow-xl bg-white"
                   >
                     {(item.blankImage || item.image) && (
                       <img
@@ -222,7 +222,7 @@ export default function ProductDetailPage({
                             e.currentTarget.src = item.image;
                           }
                         }}
-                        className="w-full h-full object-cover select-none"
+                        className="w-full max-h-[380px] object-contain select-none"
                       />
                     )}
 
