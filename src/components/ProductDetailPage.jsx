@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ChevronRight,
@@ -16,6 +16,43 @@ import {
 import { GALLERY_ITEMS, STUDIO_FONTS, WHATSAPP_NUMBER } from '../data/studioData';
 import { MotifArtwork, formatGalleryPrice } from './GallerySection';
 import { getHomeHref, getProductPageHref } from '../utils/productRoute';
+
+function AutoFitText({
+  text,
+  maxFontPx = 28,
+  minFontPx = 10,
+  className = '',
+  style = {},
+}) {
+  const ref = useRef(null);
+
+  useLayoutEffect(() => {
+    const el = ref.current;
+    const parent = el?.parentElement;
+    if (!el || !parent) return;
+
+    const fit = () => {
+      let size = maxFontPx;
+      el.style.fontSize = `${size}px`;
+      const maxW = parent.clientWidth - 4;
+      while (el.scrollWidth > maxW && size > minFontPx) {
+        size -= 0.5;
+        el.style.fontSize = `${size}px`;
+      }
+    };
+
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(parent);
+    return () => ro.disconnect();
+  }, [text, maxFontPx, minFontPx]);
+
+  return (
+    <span ref={ref} style={style} className={`whitespace-nowrap ${className}`}>
+      {text}
+    </span>
+  );
+}
 
 export default function ProductDetailPage({
   productSlug,
@@ -701,15 +738,12 @@ export default function ProductDetailPage({
                           className="absolute z-10 flex items-center justify-center text-center pointer-events-none overflow-hidden"
                         >
                           {floralTealData.members && (
-                            <span
-                              className={`${
-                                floralTealData.members.length > 26
-                                  ? 'text-[clamp(11px,1.8vw,17px)]'
-                                  : 'text-[clamp(14px,2.25vw,22px)]'
-                              } font-bold tracking-[0.02em] text-[#0F172A] whitespace-nowrap`}
-                            >
-                              {floralTealData.members.replace(/\s*\|\s*/g, ' | ')}
-                            </span>
+                            <AutoFitText
+                              text={floralTealData.members.replace(/\s*\|\s*/g, ' | ')}
+                              maxFontPx={22}
+                              minFontPx={10}
+                              className="font-bold tracking-[0.02em] text-[#0F172A]"
+                            />
                           )}
                         </div>
                       </>
@@ -740,16 +774,13 @@ export default function ProductDetailPage({
                           className="absolute z-10 flex items-center justify-center text-center pointer-events-none overflow-hidden"
                         >
                           {roofData.primaryNames && (
-                            <span
+                            <AutoFitText
+                              text={roofData.primaryNames}
+                              maxFontPx={24}
+                              minFontPx={10}
                               style={{ fontFamily: "'Cinzel', serif" }}
-                              className={`${
-                                roofData.primaryNames.length > 18
-                                  ? 'text-[clamp(12px,1.8vw,18px)]'
-                                  : 'text-[clamp(15px,2.3vw,24px)]'
-                              } font-bold text-[#F3D38B] leading-tight drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)] whitespace-nowrap`}
-                            >
-                              {roofData.primaryNames}
-                            </span>
+                              className="font-bold text-[#F3D38B] leading-tight drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]"
+                            />
                           )}
                         </div>
 
