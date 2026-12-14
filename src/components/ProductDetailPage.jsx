@@ -41,6 +41,7 @@ export default function ProductDetailPage({
 
   const isNameplate = item?.category === 'Nameplates';
   const isApartmentDirectory = item?.id === 'np-atelier-02';
+  const isGaneshaMarble = item?.id === 'np-atelier-03';
   const LINE_MAX_CHARS = { line1: 16, line2: 16, line3: 48, line4: 12 };
   const APT_ROW_PLACEHOLDERS = [
     'e.g., 101 - RAVI THAKUR',
@@ -69,6 +70,19 @@ export default function ProductDetailPage({
   });
   const [aptData, setAptData] = useState(makeEmptyAptData);
   const [openAptRow, setOpenAptRow] = useState(null);
+  const GANESHA_PLACEHOLDERS = [
+    'e.g., RAVI SHARMA',
+    'e.g., HEMANT SHARMA',
+    'e.g., VIKAS SHARMA',
+    'e.g., MADHU SHARMA',
+  ];
+  const makeEmptyGaneshaData = () => ({
+    line1: '',
+    line2: '',
+    flatNo: '',
+    members: Array.from({ length: 4 }, () => ({ text: '', visible: true })),
+  });
+  const [ganeshaData, setGaneshaData] = useState(makeEmptyGaneshaData);
   const getFontObj = (id) => STUDIO_FONTS.find((f) => f.id === id) || STUDIO_FONTS[0];
   const updateLine = (key, patch) => {
     setLines((prev) => ({ ...prev, [key]: { ...prev[key], ...patch } }));
@@ -81,6 +95,7 @@ export default function ProductDetailPage({
     setPreviewMode('customizer');
     setAptData(makeEmptyAptData());
     setOpenAptRow(null);
+    setGaneshaData(makeEmptyGaneshaData());
     setLines({
       line1: { label: 'Line 1 — Primary Title', text: '', visible: true, fontId: 'cinzel', x: 0, y: 0, size: 28 },
       line2: { label: 'Line 2 — Second Title', text: '', visible: true, fontId: 'cinzel', x: 0, y: 0, size: 22 },
@@ -329,6 +344,64 @@ export default function ProductDetailPage({
                               </span>
                             );
                           })}
+                        </div>
+                      </>
+                    ) : isGaneshaMarble ? (
+                      <>
+                        {/* Zone 1: Top-Left Marble Residence Title */}
+                        <div
+                          style={{ left: '13%', width: '56%', top: '10%', height: '18%' }}
+                          className="absolute z-10 flex flex-col items-start justify-center text-left pointer-events-none overflow-hidden"
+                        >
+                          {ganeshaData.line1 && (
+                            <span className="text-[clamp(0.95rem,2.3vw,1.35rem)] font-medium tracking-[0.06em] text-[#6B4E23] leading-tight whitespace-nowrap">
+                              {ganeshaData.line1}
+                            </span>
+                          )}
+                          {ganeshaData.line2 && (
+                            <span className="text-[clamp(0.85rem,2vw,1.15rem)] font-normal tracking-[0.08em] text-[#6B4E23] leading-tight whitespace-nowrap">
+                              {ganeshaData.line2}
+                            </span>
+                          )}
+                          {(ganeshaData.line1 ||
+                            ganeshaData.line2 ||
+                            ganeshaData.members.some((m) => m.visible && m.text.trim())) && (
+                            <div className="w-3/4 h-[1px] bg-[#8C6D3F] mt-1.5" />
+                          )}
+                        </div>
+
+                        {/* Zone 2: Middle-Left Family Member Names */}
+                        <div
+                          style={{ left: '13%', width: '60%', top: '32%', height: '26%' }}
+                          className="absolute z-10 flex flex-col items-start justify-start text-left pointer-events-none space-y-0.5 overflow-hidden"
+                        >
+                          {ganeshaData.members.map((m, idx) => {
+                            if (!m.visible || !m.text.trim()) return null;
+                            return (
+                              <span
+                                key={idx}
+                                className={`${
+                                  m.text.length > 16
+                                    ? 'text-[clamp(0.55rem,1.2vw,0.72rem)]'
+                                    : 'text-[clamp(0.65rem,1.4vw,0.82rem)]'
+                                } font-bold text-[#1F1B16] leading-snug whitespace-nowrap`}
+                              >
+                                {m.text}
+                              </span>
+                            );
+                          })}
+                        </div>
+
+                        {/* Zone 3: Bottom-Right Black & Gold Ganesha Medallion */}
+                        <div
+                          style={{ left: '36%', width: '52%', top: '76%', height: '13%' }}
+                          className="absolute z-10 flex items-center justify-center text-center pointer-events-none overflow-hidden"
+                        >
+                          {ganeshaData.flatNo && (
+                            <span className="text-[clamp(0.75rem,1.8vw,1rem)] font-bold tracking-[0.12em] text-white whitespace-nowrap">
+                              {ganeshaData.flatNo}
+                            </span>
+                          )}
                         </div>
                       </>
                     ) : (
@@ -602,6 +675,112 @@ export default function ProductDetailPage({
                   ))}
                 </div>
               </div>
+            ) : isNameplate && isGaneshaMarble ? (
+              <div
+                data-testid="nameplate-personalizer"
+                className="rounded-2xl bg-[#F7FAF8] border border-[#D1E3D8] p-4 sm:p-5 space-y-3"
+              >
+                <span className="block text-xs font-semibold uppercase tracking-[0.18em] text-[#14532D]">
+                  Marble &amp; Ganesha Nameplate
+                </span>
+
+                <div className="grid grid-cols-2 gap-2.5">
+                  <div className="rounded-xl bg-white border border-[#D1E3D8] p-2.5">
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="text-[11px] font-semibold text-[#0F1F17]">Line 1</span>
+                      <span className="text-[10px] text-[#475569]">{ganeshaData.line1.length}/16</span>
+                    </div>
+                    <input
+                      type="text"
+                      maxLength={16}
+                      value={ganeshaData.line1}
+                      onChange={(e) =>
+                        setGaneshaData((p) => ({ ...p, line1: e.target.value.slice(0, 16) }))
+                      }
+                      placeholder="e.g., SHARMA"
+                      className="w-full px-2.5 py-1.5 rounded-lg bg-[#F7FAF8] border border-[#D1E3D8] text-sm text-[#0F1F17]"
+                    />
+                  </div>
+                  <div className="rounded-xl bg-white border border-[#D1E3D8] p-2.5">
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="text-[11px] font-semibold text-[#0F1F17]">Line 2</span>
+                      <span className="text-[10px] text-[#475569]">{ganeshaData.line2.length}/16</span>
+                    </div>
+                    <input
+                      type="text"
+                      maxLength={16}
+                      value={ganeshaData.line2}
+                      onChange={(e) =>
+                        setGaneshaData((p) => ({ ...p, line2: e.target.value.slice(0, 16) }))
+                      }
+                      placeholder="e.g., RESIDENCE"
+                      className="w-full px-2.5 py-1.5 rounded-lg bg-[#F7FAF8] border border-[#D1E3D8] text-sm text-[#0F1F17]"
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  {ganeshaData.members.map((m, idx) => (
+                    <div key={idx} className="rounded-xl bg-white border border-[#D1E3D8] p-2.5 space-y-1.5">
+                      <div className="flex items-center justify-between">
+                        <span className="text-[11px] font-semibold text-[#0F1F17]">
+                          Member {idx + 1} ({m.text.length}/22)
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setGaneshaData((p) => ({
+                              ...p,
+                              members: p.members.map((item, i) =>
+                                i === idx ? { ...item, visible: !item.visible } : item
+                              ),
+                            }))
+                          }
+                          className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border ${
+                            m.visible
+                              ? 'bg-[#14532D] text-white border-[#14532D]'
+                              : 'bg-[#F7FAF8] text-[#475569] border-[#D1E3D8]'
+                          }`}
+                        >
+                          {m.visible ? 'Show' : 'Hide'}
+                        </button>
+                      </div>
+                      <input
+                        type="text"
+                        maxLength={22}
+                        value={m.text}
+                        placeholder={GANESHA_PLACEHOLDERS[idx]}
+                        onChange={(e) =>
+                          setGaneshaData((p) => ({
+                            ...p,
+                            members: p.members.map((item, i) =>
+                              i === idx ? { ...item, text: e.target.value.slice(0, 22) } : item
+                            ),
+                          }))
+                        }
+                        className="w-full px-2.5 py-1.5 rounded-lg bg-[#F7FAF8] border border-[#D1E3D8] text-xs text-[#0F1F17]"
+                      />
+                    </div>
+                  ))}
+                </div>
+
+                <div className="rounded-xl bg-white border border-[#D1E3D8] p-2.5">
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-[11px] font-semibold text-[#0F1F17]">House / Flat No. (Medallion)</span>
+                    <span className="text-[10px] text-[#475569]">{ganeshaData.flatNo.length}/10</span>
+                  </div>
+                  <input
+                    type="text"
+                    maxLength={10}
+                    value={ganeshaData.flatNo}
+                    onChange={(e) =>
+                      setGaneshaData((p) => ({ ...p, flatNo: e.target.value.slice(0, 10) }))
+                    }
+                    placeholder="e.g., B-204"
+                    className="w-full px-2.5 py-1.5 rounded-lg bg-[#F7FAF8] border border-[#D1E3D8] text-sm text-[#0F1F17]"
+                  />
+                </div>
+              </div>
             ) : isNameplate && (
               <div
                 data-testid="nameplate-personalizer"
@@ -869,6 +1048,16 @@ export default function ProductDetailPage({
                             .map((r) => r.text.trim())
                             .join(' • '),
                           houseNumber: aptData.plaqueNumber,
+                          fontName: 'Montserrat',
+                        }
+                      : isGaneshaMarble
+                      ? {
+                          houseName: [ganeshaData.line1, ganeshaData.line2].filter(Boolean).join(' '),
+                          familyNames: ganeshaData.members
+                            .filter((m) => m.visible && m.text.trim())
+                            .map((m) => m.text.trim())
+                            .join(' • '),
+                          houseNumber: ganeshaData.flatNo,
                           fontName: 'Montserrat',
                         }
                       : isNameplate
