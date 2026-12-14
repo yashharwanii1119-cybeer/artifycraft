@@ -85,6 +85,7 @@ export default function ProductDetailPage({
   const isFloralTealHorizontal = item?.id === 'np-ritwikas-07';
   const isGaneshaRoofSquare = item?.id === 'np-ritwikas-08';
   const isRadhaKrishnaHorizontal = item?.id === 'np-ritwikas-09';
+  const isMarbleChevron = item?.id === 'np-ritwikas-10';
   const LINE_MAX_CHARS = { line1: 16, line2: 16, line3: 48, line4: 12 };
   const APT_ROW_PLACEHOLDERS = [
     'e.g., 101 - RAVI THAKUR',
@@ -169,6 +170,12 @@ export default function ProductDetailPage({
     flatNo: '',
   });
   const [rkData, setRkData] = useState(makeEmptyRkData);
+  const makeEmptyChevronData = () => ({
+    header: '',
+    members: ['', '', '', ''],
+    flatNo: '',
+  });
+  const [chevronData, setChevronData] = useState(makeEmptyChevronData);
   const getFontObj = (id) => STUDIO_FONTS.find((f) => f.id === id) || STUDIO_FONTS[0];
   const updateLine = (key, patch) => {
     setLines((prev) => ({ ...prev, [key]: { ...prev[key], ...patch } }));
@@ -188,6 +195,7 @@ export default function ProductDetailPage({
     setFloralTealData(makeEmptyFloralTealData());
     setRoofData(makeEmptyRoofData());
     setRkData(makeEmptyRkData());
+    setChevronData(makeEmptyChevronData());
     setLines({
       line1: { label: 'Line 1 — Primary Title', text: '', visible: true, fontId: 'cinzel', x: 0, y: 0, size: 28 },
       line2: { label: 'Line 2 — Second Title', text: '', visible: true, fontId: 'cinzel', x: 0, y: 0, size: 22 },
@@ -871,6 +879,74 @@ export default function ProductDetailPage({
                               maxFontPx={19}
                               minFontPx={10}
                               className="font-bold tracking-[0.04em] text-[#23180D]"
+                            />
+                          )}
+                        </div>
+                      </>
+                    ) : isMarbleChevron ? (
+                      <>
+                        {/* Zone 1: Upper-Left Residence / Family Header */}
+                        <div
+                          style={{ left: '14.5%', width: '41.5%', top: '17.5%', height: '10.5%' }}
+                          className="absolute z-10 flex items-center justify-start text-left pointer-events-none overflow-hidden"
+                        >
+                          {chevronData.header && (
+                            <AutoFitText
+                              text={chevronData.header.toUpperCase()}
+                              maxFontPx={20}
+                              minFontPx={9}
+                              style={{ fontFamily: "'Oswald', 'Barlow Condensed', sans-serif" }}
+                              className="font-bold uppercase tracking-[0.04em] text-[#8F6320] leading-none"
+                            />
+                          )}
+                        </div>
+
+                        {/* Thin Brushed-Gold Divider */}
+                        {(chevronData.header ||
+                          chevronData.members.some((m) => m.trim()) ||
+                          chevronData.flatNo) && (
+                          <div
+                            style={{ left: '14.5%', width: '39%', top: '29.5%' }}
+                            className="absolute z-10 flex items-center gap-1.5 pointer-events-none"
+                          >
+                            <span className="h-[1.5px] flex-1 bg-gradient-to-r from-[#8F6320] via-[#C59B38] to-transparent opacity-80" />
+                            <span className="text-[9px] text-[#8F6320] leading-none">◆</span>
+                            <span className="h-[1.5px] flex-1 bg-gradient-to-l from-[#8F6320] via-[#C59B38] to-transparent opacity-80" />
+                          </div>
+                        )}
+
+                        {/* Zone 2: Left-Aligned 4-Row Family Member List */}
+                        <div
+                          style={{ left: '14.5%', width: '40.5%', top: '34%', height: '49%' }}
+                          className="absolute z-10 flex flex-col justify-between items-start text-left pointer-events-none overflow-hidden"
+                        >
+                          {chevronData.members.map((member, idx) => (
+                            <div key={idx} className="w-full h-[22%] flex items-center justify-start">
+                              {member && (
+                                <AutoFitText
+                                  text={member}
+                                  maxFontPx={19}
+                                  minFontPx={9}
+                                  style={{ fontFamily: "'Oswald', 'Barlow Condensed', sans-serif" }}
+                                  className="font-extrabold text-[#181512] leading-none tracking-[0.02em]"
+                                />
+                              )}
+                            </div>
+                          ))}
+                        </div>
+
+                        {/* Zone 3: Right Brushed-Gold Chevron Plaque */}
+                        <div
+                          style={{ left: '61.5%', width: '26%', top: '47%', height: '18.5%' }}
+                          className="absolute z-10 flex items-center justify-center text-center pointer-events-none overflow-hidden"
+                        >
+                          {chevronData.flatNo && (
+                            <AutoFitText
+                              text={chevronData.flatNo}
+                              maxFontPx={24}
+                              minFontPx={10}
+                              style={{ fontFamily: "'Oswald', 'Barlow Condensed', sans-serif" }}
+                              className="font-extrabold text-[#141210] leading-none tracking-[0.04em]"
                             />
                           )}
                         </div>
@@ -1774,6 +1850,81 @@ export default function ProductDetailPage({
                   />
                 </div>
               </div>
+            ) : isNameplate && isMarbleChevron ? (
+              <div
+                data-testid="nameplate-personalizer"
+                className="rounded-2xl bg-[#F7FAF8] border border-[#D1E3D8] p-4 sm:p-5 space-y-3"
+              >
+                <span className="block text-xs font-semibold uppercase tracking-[0.18em] text-[#14532D]">
+                  Marble &amp; Gold Chevron Layout
+                </span>
+
+                <div className="rounded-xl bg-white border border-[#D1E3D8] p-2.5">
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-[11px] font-semibold text-[#0F1F17]">Residence / Family Header</span>
+                    <span className="text-[10px] text-[#475569]">{chevronData.header.length}/24</span>
+                  </div>
+                  <input
+                    type="text"
+                    maxLength={24}
+                    value={chevronData.header}
+                    onChange={(e) =>
+                      setChevronData((p) => ({ ...p, header: e.target.value.slice(0, 24) }))
+                    }
+                    placeholder="e.g., SHARMA RESIDENCE"
+                    className="w-full px-2.5 py-1.5 rounded-lg bg-[#F7FAF8] border border-[#D1E3D8] text-sm text-[#0F1F17]"
+                  />
+                </div>
+
+                {chevronData.members.map((member, idx) => (
+                  <div key={idx} className="rounded-xl bg-white border border-[#D1E3D8] p-2.5">
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="text-[11px] font-semibold text-[#0F1F17]">
+                        Member Row {idx + 1}
+                      </span>
+                      <span className="text-[10px] text-[#475569]">{member.length}/24</span>
+                    </div>
+                    <input
+                      type="text"
+                      maxLength={24}
+                      value={member}
+                      onChange={(e) =>
+                        setChevronData((p) => {
+                          const next = [...p.members];
+                          next[idx] = e.target.value.slice(0, 24);
+                          return { ...p, members: next };
+                        })
+                      }
+                      placeholder={
+                        [
+                          'e.g., RAVI SHARMA',
+                          'e.g., HEMANT SHARMA',
+                          'e.g., VIKAS SHARMA',
+                          'e.g., MADHU SHARMA',
+                        ][idx]
+                      }
+                      className="w-full px-2.5 py-1.5 rounded-lg bg-[#F7FAF8] border border-[#D1E3D8] text-sm text-[#0F1F17]"
+                    />
+                  </div>
+                ))}
+
+                <div className="rounded-xl bg-white border border-[#D1E3D8] p-2.5">
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-[11px] font-semibold text-[#0F1F17]">House / Flat Number</span>
+                    <span className="text-[10px] text-[#475569]">{chevronData.flatNo.length}/10</span>
+                  </div>
+                  <input
+                    type="text"
+                    maxLength={10}
+                    value={chevronData.flatNo}
+                    onChange={(e) =>
+                      setChevronData((p) => ({ ...p, flatNo: e.target.value.slice(0, 10) }))
+                    }
+                    placeholder="e.g., B-204"
+                    className="w-full px-2.5 py-1.5 rounded-lg bg-[#F7FAF8] border border-[#D1E3D8] text-sm text-[#0F1F17]"
+                  />
+                </div>
+              </div>
             ) : isNameplate && (
               <div
                 data-testid="nameplate-personalizer"
@@ -2108,6 +2259,13 @@ export default function ProductDetailPage({
                           familyNames: rkData.members,
                           houseNumber: rkData.flatNo,
                           fontName: 'Great Vibes',
+                        }
+                      : isMarbleChevron
+                      ? {
+                          houseName: chevronData.header,
+                          familyNames: chevronData.members.filter(Boolean).join(' • '),
+                          houseNumber: chevronData.flatNo,
+                          fontName: 'Oswald',
                         }
                       : isNameplate
                       ? {
