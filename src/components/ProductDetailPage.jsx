@@ -103,7 +103,7 @@ export default function ProductDetailPage({
         flatNo: { left: '61%', top: '39%', width: '27%', height: '22%', align: 'center', fontFamily: "'Oswald', sans-serif", fontWeight: 800, color: '#181412', maxFontPx: 26, minFontPx: 11 },
       },
     },
-    'np-ritwikas-12': {
+    'np-ritwikas-13': {
       layoutName: 'Circular Ganesha Side-Medallion Layout',
       fields: [
         { key: 'topText', label: 'Greeting / Prefix', placeholder: 'e.g., Welcome to our', maxLength: 22 },
@@ -118,7 +118,7 @@ export default function ProductDetailPage({
         flatNo: { left: '65%', top: '43%', width: '21%', height: '14%', align: 'center', fontFamily: "'Oswald', sans-serif", fontWeight: 800, color: '#1A1510', maxFontPx: 20, minFontPx: 9 },
       },
     },
-    'np-ritwikas-13': {
+    'np-ritwikas-12': {
       layoutName: 'Circular Marble & Gold Bottom-Medallion Layout',
       fields: [
         { key: 'mainTitle', label: 'Main Residence Title', placeholder: 'e.g., Shreeji\nKrupa', maxLength: 24, multiline: true },
