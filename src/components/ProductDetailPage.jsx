@@ -277,19 +277,29 @@ export default function ProductDetailPage({
 
                         {/* Zone 2: Top-Right Building Title */}
                         <div
-                          style={{ left: '44%', width: '46%', top: '8%', height: '28%' }}
+                          style={{ left: '43%', width: '50%', top: '8%', height: '28%' }}
                           className="absolute z-10 flex flex-col items-center justify-center text-center pointer-events-none px-1 overflow-hidden"
                         >
                           {aptData.buildingName && (
                             <span
                               style={{ fontFamily: "'Great Vibes', cursive" }}
-                              className="text-[clamp(1.25rem,3vw,1.875rem)] text-[#E6C27A] leading-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.65)] truncate max-w-full"
+                              className={`${
+                                aptData.buildingName.length > 9
+                                  ? 'text-[clamp(1rem,2.3vw,1.45rem)]'
+                                  : 'text-[clamp(1.25rem,3vw,1.875rem)]'
+                              } text-[#E6C27A] leading-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.65)] max-w-full whitespace-nowrap`}
                             >
                               {aptData.buildingName}
                             </span>
                           )}
                           {aptData.buildingSubtitle && (
-                            <span className="text-[clamp(0.6rem,1.3vw,0.75rem)] font-bold uppercase tracking-[0.18em] text-[#E6C27A] leading-tight mt-0.5 drop-shadow-[0_1px_2px_rgba(0,0,0,0.65)] truncate max-w-full">
+                            <span
+                              className={`${
+                                aptData.buildingSubtitle.length > 10
+                                  ? 'text-[clamp(0.48rem,1.05vw,0.64rem)] tracking-[0.06em]'
+                                  : 'text-[clamp(0.58rem,1.25vw,0.75rem)] tracking-[0.08em]'
+                              } font-bold uppercase text-[#E6C27A] leading-tight mt-0.5 drop-shadow-[0_1px_2px_rgba(0,0,0,0.65)] max-w-full whitespace-nowrap`}
+                            >
                               {aptData.buildingSubtitle}
                             </span>
                           )}
@@ -297,21 +307,23 @@ export default function ProductDetailPage({
 
                         {/* Zone 3: Lower-Right Directory Column */}
                         <div
-                          style={{ left: '45%', width: '45%', top: '43%', height: '45%' }}
+                          style={{ left: '45%', width: '47%', top: '43%', height: '45%' }}
                           className="absolute z-10 flex flex-col items-start justify-start text-left pointer-events-none px-1 space-y-0.5 overflow-hidden"
                         >
                           {aptData.rows.map((row, idx) => {
                             if (!row.visible || !row.text.trim()) return null;
                             const rFont = getFontObj(row.fontId);
+                            const autoSize =
+                              row.text.length > 18 ? Math.max(7.5, row.size - 2) : row.size;
                             return (
                               <span
                                 key={idx}
                                 style={{
                                   fontFamily: rFont.family,
-                                  fontSize: `${row.size}px`,
+                                  fontSize: `${autoSize}px`,
                                   transform: `translate(${row.x}px, ${row.y}px)`,
                                 }}
-                                className={`font-bold tracking-wide leading-tight truncate w-full drop-shadow-[0_1px_2px_rgba(0,0,0,0.75)] ${row.color}`}
+                                className={`font-bold tracking-tight leading-tight whitespace-nowrap w-full drop-shadow-[0_1px_2px_rgba(0,0,0,0.75)] ${row.color}`}
                               >
                                 {row.text}
                               </span>
