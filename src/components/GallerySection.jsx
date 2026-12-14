@@ -819,14 +819,14 @@ export default function GallerySection({
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#14532D] mb-3">
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#E8C86B] drop-shadow-[0_1px_2px_rgba(0,0,0,0.75)] mb-3">
               3D CURATED COLLECTIONS
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#0F1F17] tracking-tight">
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#FAF5E4] drop-shadow-[0_2px_6px_rgba(0,0,0,0.65)] tracking-tight">
               Architectural Wall Art &amp; Signage
             </h2>
           </div>
-          <p className="text-sm sm:text-base text-[#374151] max-w-md">
+          <p className="text-sm sm:text-base text-[#EAD8A4] drop-shadow-[0_1px_3px_rgba(0,0,0,0.75)] max-w-md">
             Hover to inspect the 3D relief angle, or load any silhouette straight into Name Studio
             to personalize the typography and mirror finish.
           </p>
