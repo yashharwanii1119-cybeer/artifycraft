@@ -10,7 +10,7 @@ import {
   MDF_CLOCK_BASE_SHAPES,
   NAMEPLATE_SUBCATEGORIES,
 } from '../data/studioData';
-import { getProductPageHref } from '../utils/productRoute';
+import { getProductPageHref, getCollectionsPageHref, getHomeHref } from '../utils/productRoute';
 
 export function formatGalleryPrice(item) {
   return item.showDecimals || item.compareAtPrice
@@ -598,7 +598,7 @@ function TiltGalleryCard({ item, onCustomizeInStudio, onAddGalleryItem }) {
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
-      className={`group relative rounded-3xl bg-white/95 backdrop-blur-md border p-5 sm:p-6 flex flex-col transition-colors duration-300 shadow-[0_12px_32px_rgba(15,31,23,0.06)] ${
+      className={`group relative rounded-3xl bg-white/80 backdrop-blur-md border p-5 sm:p-6 flex flex-col transition-colors duration-300 shadow-[0_12px_32px_rgba(15,31,23,0.06)] ${
         isExpanded
           ? 'border-[#14532D]/50'
           : 'border-[#D1E3D8] hover:border-[#14532D]/40'
@@ -806,11 +806,12 @@ export default function GallerySection({
     }
     return true;
   });
+  const visibleItems = limit ? filteredItems.slice(0, limit) : filteredItems;
 
   return (
     <section
       id="gallery"
-      className="relative py-20 sm:py-28 border-t border-[#D1E3D8] bg-[#F7FAF8]/75 backdrop-blur-sm"
+      className={`relative ${isFullCatalog ? "pt-28 sm:pt-32 pb-20 sm:pb-28" : "py-20 sm:py-28"} border-t border-[#D1E3D8]/60 bg-white/20 backdrop-blur-[2px]`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
@@ -939,7 +940,7 @@ export default function GallerySection({
           className="grid md:grid-cols-2 lg:grid-cols-3 items-start gap-6 lg:gap-7"
           style={{ perspective: 1100 }}
         >
-          {filteredItems.map((item) => (
+          {visibleItems.map((item) => (
             <TiltGalleryCard
               key={item.id}
               item={item}
@@ -948,6 +949,32 @@ export default function GallerySection({
             />
           ))}
         </div>
+
+        {limit && (
+          <div className="mt-10 flex justify-center">
+            <a
+              href={getCollectionsPageHref()}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="explore-all-collection"
+              className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#14532D] hover:bg-[#15803D] text-white font-semibold text-sm sm:text-base border border-[#D4AF37]/50 shadow-[0_12px_30px_rgba(15,31,23,0.18)] transition-all duration-300"
+            >
+              <span>Explore All Collection</span>
+              <ExternalLink className="w-4 h-4 text-[#E6C770]" />
+            </a>
+          </div>
+        )}
+
+        {isFullCatalog && (
+          <div className="mt-10 flex justify-center">
+            <a
+              href={getHomeHref('#gallery')}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/85 hover:bg-white text-[#14532D] font-semibold text-sm border border-[#D1E3D8] shadow-sm transition-all"
+            >
+              Back to Home
+            </a>
+          </div>
+        )}
       </div>
     </section>
   );

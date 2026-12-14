@@ -16,7 +16,7 @@ import {
   MDF_CLOCK_BASE_SHAPES,
   NAMEPLATE_SUBCATEGORIES,
 } from './data/studioData';
-import { parseProductSlugFromHash } from './utils/productRoute';
+import { isCollectionsHash, parseProductSlugFromHash } from './utils/productRoute';
 
 export default function App() {
   const [studioConfig, setStudioConfig] = useState({
@@ -27,19 +27,23 @@ export default function App() {
   });
 
   const [productSlug, setProductSlug] = useState(() => parseProductSlugFromHash());
+  const [isCollectionsPage, setIsCollectionsPage] = useState(() => isCollectionsHash());
   const [activeCategory, setActiveCategory] = useState(GALLERY_CATEGORIES[0]);
   const [activeSubcategory, setActiveSubcategory] = useState(null);
 
   const [cartItems, setCartItems] = useState([]);
   const [cartOpen, setCartOpen] = useState(false);
 
-  // Sync hash changes (#/product/:slug <-> main store view)
+  // Sync hash changes (#/product/:slug or #/collections <-> main store view)
   useEffect(() => {
     const onHashChange = () => {
       const nextSlug = parseProductSlugFromHash();
+      const nextCollections = isCollectionsHash();
       setProductSlug(nextSlug);
+      setIsCollectionsPage(nextCollections);
       if (
         !nextSlug &&
+        !nextCollections &&
         window.location.hash &&
         !window.location.hash.startsWith('#/')
       ) {
@@ -216,6 +220,17 @@ export default function App() {
             onCustomizeInStudio={handleCustomizeInStudio}
             onNavigateCatalog={handleNavigateCatalog}
           />
+        ) : isCollectionsPage ? (
+          <GallerySection
+            activeCategory={activeCategory}
+            onChangeCategory={handleChangeCategory}
+            activeSubcategory={activeSubcategory}
+            onChangeSubcategory={handleChangeSubcategory}
+            onCustomizeInStudio={handleCustomizeInStudio}
+            onAddGalleryItem={handleAddGalleryItem}
+            limit={null}
+            isFullCatalog
+          />
         ) : (
           <>
             <HeroSection />
@@ -233,6 +248,7 @@ export default function App() {
               onChangeSubcategory={handleChangeSubcategory}
               onCustomizeInStudio={handleCustomizeInStudio}
               onAddGalleryItem={handleAddGalleryItem}
+              limit={3}
             />
 
             <CraftsmanshipSection />
