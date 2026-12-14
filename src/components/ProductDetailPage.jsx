@@ -291,7 +291,7 @@ export default function ProductDetailPage({
         subNames: { left: '20%', top: '77%', width: '60%', height: '13%', align: 'center', fontFamily: "'Montserrat', sans-serif", fontWeight: 600, color: '#F8F4EE', maxFontPx: 16, minFontPx: 9, uppercase: true },
       },
     },
-    'np-ritwikas-wooden-05': {
+    'np-ritwikas-wooden-07': {
       layoutName: 'Horizontal Wood & Lower White Bar Layout',
       fields: [
         { key: 'mainTitle', label: 'Main Residence / Family Title', placeholder: 'e.g., SHARMA\nNIWAS', maxLength: 28, multiline: true },
