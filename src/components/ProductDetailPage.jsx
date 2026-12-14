@@ -717,7 +717,7 @@ export default function ProductDetailPage({
                       <>
                         {/* Zone 1: Upper-Right Residence / House Title */}
                         <div
-                          style={{ left: '49%', width: '32%', top: '10%', height: '24%' }}
+                          style={{ left: '51%', width: '31%', top: '11%', height: '20%' }}
                           className="absolute z-10 flex flex-col items-center justify-center text-center pointer-events-none overflow-hidden"
                         >
                           {roofData.residence && (
@@ -725,8 +725,8 @@ export default function ProductDetailPage({
                               style={{ fontFamily: "'Great Vibes', cursive" }}
                               className={`${
                                 roofData.residence.length > 14
-                                  ? 'text-[clamp(0.9rem,2.1vw,1.3rem)]'
-                                  : 'text-[clamp(1.15rem,2.7vw,1.65rem)]'
+                                  ? 'text-[clamp(0.9rem,2vw,1.25rem)]'
+                                  : 'text-[clamp(1.1rem,2.5vw,1.55rem)]'
                               } text-[#6E4718] leading-tight whitespace-nowrap`}
                             >
                               {roofData.residence}
@@ -736,7 +736,7 @@ export default function ProductDetailPage({
 
                         {/* Zone 2: Center Primary Names Banner */}
                         <div
-                          style={{ left: '24%', width: '52%', top: '43%', height: '18%' }}
+                          style={{ left: '28%', width: '44%', top: '45%', height: '15%' }}
                           className="absolute z-10 flex items-center justify-center text-center pointer-events-none overflow-hidden"
                         >
                           {roofData.primaryNames && (
@@ -744,9 +744,9 @@ export default function ProductDetailPage({
                               style={{ fontFamily: "'Cinzel', serif" }}
                               className={`${
                                 roofData.primaryNames.length > 18
-                                  ? 'text-[clamp(0.75rem,1.8vw,1.1rem)]'
-                                  : 'text-[clamp(0.95rem,2.3vw,1.4rem)]'
-                              } font-bold text-[#F3D38B] leading-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.7)] whitespace-nowrap`}
+                                  ? 'text-[clamp(12px,1.8vw,18px)]'
+                                  : 'text-[clamp(15px,2.3vw,24px)]'
+                              } font-bold text-[#F3D38B] leading-tight drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)] whitespace-nowrap`}
                             >
                               {roofData.primaryNames}
                             </span>
@@ -755,15 +755,15 @@ export default function ProductDetailPage({
 
                         {/* Zone 3: Lower Wood Sub-Band Names Line */}
                         <div
-                          style={{ left: '24%', width: '52%', top: '66.5%', height: '7.5%' }}
+                          style={{ left: '26%', width: '48%', top: '66.5%', height: '7%' }}
                           className="absolute z-10 flex items-center justify-center text-center pointer-events-none overflow-hidden"
                         >
                           {roofData.secondaryNames && (
                             <span
                               className={`${
                                 roofData.secondaryNames.length > 22
-                                  ? 'text-[clamp(0.5rem,1.1vw,0.68rem)]'
-                                  : 'text-[clamp(0.6rem,1.3vw,0.8rem)]'
+                                  ? 'text-[clamp(10px,1.4vw,14px)]'
+                                  : 'text-[clamp(12px,1.8vw,18px)]'
                               } font-semibold text-[#E8C476] whitespace-nowrap`}
                             >
                               {roofData.secondaryNames}
@@ -773,11 +773,11 @@ export default function ProductDetailPage({
 
                         {/* Zone 4: Bottom Center House / Flat Number */}
                         <div
-                          style={{ left: '28%', width: '44%', top: '76%', height: '11%' }}
+                          style={{ left: '30%', width: '40%', top: '76.5%', height: '10%' }}
                           className="absolute z-10 flex items-center justify-center text-center pointer-events-none overflow-hidden"
                         >
                           {roofData.flatNo && (
-                            <span className="text-[clamp(0.85rem,2vw,1.15rem)] font-extrabold tracking-[0.06em] text-[#1F1A14] whitespace-nowrap">
+                            <span className="text-[clamp(14px,2.2vw,22px)] font-extrabold tracking-[0.06em] text-[#1F1A14] whitespace-nowrap">
                               {roofData.flatNo}
                             </span>
                           )}
