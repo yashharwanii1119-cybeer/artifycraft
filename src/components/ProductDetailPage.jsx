@@ -239,6 +239,21 @@ export default function ProductDetailPage({
         flatNo: { left: '52%', top: '73%', width: '26%', height: '8.5%', align: 'center', fontFamily: "'Oswald', sans-serif", fontWeight: 800, color: '#2C1406', maxFontPx: 21, minFontPx: 10 },
       },
     },
+    'np-ritwikas-wooden-01': {
+      layoutName: 'Vertical 3D Wooden Raised White Panel Layout',
+      fields: [
+        { key: 'topText', label: 'Top Greeting / Prefix', placeholder: 'e.g., Welcome to', maxLength: 22 },
+        { key: 'mainTitle', label: 'Main Residence Title', placeholder: 'e.g., SHARMA\nNIWAS', maxLength: 24, multiline: true },
+        { key: 'subNames', label: 'Family Member Names', placeholder: 'e.g., Ravi & Madhu', maxLength: 30, multiline: true },
+        { key: 'flatNo', label: 'House / Flat Number', placeholder: 'e.g., B-204', maxLength: 10 },
+      ],
+      zones: {
+        topText: { left: '32%', top: '23%', width: '36%', height: '7%', align: 'center', fontFamily: "'Great Vibes', cursive", fontWeight: 600, color: '#5A3410', maxFontPx: 18, minFontPx: 10 },
+        mainTitle: { left: '30%', top: '32%', width: '40%', height: '22%', align: 'center', fontFamily: "'Cinzel', serif", fontWeight: 800, color: '#1F160E', maxFontPx: 28, minFontPx: 12, uppercase: true },
+        subNames: { left: '30%', top: '56%', width: '40%', height: '14%', align: 'center', fontFamily: "'Great Vibes', cursive", fontWeight: 600, color: '#3B1E0B', maxFontPx: 20, minFontPx: 10 },
+        flatNo: { left: '35%', top: '72%', width: '30%', height: '9%', align: 'center', fontFamily: "'Oswald', sans-serif", fontWeight: 800, color: '#1F160E', maxFontPx: 20, minFontPx: 10 },
+      },
+    },
   };
   const waPlateConfig = WA_PLATE_CONFIGS[item?.id] || null;
   const LINE_MAX_CHARS = { line1: 16, line2: 16, line3: 48, line4: 12 };
