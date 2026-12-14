@@ -320,10 +320,10 @@ export default function NameStudio({
             {/* STEP 2: Font (5x2 Grid of 10 Cards) */}
             <div>
               <div className="flex items-center justify-between mb-3">
-                <span className="text-sm font-semibold text-[#0F1F17] tracking-wide">
+                <span className="text-sm font-semibold text-[#E8C86B] tracking-wide">
                   2. Font
                 </span>
-                <span className="text-xs font-medium text-[#14532D]">
+                <span className="text-xs font-medium text-[#E8C86B]">
                   {activeFont.name}
                 </span>
               </div>
@@ -338,13 +338,13 @@ export default function NameStudio({
                       onClick={() => handleSelectFont(font)}
                       className={`group relative flex flex-col items-center justify-center p-3 rounded-xl border text-center transition-all duration-200 ${
                         active
-                          ? 'bg-[#D4AF37]/[0.12] border-[#D4AF37] shadow-[0_0_0_1px_#D4AF37,0_10px_24px_-8px_rgba(212,175,55,0.28)]'
-                          : 'bg-[#F7FAF8] border-[#D1E3D8] hover:border-[#14532D]/50 hover:bg-white/[0.08]'
+                          ? 'bg-[linear-gradient(135deg,#FDF6DF_0%,#F5E1A4_55%,#E7C66B_100%)] border-2 border-[#D4AF37] shadow-[0_6px_20px_rgba(212,175,55,0.35)]'
+                          : 'bg-white border-[#D1E3D8] hover:border-[#D4AF37]/70 hover:bg-[#FFFDF5]'
                       }`}
                     >
                       <span
                         className={`text-2xl leading-none mb-1.5 transition-transform group-hover:scale-105 ${
-                          active ? 'text-[#14532D]' : 'text-[#0F1F17]'
+                          active ? 'text-[#12261A]' : 'text-[#0F1F17]'
                         }`}
                         style={{
                           fontFamily: font.family,
@@ -353,7 +353,11 @@ export default function NameStudio({
                       >
                         {font.glyph}
                       </span>
-                      <span className="text-[10px] leading-tight text-[#475569] truncate w-full">
+                      <span
+                        className={`text-[10px] leading-tight truncate w-full ${
+                          active ? 'text-[#1E3F2B] font-semibold' : 'text-[#475569]'
+                        }`}
+                      >
                         {font.name.replace('Noto Sans ', '')}
                       </span>
                     </button>
@@ -365,10 +369,10 @@ export default function NameStudio({
             {/* STEP 3: Finish (6 Circular Metallic/Acrylic Swatches) */}
             <div>
               <div className="flex items-center justify-between mb-3">
-                <span className="text-sm font-semibold text-[#0F1F17] tracking-wide">
+                <span className="text-sm font-semibold text-[#E8C86B] tracking-wide">
                   3. Finish
                 </span>
-                <span className="text-xs font-medium text-[#14532D]">
+                <span className="text-xs font-medium text-[#E8C86B]">
                   {activeFinish.name}
                 </span>
               </div>
@@ -383,19 +387,23 @@ export default function NameStudio({
                       onClick={() => onChangeConfig({ ...config, finishId: finish.id })}
                       className={`flex flex-col items-center gap-2 p-2.5 rounded-xl border transition-all ${
                         active
-                          ? 'bg-[#D4AF37]/[0.12] border-[#D4AF37]'
-                          : 'bg-[#F7FAF8] border-[#D1E3D8] hover:bg-white/[0.08] hover:border-[#14532D]/50'
+                          ? 'bg-[linear-gradient(135deg,#FDF6DF_0%,#F5E1A4_55%,#E7C66B_100%)] border-2 border-[#D4AF37] shadow-[0_6px_20px_rgba(212,175,55,0.35)]'
+                          : 'bg-white border-[#D1E3D8] hover:border-[#D4AF37]/70 hover:bg-[#FFFDF5]'
                       }`}
                     >
                       <span
                         className={`w-10 h-10 rounded-full border shadow-inner transition-transform ${
                           active
-                            ? 'border-[#F8F6F0] scale-105 ring-2 ring-[#D4AF37]/60'
-                            : 'border-white/20'
+                            ? 'border-[#12261A]/30 scale-105 ring-2 ring-[#D4AF37]/60'
+                            : 'border-[#D1E3D8]'
                         }`}
                         style={{ background: finish.swatchGradient }}
                       />
-                      <span className="text-[10px] leading-tight text-center text-[#475569]">
+                      <span
+                        className={`text-[10px] leading-tight text-center ${
+                          active ? 'text-[#1E3F2B] font-semibold' : 'text-[#475569]'
+                        }`}
+                      >
                         {finish.name}
                       </span>
                     </button>
@@ -407,11 +415,11 @@ export default function NameStudio({
             {/* STEP 4: Width (9 Size + INR Price Cards) */}
             <div>
               <div className="flex items-center justify-between mb-3">
-                <span className="text-sm font-semibold text-[#0F1F17] tracking-wide flex items-center gap-1.5">
+                <span className="text-sm font-semibold text-[#E8C86B] tracking-wide flex items-center gap-1.5">
                   4. Width
-                  <Ruler className="w-3.5 h-3.5 text-[#14532D]" />
+                  <Ruler className="w-3.5 h-3.5 text-[#E8C86B]" />
                 </span>
-                <span className="text-xs font-medium text-[#14532D]">
+                <span className="text-xs font-medium text-[#E8C86B]">
                   {activeWidth.inches}&quot; End-to-End • ₹{activeWidth.price}
                 </span>
               </div>
@@ -426,13 +434,13 @@ export default function NameStudio({
                       onClick={() => onChangeConfig({ ...config, widthInches: tier.inches })}
                       className={`flex flex-col items-center justify-center py-2.5 px-2 rounded-xl border transition-all ${
                         active
-                          ? 'bg-[#D4AF37]/[0.12] border-[#D4AF37] shadow-[0_0_0_1px_#D4AF37]'
-                          : 'bg-[#F7FAF8] border-[#D1E3D8] hover:bg-white/[0.08] hover:border-[#14532D]/50'
+                          ? 'bg-[linear-gradient(135deg,#FDF6DF_0%,#F5E1A4_55%,#E7C66B_100%)] border-2 border-[#D4AF37] shadow-[0_6px_20px_rgba(212,175,55,0.35)]'
+                          : 'bg-white border-[#D1E3D8] hover:border-[#D4AF37]/70 hover:bg-[#FFFDF5]'
                       }`}
                     >
                       <span
                         className={`text-sm font-bold ${
-                          active ? 'text-[#0F1F17]' : 'text-[#0F1F17]/90'
+                          active ? 'text-[#12261A]' : 'text-[#0F1F17]/90'
                         }`}
                       >
                         {tier.inches}&quot;
