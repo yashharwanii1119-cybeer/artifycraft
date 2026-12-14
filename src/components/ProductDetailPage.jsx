@@ -119,14 +119,16 @@ export default function ProductDetailPage({
       },
     },
     'np-ritwikas-12': {
-      layoutName: 'Circular Marble & Gold Bottom-Medallion Layout',
+      layoutName: 'Imperial Crest Round Marble & Gold Layout',
       fields: [
         { key: 'mainTitle', label: 'Main Residence Title', placeholder: 'e.g., Shreeji\nKrupa', maxLength: 24, multiline: true },
+        { key: 'subNames', label: 'Subtitle / Family Line', placeholder: 'e.g., SHARMA FAMILY', maxLength: 28 },
         { key: 'flatNo', label: 'House / Flat Number', placeholder: 'e.g., B-204', maxLength: 10 },
       ],
       zones: {
-        mainTitle: { left: '20%', top: '20%', width: '60%', height: '38%', align: 'center', fontFamily: "'Great Vibes', cursive", fontWeight: 600, color: '#E6C26B', maxFontPx: 42, minFontPx: 16 },
-        flatNo: { left: '38%', top: '71%', width: '24%', height: '14%', align: 'center', fontFamily: "'Oswald', sans-serif", fontWeight: 800, color: '#141210', maxFontPx: 22, minFontPx: 10 },
+        mainTitle: { left: '24%', top: '21%', width: '52%', height: '28%', align: 'center', fontFamily: "'Great Vibes', cursive", fontWeight: 600, color: '#F2CE79', maxFontPx: 42, minFontPx: 15 },
+        subNames: { left: '27%', top: '46%', width: '46%', height: '7.5%', align: 'center', fontFamily: "'Oswald', sans-serif", fontWeight: 700, color: '#D9AE4E', maxFontPx: 16, minFontPx: 9, uppercase: true },
+        flatNo: { left: '38.5%', top: '65.5%', width: '23%', height: '16.5%', align: 'center', fontFamily: "'Oswald', sans-serif", fontWeight: 800, color: '#1D140B', maxFontPx: 22, minFontPx: 10 },
       },
     },
     'np-ritwikas-14': {
