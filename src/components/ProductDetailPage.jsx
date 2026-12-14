@@ -697,18 +697,18 @@ export default function ProductDetailPage({
 
                         {/* Zone 4: Bottom Center Family Member Names Row */}
                         <div
-                          style={{ left: '14%', width: '70%', top: '65.5%', height: '12.5%' }}
+                          style={{ left: '22%', width: '56%', top: '65.5%', height: '11.5%' }}
                           className="absolute z-10 flex items-center justify-center text-center pointer-events-none overflow-hidden"
                         >
                           {floralTealData.members && (
                             <span
                               className={`${
-                                floralTealData.members.length > 28
-                                  ? 'text-[clamp(12px,2vw,19px)]'
-                                  : 'text-[clamp(16px,2.8vw,27px)]'
-                              } font-extrabold tracking-[0.04em] text-[#111827] whitespace-nowrap`}
+                                floralTealData.members.length > 26
+                                  ? 'text-[clamp(11px,1.8vw,17px)]'
+                                  : 'text-[clamp(14px,2.25vw,22px)]'
+                              } font-bold tracking-[0.02em] text-[#0F172A] whitespace-nowrap`}
                             >
-                              {floralTealData.members}
+                              {floralTealData.members.replace(/\s*\|\s*/g, ' | ')}
                             </span>
                           )}
                         </div>
