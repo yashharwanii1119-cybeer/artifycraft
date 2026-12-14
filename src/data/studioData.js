@@ -1121,7 +1121,7 @@ export const GALLERY_ITEMS = [
     price: 699,
     finishes: ['Mirror Gold', 'Mirror Silver', 'Rose Gold', 'Matte Black'],
     image: `${import.meta.env.BASE_URL}images/nameplates/blank/ritwikas-06.png`,
-    blankImage: `${import.meta.env.BASE_URL}images/nameplates/blank/ritwikas-06-clean.png`,
+    blankImage: `${import.meta.env.BASE_URL}images/nameplates/blank/auspicious-entrance-clean.png`,
     preset: { text: 'Aarohi', fontId: 'great-vibes', finishId: 'mirror-gold', widthInches: 14 },
     motif: 'nameplate',
     accent: '#D4AF37',
