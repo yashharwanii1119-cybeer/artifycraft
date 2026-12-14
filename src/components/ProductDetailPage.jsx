@@ -210,8 +210,14 @@ export default function ProductDetailPage({
                 {isNameplate && previewMode === 'customizer' ? (
                   <div
                     data-testid="live-nameplate-plate"
-                    className="relative w-full max-w-md rounded-2xl overflow-hidden flex items-center justify-center text-center min-h-[16rem] sm:min-h-[19rem] shadow-[0_20px_45px_rgba(15,31,23,0.2)]"
+                    className="relative aspect-square w-full max-w-[340px] rounded-xl overflow-hidden flex items-center justify-center text-center border border-[#D4AF37]/40 shadow-[0_22px_48px_rgba(15,31,23,0.28)] bg-white"
                   >
+                    {/* 4 Corner Mounting Studs */}
+                    <span className="absolute top-3 left-3 z-20 w-2.5 h-2.5 rounded-full bg-gradient-to-br from-[#FFF1C1] to-[#B08423] shadow-sm" />
+                    <span className="absolute top-3 right-3 z-20 w-2.5 h-2.5 rounded-full bg-gradient-to-br from-[#FFF1C1] to-[#B08423] shadow-sm" />
+                    <span className="absolute bottom-3 left-3 z-20 w-2.5 h-2.5 rounded-full bg-gradient-to-br from-[#FFF1C1] to-[#B08423] shadow-sm" />
+                    <span className="absolute bottom-3 right-3 z-20 w-2.5 h-2.5 rounded-full bg-gradient-to-br from-[#FFF1C1] to-[#B08423] shadow-sm" />
+
                     {item.image && (
                       <img
                         src={item.image.replace('/images/nameplates/', '/images/nameplates/clean/')}
@@ -219,7 +225,7 @@ export default function ProductDetailPage({
                         onError={(e) => {
                           e.currentTarget.src = item.image;
                         }}
-                        className="w-full h-full max-h-72 sm:max-h-80 object-contain select-none"
+                        className="w-full h-full object-cover select-none"
                       />
                     )}
 
@@ -287,7 +293,7 @@ export default function ProductDetailPage({
                         : 'bg-white text-[#374151] border-[#D1E3D8] hover:border-[#14532D]/40'
                     }`}
                   >
-                    1 — Live Customizer
+                    1 — Live Plate
                   </button>
                   <button
                     type="button"
@@ -298,7 +304,7 @@ export default function ProductDetailPage({
                         : 'bg-white text-[#374151] border-[#D1E3D8] hover:border-[#14532D]/40'
                     }`}
                   >
-                    2 — Wall Mockup Photo
+                    2 — Full Wall Mockup
                   </button>
                 </div>
               )}
