@@ -210,49 +210,49 @@ export default function ProductDetailPage({
                 {isNameplate && previewMode === 'customizer' ? (
                   <div
                     data-testid="live-nameplate-plate"
-                    className={`relative w-full max-w-md rounded-2xl p-6 sm:p-8 flex flex-col items-center justify-center text-center min-h-[15rem] border-2 shadow-[0_20px_45px_rgba(15,31,23,0.22)] transition-all ${
-                      selectedFinish === 'Matte Black'
-                        ? 'bg-gradient-to-br from-[#1B2220] via-[#121716] to-[#0B0E0D] border-[#D4AF37]/70'
-                        : 'bg-gradient-to-br from-[#FFFDF7] via-[#FAF6EB] to-[#F3ECD8] border-[#D4AF37]'
-                    }`}
+                    className="relative w-full max-w-md rounded-2xl overflow-hidden flex items-center justify-center text-center min-h-[16rem] sm:min-h-[19rem] shadow-[0_20px_45px_rgba(15,31,23,0.2)]"
                   >
-                    {/* 4 Corner Mounting Studs */}
-                    <span className="absolute top-3 left-3 w-2.5 h-2.5 rounded-full bg-gradient-to-br from-[#FFF1C1] to-[#B08423] shadow-sm" />
-                    <span className="absolute top-3 right-3 w-2.5 h-2.5 rounded-full bg-gradient-to-br from-[#FFF1C1] to-[#B08423] shadow-sm" />
-                    <span className="absolute bottom-3 left-3 w-2.5 h-2.5 rounded-full bg-gradient-to-br from-[#FFF1C1] to-[#B08423] shadow-sm" />
-                    <span className="absolute bottom-3 right-3 w-2.5 h-2.5 rounded-full bg-gradient-to-br from-[#FFF1C1] to-[#B08423] shadow-sm" />
+                    {item.image && (
+                      <img
+                        src={item.image.replace('/images/nameplates/', '/images/nameplates/clean/')}
+                        alt={item.title}
+                        onError={(e) => {
+                          e.currentTarget.src = item.image;
+                        }}
+                        className="w-full h-full max-h-72 sm:max-h-80 object-contain select-none"
+                      />
+                    )}
 
-                    {/* Inner Decorative Frame */}
-                    <div className="pointer-events-none absolute inset-2.5 rounded-xl border border-[#D4AF37]/35" />
-
-                    <div className="relative z-10 w-full space-y-1.5 px-2">
-                      {(['line1', 'line2', 'line3', 'line4']).map((key) => {
-                        const ln = lines[key];
-                        if (!ln.visible || !ln.text.trim()) return null;
-                        const fontObj = getFontObj(ln.fontId);
-                        const finishColor =
-                          selectedFinish === 'Mirror Silver'
-                            ? 'text-[#64748B]'
-                            : selectedFinish === 'Rose Gold'
-                              ? 'text-[#B76E79]'
-                              : selectedFinish === 'Matte Black'
-                                ? 'text-[#F2D37A]'
-                                : 'text-[#8C6214]';
-                        return (
-                          <div
-                            key={key}
-                            style={{
-                              transform: `translate(${ln.x}px, ${ln.y}px)`,
-                              fontFamily: fontObj.family,
-                              fontWeight: fontObj.fontWeight || 600,
-                              fontSize: `${ln.size}px`,
-                            }}
-                            className={`leading-snug whitespace-pre-line break-words transition-transform ${finishColor}`}
-                          >
-                            {ln.text}
-                          </div>
-                        );
-                      })}
+                    <div className="absolute inset-0 z-10 flex flex-col items-center justify-center px-8 py-6 pointer-events-none">
+                      <div className="w-full space-y-1">
+                        {(['line1', 'line2', 'line3', 'line4']).map((key) => {
+                          const ln = lines[key];
+                          if (!ln.visible || !ln.text.trim()) return null;
+                          const fontObj = getFontObj(ln.fontId);
+                          const finishColor =
+                            selectedFinish === 'Mirror Silver'
+                              ? 'text-[#475569]'
+                              : selectedFinish === 'Rose Gold'
+                                ? 'text-[#9F4A54]'
+                                : selectedFinish === 'Matte Black'
+                                  ? 'text-[#111827]'
+                                  : 'text-[#8C6214]';
+                          return (
+                            <div
+                              key={key}
+                              style={{
+                                transform: `translate(${ln.x}px, ${ln.y}px)`,
+                                fontFamily: fontObj.family,
+                                fontWeight: fontObj.fontWeight || 600,
+                                fontSize: `${ln.size}px`,
+                              }}
+                              className={`leading-snug whitespace-pre-line break-words drop-shadow-[0_1px_2px_rgba(255,255,255,0.65)] ${finishColor}`}
+                            >
+                              {ln.text}
+                            </div>
+                          );
+                        })}
+                      </div>
                     </div>
                   </div>
                 ) : item.image ? (
