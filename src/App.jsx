@@ -137,14 +137,21 @@ export default function App() {
     setCartItems((prev) => [...prev, newItem]);
   };
 
-  const handleAddGalleryItem = (galleryItem, selectedFinish = null, quantity = 1) => {
+  const handleAddGalleryItem = (
+    galleryItem,
+    selectedFinish = null,
+    quantity = 1,
+    customDetails = null
+  ) => {
     const qtyToAdd = Math.max(1, Number(quantity) || 1);
+    const customKey = customDetails ? JSON.stringify(customDetails) : '';
     setCartItems((prev) => {
       const existing = prev.find(
         (i) =>
           i.type === 'gallery' &&
           i.galleryId === galleryItem.id &&
-          (i.finishName || null) === (selectedFinish || null)
+          (i.finishName || null) === (selectedFinish || null) &&
+          (i.customDetails ? JSON.stringify(i.customDetails) : '') === customKey
       );
       if (existing) {
         return prev.map((i) =>
@@ -161,6 +168,7 @@ export default function App() {
           material: galleryItem.material,
           dimensions: galleryItem.dimensions,
           finishName: selectedFinish,
+          customDetails,
           image: galleryItem.image || null,
           unitPrice: galleryItem.price,
           quantity: qtyToAdd,

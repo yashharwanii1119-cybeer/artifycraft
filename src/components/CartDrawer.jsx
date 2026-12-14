@@ -181,6 +181,30 @@ export default function CartDrawer({
                                   Finish: <span className="text-[#0F1F17] font-medium">{item.finishName}</span>
                                 </p>
                               )}
+                              {item.customDetails && (
+                                <div className="mt-1.5 rounded-lg bg-white border border-[#D1E3D8] p-2 space-y-0.5 text-[11px]">
+                                  {item.customDetails.houseName && (
+                                    <p>
+                                      House: <span className="text-[#0F1F17] font-semibold">{item.customDetails.houseName}</span>
+                                    </p>
+                                  )}
+                                  {item.customDetails.familyNames && (
+                                    <p>
+                                      Family: <span className="text-[#0F1F17]">{item.customDetails.familyNames}</span>
+                                    </p>
+                                  )}
+                                  {item.customDetails.houseNumber && (
+                                    <p>
+                                      No.: <span className="text-[#14532D] font-semibold">{item.customDetails.houseNumber}</span>
+                                    </p>
+                                  )}
+                                  {item.customDetails.fontName && (
+                                    <p>
+                                      Font: <span className="text-[#0F1F17]">{item.customDetails.fontName}</span>
+                                    </p>
+                                  )}
+                                </div>
+                              )}
                               <p className="text-[#14532D] font-medium">{item.dimensions}</p>
                             </div>
                           )}
