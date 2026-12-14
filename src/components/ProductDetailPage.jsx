@@ -45,6 +45,7 @@ export default function ProductDetailPage({
   const isSnakePlantMarble = item?.id === 'np-atelier-04';
   const isSukhSagarDirectory = item?.id === 'np-ritwikas-05';
   const isAuspiciousCircular = item?.id === 'np-ritwikas-06';
+  const isFloralTealHorizontal = item?.id === 'np-ritwikas-07';
   const LINE_MAX_CHARS = { line1: 16, line2: 16, line3: 48, line4: 12 };
   const APT_ROW_PLACEHOLDERS = [
     'e.g., 101 - RAVI THAKUR',
@@ -109,6 +110,13 @@ export default function ProductDetailPage({
     flatNo: '',
   });
   const [auspiciousData, setAuspiciousData] = useState(makeEmptyAuspiciousData);
+  const makeEmptyFloralTealData = () => ({
+    flatNo: '',
+    greeting: '',
+    mainTitle: '',
+    members: '',
+  });
+  const [floralTealData, setFloralTealData] = useState(makeEmptyFloralTealData);
   const getFontObj = (id) => STUDIO_FONTS.find((f) => f.id === id) || STUDIO_FONTS[0];
   const updateLine = (key, patch) => {
     setLines((prev) => ({ ...prev, [key]: { ...prev[key], ...patch } }));
@@ -125,6 +133,7 @@ export default function ProductDetailPage({
     setSnakeData(makeEmptySnakeData());
     setSukhData(makeEmptySukhData());
     setAuspiciousData(makeEmptyAuspiciousData());
+    setFloralTealData(makeEmptyFloralTealData());
     setLines({
       line1: { label: 'Line 1 — Primary Title', text: '', visible: true, fontId: 'cinzel', x: 0, y: 0, size: 28 },
       line2: { label: 'Line 2 — Second Title', text: '', visible: true, fontId: 'cinzel', x: 0, y: 0, size: 22 },
@@ -618,6 +627,72 @@ export default function ProductDetailPage({
                           {auspiciousData.flatNo && (
                             <span className="text-[clamp(0.8rem,1.9vw,1.05rem)] font-bold tracking-[0.1em] text-[#B8862D] whitespace-nowrap">
                               {auspiciousData.flatNo}
+                            </span>
+                          )}
+                        </div>
+                      </>
+                    ) : isFloralTealHorizontal ? (
+                      <>
+                        {/* Zone 1: Top Center Flat / House Number */}
+                        <div
+                          style={{ left: '28%', width: '44%', top: '7.5%', height: '8.5%' }}
+                          className="absolute z-10 flex items-center justify-center text-center pointer-events-none overflow-hidden"
+                        >
+                          {floralTealData.flatNo && (
+                            <span className="text-[clamp(0.7rem,1.6vw,0.95rem)] font-bold text-[#111827] whitespace-nowrap">
+                              {floralTealData.flatNo}
+                            </span>
+                          )}
+                        </div>
+
+                        {/* Zone 2: Upper-Middle Greeting / Prefix Line */}
+                        <div
+                          style={{ left: '24%', width: '52%', top: '17.5%', height: '10%' }}
+                          className="absolute z-10 flex items-center justify-center text-center pointer-events-none overflow-hidden"
+                        >
+                          {floralTealData.greeting && (
+                            <span
+                              style={{ fontFamily: "'Great Vibes', cursive" }}
+                              className="text-[clamp(0.85rem,2vw,1.2rem)] text-[#111827] leading-tight whitespace-nowrap"
+                            >
+                              {floralTealData.greeting}
+                            </span>
+                          )}
+                        </div>
+
+                        {/* Zone 3: Center Main Residence / Family Title */}
+                        <div
+                          style={{ left: '14%', width: '72%', top: '29%', height: '27%' }}
+                          className="absolute z-10 flex items-center justify-center text-center pointer-events-none overflow-hidden"
+                        >
+                          {floralTealData.mainTitle && (
+                            <span
+                              style={{ fontFamily: "'Great Vibes', cursive" }}
+                              className={`${
+                                floralTealData.mainTitle.length > 14
+                                  ? 'text-[clamp(1.2rem,2.8vw,1.8rem)]'
+                                  : 'text-[clamp(1.5rem,3.6vw,2.4rem)]'
+                              } text-[#0E4D4E] leading-tight whitespace-nowrap`}
+                            >
+                              {floralTealData.mainTitle}
+                            </span>
+                          )}
+                        </div>
+
+                        {/* Zone 4: Bottom Center Family Member Names Row */}
+                        <div
+                          style={{ left: '18%', width: '64%', top: '66%', height: '11.5%' }}
+                          className="absolute z-10 flex items-center justify-center text-center pointer-events-none overflow-hidden"
+                        >
+                          {floralTealData.members && (
+                            <span
+                              className={`${
+                                floralTealData.members.length > 28
+                                  ? 'text-[clamp(0.5rem,1.1vw,0.68rem)]'
+                                  : 'text-[clamp(0.6rem,1.3vw,0.8rem)]'
+                              } font-bold tracking-[0.08em] text-[#111827] whitespace-nowrap`}
+                            >
+                              {floralTealData.members}
                             </span>
                           )}
                         </div>
@@ -1306,6 +1381,84 @@ export default function ProductDetailPage({
                   />
                 </div>
               </div>
+            ) : isNameplate && isFloralTealHorizontal ? (
+              <div
+                data-testid="nameplate-personalizer"
+                className="rounded-2xl bg-[#F7FAF8] border border-[#D1E3D8] p-4 sm:p-5 space-y-3"
+              >
+                <span className="block text-xs font-semibold uppercase tracking-[0.18em] text-[#14532D]">
+                  Floral Teal Horizontal Layout
+                </span>
+
+                <div className="grid grid-cols-2 gap-2.5">
+                  <div className="rounded-xl bg-white border border-[#D1E3D8] p-2.5">
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="text-[11px] font-semibold text-[#0F1F17]">Flat / House No.</span>
+                      <span className="text-[10px] text-[#475569]">{floralTealData.flatNo.length}/12</span>
+                    </div>
+                    <input
+                      type="text"
+                      maxLength={12}
+                      value={floralTealData.flatNo}
+                      onChange={(e) =>
+                        setFloralTealData((p) => ({ ...p, flatNo: e.target.value.slice(0, 12) }))
+                      }
+                      placeholder="e.g., B-204"
+                      className="w-full px-2.5 py-1.5 rounded-lg bg-[#F7FAF8] border border-[#D1E3D8] text-sm text-[#0F1F17]"
+                    />
+                  </div>
+                  <div className="rounded-xl bg-white border border-[#D1E3D8] p-2.5">
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="text-[11px] font-semibold text-[#0F1F17]">Greeting / Prefix</span>
+                      <span className="text-[10px] text-[#475569]">{floralTealData.greeting.length}/22</span>
+                    </div>
+                    <input
+                      type="text"
+                      maxLength={22}
+                      value={floralTealData.greeting}
+                      onChange={(e) =>
+                        setFloralTealData((p) => ({ ...p, greeting: e.target.value.slice(0, 22) }))
+                      }
+                      placeholder="e.g., Welcome to"
+                      className="w-full px-2.5 py-1.5 rounded-lg bg-[#F7FAF8] border border-[#D1E3D8] text-sm text-[#0F1F17]"
+                    />
+                  </div>
+                </div>
+
+                <div className="rounded-xl bg-white border border-[#D1E3D8] p-2.5">
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-[11px] font-semibold text-[#0F1F17]">Main Residence / Family Name</span>
+                    <span className="text-[10px] text-[#475569]">{floralTealData.mainTitle.length}/20</span>
+                  </div>
+                  <input
+                    type="text"
+                    maxLength={20}
+                    value={floralTealData.mainTitle}
+                    onChange={(e) =>
+                      setFloralTealData((p) => ({ ...p, mainTitle: e.target.value.slice(0, 20) }))
+                    }
+                    placeholder="e.g., Jag Niwas"
+                    className="w-full px-2.5 py-1.5 rounded-lg bg-[#F7FAF8] border border-[#D1E3D8] text-sm text-[#0F1F17]"
+                  />
+                </div>
+
+                <div className="rounded-xl bg-white border border-[#D1E3D8] p-2.5">
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-[11px] font-semibold text-[#0F1F17]">Family Member Names</span>
+                    <span className="text-[10px] text-[#475569]">{floralTealData.members.length}/42</span>
+                  </div>
+                  <input
+                    type="text"
+                    maxLength={42}
+                    value={floralTealData.members}
+                    onChange={(e) =>
+                      setFloralTealData((p) => ({ ...p, members: e.target.value.slice(0, 42) }))
+                    }
+                    placeholder="e.g., HEMANT  |  RAVI  |  GAJENDRA"
+                    className="w-full px-2.5 py-1.5 rounded-lg bg-[#F7FAF8] border border-[#D1E3D8] text-sm text-[#0F1F17]"
+                  />
+                </div>
+              </div>
             ) : isNameplate && (
               <div
                 data-testid="nameplate-personalizer"
@@ -1615,6 +1768,15 @@ export default function ProductDetailPage({
                             .join(' • '),
                           houseNumber: auspiciousData.flatNo,
                           fontName: 'Cinzel',
+                        }
+                      : isFloralTealHorizontal
+                      ? {
+                          houseName: [floralTealData.greeting, floralTealData.mainTitle]
+                            .filter(Boolean)
+                            .join(' '),
+                          familyNames: floralTealData.members,
+                          houseNumber: floralTealData.flatNo,
+                          fontName: 'Great Vibes',
                         }
                       : isNameplate
                       ? {
