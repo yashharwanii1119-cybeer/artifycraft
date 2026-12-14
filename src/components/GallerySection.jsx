@@ -786,6 +786,8 @@ export default function GallerySection({
   onChangeSubcategory,
   onCustomizeInStudio,
   onAddGalleryItem,
+  limit = null,
+  isFullCatalog = false,
 }) {
   const safeCategory = GALLERY_CATEGORIES.includes(activeCategory)
     ? activeCategory
