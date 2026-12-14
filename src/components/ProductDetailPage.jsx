@@ -280,6 +280,61 @@ export default function ProductDetailPage({
         subNames: { left: '37%', top: '62%', width: '55%', height: '18%', align: 'center', fontFamily: "'Great Vibes', cursive", fontWeight: 600, color: '#4A2613', maxFontPx: 22, minFontPx: 10 },
       },
     },
+    'np-ritwikas-wooden-04': {
+      layoutName: 'CA Monogram & White Divider Bar Layout',
+      fields: [
+        { key: 'mainTitle', label: 'Main Title', placeholder: 'e.g., CA RAVI\nSHARMA', maxLength: 28, multiline: true },
+        { key: 'subNames', label: 'Subtitle / Designation', placeholder: 'e.g., CHARTERED ACCOUNTANT', maxLength: 34, multiline: true },
+      ],
+      zones: {
+        mainTitle: { left: '16%', top: '44%', width: '68%', height: '24%', align: 'center', fontFamily: "'Cinzel', serif", fontWeight: 800, color: '#FFFFFF', maxFontPx: 30, minFontPx: 12, uppercase: true },
+        subNames: { left: '20%', top: '77%', width: '60%', height: '13%', align: 'center', fontFamily: "'Montserrat', sans-serif", fontWeight: 600, color: '#F8F4EE', maxFontPx: 16, minFontPx: 9, uppercase: true },
+      },
+    },
+    'np-ritwikas-wooden-05': {
+      layoutName: 'Horizontal Wood & Lower White Bar Layout',
+      fields: [
+        { key: 'mainTitle', label: 'Main Residence / Family Title', placeholder: 'e.g., SHARMA\nNIWAS', maxLength: 28, multiline: true },
+        { key: 'subNames', label: 'Names / House No.', placeholder: 'e.g., Ravi & Madhu • B-204', maxLength: 36, multiline: true },
+      ],
+      zones: {
+        mainTitle: { left: '14%', top: '23%', width: '72%', height: '33%', align: 'center', fontFamily: "'Cinzel', serif", fontWeight: 800, color: '#FFFFFF', maxFontPx: 34, minFontPx: 13, uppercase: true },
+        subNames: { left: '18%', top: '68%', width: '64%', height: '20%', align: 'center', fontFamily: "'Montserrat', sans-serif", fontWeight: 600, color: '#F8F4EE', maxFontPx: 18, minFontPx: 9 },
+      },
+    },
+    'np-ritwikas-wooden-08': {
+      layoutName: 'Layered Wood & Triangle Cutout Layout',
+      fields: [
+        { key: 'mainTitle', label: 'Main Residence / Family Title', placeholder: 'e.g., VERMA\nRESIDENCE', maxLength: 28, multiline: true },
+        { key: 'subNames', label: 'Family Names / Flat No.', placeholder: 'e.g., B-204 • Vikas & Sunita', maxLength: 36, multiline: true },
+      ],
+      zones: {
+        mainTitle: { left: '15%', top: '28%', width: '70%', height: '24%', align: 'center', fontFamily: "'Cinzel', serif", fontWeight: 800, color: '#FFFFFF', maxFontPx: 32, minFontPx: 12, uppercase: true },
+        subNames: { left: '18%', top: '52%', width: '64%', height: '12%', align: 'center', fontFamily: "'Montserrat', sans-serif", fontWeight: 600, color: '#FAF5EC', maxFontPx: 17, minFontPx: 9 },
+      },
+    },
+    'np-ritwikas-wooden-09': {
+      layoutName: 'WaveCut Dual-Tone White & Wood Layout',
+      fields: [
+        { key: 'mainTitle', label: 'Main Residence / Family Title', placeholder: 'e.g., SHARMA\nVILLA', maxLength: 26, multiline: true },
+        { key: 'subNames', label: 'Family Names / House No.', placeholder: 'e.g., Ravi & Madhu\nB-204', maxLength: 36, multiline: true },
+      ],
+      zones: {
+        mainTitle: { left: '10%', top: '13%', width: '54%', height: '30%', align: 'left', fontFamily: "'Cinzel', serif", fontWeight: 800, color: '#24130A', maxFontPx: 28, minFontPx: 12, uppercase: true },
+        subNames: { left: '34%', top: '57%', width: '58%', height: '25%', align: 'right', fontFamily: "'Montserrat', sans-serif", fontWeight: 700, color: '#FFFFFF', maxFontPx: 20, minFontPx: 10 },
+      },
+    },
+    'np-ritwikas-wooden-11': {
+      layoutName: 'Geometric Floral Lattice Wood & White Layout',
+      fields: [
+        { key: 'mainTitle', label: 'Main Title', placeholder: 'e.g., SHARMA\nRESIDENCE', maxLength: 26, multiline: true },
+        { key: 'subNames', label: 'Family Names / House No.', placeholder: 'e.g., B-204 • Ravi & Madhu', maxLength: 34, multiline: true },
+      ],
+      zones: {
+        mainTitle: { left: '13%', top: '54%', width: '74%', height: '21%', align: 'center', fontFamily: "'Cinzel', serif", fontWeight: 800, color: '#24130A', maxFontPx: 28, minFontPx: 12, uppercase: true },
+        subNames: { left: '15%', top: '81%', width: '70%', height: '14%', align: 'center', fontFamily: "'Montserrat', sans-serif", fontWeight: 700, color: '#FFFFFF', maxFontPx: 18, minFontPx: 9 },
+      },
+    },
   };
   const waPlateConfig = WA_PLATE_CONFIGS[item?.id] || null;
   const LINE_MAX_CHARS = { line1: 16, line2: 16, line3: 48, line4: 12 };
