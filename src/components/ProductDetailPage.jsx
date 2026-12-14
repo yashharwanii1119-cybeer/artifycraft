@@ -30,32 +30,34 @@ export default function ProductDetailPage({
 
   const [selectedFinish, setSelectedFinish] = useState(null);
   const [quantity, setQuantity] = useState(1);
-  const [houseName, setHouseName] = useState('');
-  const [familyNames, setFamilyNames] = useState('');
-  const [houseNumber, setHouseNumber] = useState('');
-  const [fontId, setFontId] = useState('cinzel');
-  const [showCustomPreview, setShowCustomPreview] = useState(false);
+  const [previewMode, setPreviewMode] = useState('customizer'); // 'customizer' | 'photo'
+  const [openLineTool, setOpenLineTool] = useState('line1');
+  const [lines, setLines] = useState({
+    line1: { label: 'Line 1 — Primary Title', text: 'KRISHNA', visible: true, fontId: 'cinzel', x: 0, y: 0, size: 28 },
+    line2: { label: 'Line 2 — Second Title', text: 'SADAN', visible: true, fontId: 'cinzel', x: 0, y: 0, size: 22 },
+    line3: { label: 'Line 3 — Family Member Names', text: 'Kishan, Madhu\nRavi, Rohan', visible: true, fontId: 'great-vibes', x: 0, y: 0, size: 17 },
+    line4: { label: 'Line 4 — House / Flat Number', text: 'B-204', visible: true, fontId: 'montserrat', x: 0, y: 0, size: 13 },
+  });
 
   const isNameplate = item?.category === 'Nameplates';
-  const activeFont = useMemo(
-    () => STUDIO_FONTS.find((f) => f.id === fontId) || STUDIO_FONTS[0],
-    [fontId]
-  );
-  const hasPersonalization = Boolean(
-    houseName.trim() || familyNames.trim() || houseNumber.trim()
-  );
-  const isLivePreviewActive = isNameplate && (showCustomPreview || hasPersonalization);
+  const getFontObj = (id) => STUDIO_FONTS.find((f) => f.id === id) || STUDIO_FONTS[0];
+  const updateLine = (key, patch) => {
+    setLines((prev) => ({ ...prev, [key]: { ...prev[key], ...patch } }));
+    setPreviewMode('customizer');
+  };
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
     setQuantity(1);
-    setHouseName('');
-    setFamilyNames('');
-    setHouseNumber('');
-    setShowCustomPreview(false);
+    setPreviewMode('customizer');
+    setLines({
+      line1: { label: 'Line 1 — Primary Title', text: 'KRISHNA', visible: true, fontId: 'cinzel', x: 0, y: 0, size: 28 },
+      line2: { label: 'Line 2 — Second Title', text: 'SADAN', visible: true, fontId: 'cinzel', x: 0, y: 0, size: 22 },
+      line3: { label: 'Line 3 — Family Member Names', text: 'Kishan, Madhu\nRavi, Rohan', visible: true, fontId: 'great-vibes', x: 0, y: 0, size: 17 },
+      line4: { label: 'Line 4 — House / Flat Number', text: 'B-204', visible: true, fontId: 'montserrat', x: 0, y: 0, size: 13 },
+    });
     if (item) {
       setSelectedFinish(item.finishes?.[0] || null);
-      setFontId(item.preset?.fontId || 'cinzel');
       document.title = `${item.title} — ArtifyCraft Atelier`;
     } else {
       document.title = 'Piece Not Found — ArtifyCraft Atelier';
@@ -205,52 +207,52 @@ export default function ProductDetailPage({
               </div>
 
               <div className="relative z-10 flex-1 min-h-[15rem] flex items-center justify-center">
-                {isLivePreviewActive ? (
-                  <div className="relative w-full max-w-md rounded-2xl overflow-hidden border border-[#D4AF37]/50 bg-[#0F2419] p-6 sm:p-8 shadow-[0_20px_45px_rgba(15,31,23,0.32)] flex flex-col items-center justify-center text-center min-h-[14rem]">
-                    {item.image && (
-                      <img
-                        src={item.image}
-                        alt=""
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-20 blur-[1px]"
-                      />
-                    )}
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_30%_25%,rgba(232,200,107,0.18),transparent_65%)]"
-                    />
-                    <div className="relative z-10 w-full space-y-2.5">
-                      <p
-                        className={`leading-tight tracking-wide break-words drop-shadow-[0_3px_10px_rgba(0,0,0,0.65)] ${
-                          houseName.trim().length > 16
-                            ? 'text-xl sm:text-2xl'
-                            : 'text-2xl sm:text-3xl'
-                        } ${
+                {isNameplate && previewMode === 'customizer' ? (
+                  <div
+                    data-testid="live-nameplate-plate"
+                    className={`relative w-full max-w-md rounded-2xl p-6 sm:p-8 flex flex-col items-center justify-center text-center min-h-[15rem] border-2 shadow-[0_20px_45px_rgba(15,31,23,0.22)] transition-all ${
+                      selectedFinish === 'Matte Black'
+                        ? 'bg-gradient-to-br from-[#1B2220] via-[#121716] to-[#0B0E0D] border-[#D4AF37]/70'
+                        : 'bg-gradient-to-br from-[#FFFDF7] via-[#FAF6EB] to-[#F3ECD8] border-[#D4AF37]'
+                    }`}
+                  >
+                    {/* 4 Corner Mounting Studs */}
+                    <span className="absolute top-3 left-3 w-2.5 h-2.5 rounded-full bg-gradient-to-br from-[#FFF1C1] to-[#B08423] shadow-sm" />
+                    <span className="absolute top-3 right-3 w-2.5 h-2.5 rounded-full bg-gradient-to-br from-[#FFF1C1] to-[#B08423] shadow-sm" />
+                    <span className="absolute bottom-3 left-3 w-2.5 h-2.5 rounded-full bg-gradient-to-br from-[#FFF1C1] to-[#B08423] shadow-sm" />
+                    <span className="absolute bottom-3 right-3 w-2.5 h-2.5 rounded-full bg-gradient-to-br from-[#FFF1C1] to-[#B08423] shadow-sm" />
+
+                    {/* Inner Decorative Frame */}
+                    <div className="pointer-events-none absolute inset-2.5 rounded-xl border border-[#D4AF37]/35" />
+
+                    <div className="relative z-10 w-full space-y-1.5 px-2">
+                      {(['line1', 'line2', 'line3', 'line4']).map((key) => {
+                        const ln = lines[key];
+                        if (!ln.visible || !ln.text.trim()) return null;
+                        const fontObj = getFontObj(ln.fontId);
+                        const finishColor =
                           selectedFinish === 'Mirror Silver'
-                            ? 'text-[#E5E9EE]'
+                            ? 'text-[#64748B]'
                             : selectedFinish === 'Rose Gold'
-                              ? 'text-[#F3C6B8]'
+                              ? 'text-[#B76E79]'
                               : selectedFinish === 'Matte Black'
-                                ? 'text-[#1E293B] bg-white/85 px-3 py-1 rounded-lg inline-block'
-                                : 'text-[#F2D37A]'
-                        }`}
-                        style={{
-                          fontFamily: activeFont.family,
-                          fontWeight: activeFont.fontWeight || 600,
-                        }}
-                      >
-                        {houseName.trim() || 'KRISHNA SADAN'}
-                      </p>
-
-                      <p className="text-xs sm:text-sm text-[#FAF5E4]/90 leading-snug max-w-xs mx-auto break-words">
-                        {familyNames.trim() || 'Kishan, Radha & Family'}
-                      </p>
-
-                      <div className="pt-1">
-                        <span className="inline-block px-3 py-0.5 rounded-full border border-[#D4AF37]/45 bg-black/35 text-[11px] font-semibold tracking-[0.22em] text-[#E8C86B]">
-                          {houseNumber.trim() || 'B-204'}
-                        </span>
-                      </div>
+                                ? 'text-[#F2D37A]'
+                                : 'text-[#8C6214]';
+                        return (
+                          <div
+                            key={key}
+                            style={{
+                              transform: `translate(${ln.x}px, ${ln.y}px)`,
+                              fontFamily: fontObj.family,
+                              fontWeight: fontObj.fontWeight || 600,
+                              fontSize: `${ln.size}px`,
+                            }}
+                            className={`leading-snug whitespace-pre-line break-words transition-transform ${finishColor}`}
+                          >
+                            {ln.text}
+                          </div>
+                        );
+                      })}
                     </div>
                   </div>
                 ) : item.image ? (
@@ -265,6 +267,33 @@ export default function ProductDetailPage({
                   </div>
                 )}
               </div>
+
+              {isNameplate && (
+                <div className="relative z-10 flex items-center justify-center gap-2 pt-4">
+                  <button
+                    type="button"
+                    onClick={() => setPreviewMode('customizer')}
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all ${
+                      previewMode === 'customizer'
+                        ? 'bg-[#14532D] text-white border-[#14532D]'
+                        : 'bg-white text-[#374151] border-[#D1E3D8] hover:border-[#14532D]/40'
+                    }`}
+                  >
+                    1 — Live Customizer
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setPreviewMode('photo')}
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all ${
+                      previewMode === 'photo'
+                        ? 'bg-[#14532D] text-white border-[#14532D]'
+                        : 'bg-white text-[#374151] border-[#D1E3D8] hover:border-[#14532D]/40'
+                    }`}
+                  >
+                    2 — Wall Mockup Photo
+                  </button>
+                </div>
+              )}
             </div>
           </div>
 
@@ -348,114 +377,130 @@ export default function ProductDetailPage({
             {isNameplate && (
               <div
                 data-testid="nameplate-personalizer"
-                className="rounded-2xl bg-[#F7FAF8] border border-[#D1E3D8] p-4 sm:p-5 space-y-3.5"
+                className="rounded-2xl bg-[#F7FAF8] border border-[#D1E3D8] p-4 sm:p-5 space-y-3"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#14532D]">
                     Personalize Your Nameplate
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (isLivePreviewActive) {
-                        setHouseName('');
-                        setFamilyNames('');
-                        setHouseNumber('');
-                        setShowCustomPreview(false);
-                      } else {
-                        setShowCustomPreview(true);
-                      }
-                    }}
-                    className="text-[11px] font-semibold text-[#14532D] hover:underline"
-                  >
-                    {isLivePreviewActive ? 'Reset Preview' : 'Customize Preview'}
-                  </button>
                 </div>
 
-                <div className="space-y-2.5">
-                  <div>
-                    <label
-                      htmlFor="np-house-name"
-                      className="block text-[11px] font-medium text-[#475569] mb-1"
-                    >
-                      House / Villa / Family Name
-                    </label>
-                    <input
-                      id="np-house-name"
-                      type="text"
-                      maxLength={24}
-                      value={houseName}
-                      onChange={(e) => setHouseName(e.target.value)}
-                      placeholder="e.g., KRISHNA SADAN"
-                      className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#D1E3D8] focus:border-[#14532D] focus:outline-none text-sm text-[#0F1F17]"
-                    />
-                  </div>
-
-                  <div className="grid sm:grid-cols-2 gap-2.5">
-                    <div>
-                      <label
-                        htmlFor="np-family-names"
-                        className="block text-[11px] font-medium text-[#475569] mb-1"
+                <div className="space-y-3">
+                  {(['line1', 'line2', 'line3', 'line4']).map((key) => {
+                    const ln = lines[key];
+                    const isToolsOpen = openLineTool === key;
+                    return (
+                      <div
+                        key={key}
+                        className="rounded-xl bg-white border border-[#D1E3D8] p-3 space-y-2.5"
                       >
-                        Family Member Names
-                      </label>
-                      <input
-                        id="np-family-names"
-                        type="text"
-                        maxLength={48}
-                        value={familyNames}
-                        onChange={(e) => setFamilyNames(e.target.value)}
-                        placeholder="e.g., Kishan, Radha & Family"
-                        className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#D1E3D8] focus:border-[#14532D] focus:outline-none text-sm text-[#0F1F17]"
-                      />
-                    </div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-xs font-semibold text-[#0F1F17]">{ln.label}</span>
+                          <div className="flex items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={() => updateLine(key, { visible: !ln.visible })}
+                              className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold border transition-colors ${
+                                ln.visible
+                                  ? 'bg-[#14532D] text-white border-[#14532D]'
+                                  : 'bg-[#F7FAF8] text-[#475569] border-[#D1E3D8]'
+                              }`}
+                            >
+                              {ln.visible ? 'Show' : 'Hide'}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setOpenLineTool(isToolsOpen ? null : key)}
+                              className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#F7FAF8] text-[#14532D] border border-[#D1E3D8]"
+                            >
+                              {isToolsOpen ? 'Done' : 'Font & Pos'}
+                            </button>
+                          </div>
+                        </div>
 
-                    <div>
-                      <label
-                        htmlFor="np-house-number"
-                        className="block text-[11px] font-medium text-[#475569] mb-1"
-                      >
-                        House / Flat / Plot Number
-                      </label>
-                      <input
-                        id="np-house-number"
-                        type="text"
-                        maxLength={14}
-                        value={houseNumber}
-                        onChange={(e) => setHouseNumber(e.target.value)}
-                        placeholder="e.g., B-204"
-                        className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#D1E3D8] focus:border-[#14532D] focus:outline-none text-sm text-[#0F1F17]"
-                      />
-                    </div>
-                  </div>
+                        {key === 'line3' ? (
+                          <textarea
+                            rows={2}
+                            value={ln.text}
+                            onChange={(e) => updateLine(key, { text: e.target.value })}
+                            className="w-full px-3 py-1.5 rounded-lg bg-[#F7FAF8] border border-[#D1E3D8] focus:border-[#14532D] focus:outline-none text-sm text-[#0F1F17]"
+                          />
+                        ) : (
+                          <input
+                            type="text"
+                            value={ln.text}
+                            onChange={(e) => updateLine(key, { text: e.target.value })}
+                            className="w-full px-3 py-1.5 rounded-lg bg-[#F7FAF8] border border-[#D1E3D8] focus:border-[#14532D] focus:outline-none text-sm text-[#0F1F17]"
+                          />
+                        )}
 
-                  <div>
-                    <span className="block text-[11px] font-medium text-[#475569] mb-1.5">
-                      Lettering Font Style
-                    </span>
-                    <div className="flex flex-wrap gap-1.5">
-                      {STUDIO_FONTS.slice(0, 6).map((f) => {
-                        const active = fontId === f.id;
-                        return (
-                          <button
-                            key={f.id}
-                            type="button"
-                            onClick={() => {
-                              setFontId(f.id);
-                              setShowCustomPreview(true);
-                            }}
-                            className={`px-2.5 py-1 rounded-lg text-[11px] border transition-all ${
-                              active
-                                ? 'bg-[#14532D] text-white border-[#14532D] font-semibold'
-                                : 'bg-white text-[#374151] border-[#D1E3D8] hover:border-[#14532D]/40'
-                            }`}
-                          >
-                            {f.name.replace('Noto Sans ', '')}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
+                        {isToolsOpen && (
+                          <div className="pt-2 border-t border-[#D1E3D8] space-y-2.5">
+                            <div className="grid grid-cols-3 gap-1.5">
+                              {STUDIO_FONTS.slice(0, 6).map((f) => (
+                                <button
+                                  key={f.id}
+                                  type="button"
+                                  onClick={() => updateLine(key, { fontId: f.id })}
+                                  className={`p-1.5 rounded-lg border text-center transition-all ${
+                                    ln.fontId === f.id
+                                      ? 'bg-[#FDF6DF] border-[#D4AF37] text-[#12261A]'
+                                      : 'bg-[#F7FAF8] border-[#D1E3D8] text-[#374151]'
+                                  }`}
+                                >
+                                  <span
+                                    className="block text-sm leading-none"
+                                    style={{ fontFamily: f.family }}
+                                  >
+                                    Abc
+                                  </span>
+                                  <span className="block text-[9px] truncate mt-0.5">
+                                    {f.name.replace('Noto Sans ', '')}
+                                  </span>
+                                </button>
+                              ))}
+                            </div>
+
+                            <div className="grid grid-cols-3 gap-2 text-[10px] text-[#475569]">
+                              <label className="flex flex-col gap-1">
+                                <span>X: {ln.x}px</span>
+                                <input
+                                  type="range"
+                                  min={-40}
+                                  max={40}
+                                  value={ln.x}
+                                  onChange={(e) => updateLine(key, { x: Number(e.target.value) })}
+                                  className="accent-[#14532D]"
+                                />
+                              </label>
+                              <label className="flex flex-col gap-1">
+                                <span>Y: {ln.y}px</span>
+                                <input
+                                  type="range"
+                                  min={-40}
+                                  max={40}
+                                  value={ln.y}
+                                  onChange={(e) => updateLine(key, { y: Number(e.target.value) })}
+                                  className="accent-[#14532D]"
+                                />
+                              </label>
+                              <label className="flex flex-col gap-1">
+                                <span>Size: {ln.size}px</span>
+                                <input
+                                  type="range"
+                                  min={11}
+                                  max={36}
+                                  value={ln.size}
+                                  onChange={(e) => updateLine(key, { size: Number(e.target.value) })}
+                                  className="accent-[#14532D]"
+                                />
+                              </label>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             )}
@@ -494,12 +539,12 @@ export default function ProductDetailPage({
                     item,
                     selectedFinish,
                     quantity,
-                    hasPersonalization
+                    isNameplate
                       ? {
-                          houseName: houseName.trim(),
-                          familyNames: familyNames.trim(),
-                          houseNumber: houseNumber.trim(),
-                          fontName: activeFont.name,
+                          houseName: lines.line1.visible ? `${lines.line1.text} ${lines.line2.visible ? lines.line2.text : ''}`.trim() : (lines.line2.visible ? lines.line2.text : ''),
+                          familyNames: lines.line3.visible ? lines.line3.text.trim() : '',
+                          houseNumber: lines.line4.visible ? lines.line4.text.trim() : '',
+                          fontName: getFontObj(lines.line1.fontId).name,
                         }
                       : null
                   )
