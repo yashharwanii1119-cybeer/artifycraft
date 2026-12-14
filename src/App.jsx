@@ -4,6 +4,7 @@ import HeroSection from './components/HeroSection';
 import ScrollBackground3D from './components/ScrollBackground3D';
 import NameStudio from './components/NameStudio';
 import GallerySection from './components/GallerySection';
+import ProductDetailPage from './components/ProductDetailPage';
 import CraftsmanshipSection from './components/CraftsmanshipSection';
 import Footer from './components/Footer';
 import CartDrawer from './components/CartDrawer';
@@ -15,6 +16,7 @@ import {
   MDF_CLOCK_BASE_SHAPES,
   NAMEPLATE_SUBCATEGORIES,
 } from './data/studioData';
+import { parseProductSlugFromHash } from './utils/productRoute';
 
 export default function App() {
   const [studioConfig, setStudioConfig] = useState({
@@ -24,11 +26,32 @@ export default function App() {
     widthInches: 8,
   });
 
+  const [productSlug, setProductSlug] = useState(() => parseProductSlugFromHash());
   const [activeCategory, setActiveCategory] = useState(GALLERY_CATEGORIES[0]);
   const [activeSubcategory, setActiveSubcategory] = useState(null);
 
   const [cartItems, setCartItems] = useState([]);
   const [cartOpen, setCartOpen] = useState(false);
+
+  // Sync hash changes (#/product/:slug <-> main store view)
+  useEffect(() => {
+    const onHashChange = () => {
+      const nextSlug = parseProductSlugFromHash();
+      setProductSlug(nextSlug);
+      if (
+        !nextSlug &&
+        window.location.hash &&
+        !window.location.hash.startsWith('#/')
+      ) {
+        const targetId = window.location.hash.slice(1);
+        setTimeout(() => {
+          document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 80);
+      }
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
 
   // Read optional ?category=<slug> query parameter on initial load
   useEffect(() => {
@@ -57,8 +80,11 @@ export default function App() {
     }
   }, []);
 
-  const syncCategoryQueryParam = (slug) => {
+  const syncCategoryQueryParam = (slug, clearProductHash = false) => {
     const url = new URL(window.location.href);
+    if (clearProductHash) {
+      url.hash = '';
+    }
     if (slug) {
       url.searchParams.set('category', slug);
     } else {
@@ -67,15 +93,29 @@ export default function App() {
     window.history.replaceState({}, '', url.toString());
   };
 
+  const scrollToSectionAfterMount = (elementId) => {
+    setTimeout(() => {
+      document.getElementById(elementId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+  };
+
   const handleSelectSubcategory = (sub, targetCategory) => {
+    const wasOnProduct = Boolean(productSlug);
+    if (wasOnProduct) {
+      setProductSlug(null);
+    }
     setActiveCategory(targetCategory);
     setActiveSubcategory(sub.slug);
-    syncCategoryQueryParam(sub.slug);
+    syncCategoryQueryParam(sub.slug, wasOnProduct);
+    scrollToSectionAfterMount('gallery');
+  };
 
-    const galleryEl = document.getElementById('gallery');
-    if (galleryEl) {
-      galleryEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+  const handleNavigateCatalog = (targetCategory = GALLERY_CATEGORIES[0], subSlug = null) => {
+    setProductSlug(null);
+    setActiveCategory(targetCategory);
+    setActiveSubcategory(subSlug);
+    syncCategoryQueryParam(subSlug, true);
+    scrollToSectionAfterMount('gallery');
   };
 
   const handleChangeCategory = (category) => {
@@ -93,7 +133,8 @@ export default function App() {
     setCartItems((prev) => [...prev, newItem]);
   };
 
-  const handleAddGalleryItem = (galleryItem, selectedFinish = null) => {
+  const handleAddGalleryItem = (galleryItem, selectedFinish = null, quantity = 1) => {
+    const qtyToAdd = Math.max(1, Number(quantity) || 1);
     setCartItems((prev) => {
       const existing = prev.find(
         (i) =>
@@ -103,7 +144,7 @@ export default function App() {
       );
       if (existing) {
         return prev.map((i) =>
-          i.id === existing.id ? { ...i, quantity: i.quantity + 1 } : i
+          i.id === existing.id ? { ...i, quantity: Math.min(25, i.quantity + qtyToAdd) } : i
         );
       }
       return [
@@ -118,7 +159,7 @@ export default function App() {
           finishName: selectedFinish,
           image: galleryItem.image || null,
           unitPrice: galleryItem.price,
-          quantity: 1,
+          quantity: qtyToAdd,
         },
       ];
     });
@@ -126,14 +167,17 @@ export default function App() {
   };
 
   const handleCustomizeInStudio = (preset) => {
+    if (productSlug) {
+      setProductSlug(null);
+      const url = new URL(window.location.href);
+      url.hash = '#name-studio';
+      window.history.replaceState({}, '', url.toString());
+    }
     setStudioConfig((prev) => ({
       ...prev,
       ...preset,
     }));
-    const studioEl = document.getElementById('name-studio');
-    if (studioEl) {
-      studioEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    scrollToSectionAfterMount('name-studio');
   };
 
   const handleUpdateQty = (id, qty) => {
@@ -165,24 +209,35 @@ export default function App() {
       />
 
       <main className="relative z-10">
-        <HeroSection />
+        {productSlug ? (
+          <ProductDetailPage
+            productSlug={productSlug}
+            onAddGalleryItem={handleAddGalleryItem}
+            onCustomizeInStudio={handleCustomizeInStudio}
+            onNavigateCatalog={handleNavigateCatalog}
+          />
+        ) : (
+          <>
+            <HeroSection />
 
-        <NameStudio
-          config={studioConfig}
-          onChangeConfig={setStudioConfig}
-          onAddToCart={handleAddToCart}
-        />
+            <NameStudio
+              config={studioConfig}
+              onChangeConfig={setStudioConfig}
+              onAddToCart={handleAddToCart}
+            />
 
-        <GallerySection
-          activeCategory={activeCategory}
-          onChangeCategory={handleChangeCategory}
-          activeSubcategory={activeSubcategory}
-          onChangeSubcategory={handleChangeSubcategory}
-          onCustomizeInStudio={handleCustomizeInStudio}
-          onAddGalleryItem={handleAddGalleryItem}
-        />
+            <GallerySection
+              activeCategory={activeCategory}
+              onChangeCategory={handleChangeCategory}
+              activeSubcategory={activeSubcategory}
+              onChangeSubcategory={handleChangeSubcategory}
+              onCustomizeInStudio={handleCustomizeInStudio}
+              onAddGalleryItem={handleAddGalleryItem}
+            />
 
-        <CraftsmanshipSection />
+            <CraftsmanshipSection />
+          </>
+        )}
       </main>
 
       <Footer />

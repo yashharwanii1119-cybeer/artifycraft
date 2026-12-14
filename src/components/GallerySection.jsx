@@ -1,6 +1,6 @@
 import React from 'react';
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { Sliders, ShoppingBag, Layers } from 'lucide-react';
+import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { ChevronDown, ExternalLink, Layers, Ruler, ShoppingBag, Sliders } from 'lucide-react';
 import {
   ACRYLIC_PRINTING_SUBCATEGORIES,
   CLOCK_ACCESSORIES_SUBCATEGORIES,
@@ -10,6 +10,13 @@ import {
   MDF_CLOCK_BASE_SHAPES,
   NAMEPLATE_SUBCATEGORIES,
 } from '../data/studioData';
+import { getProductPageHref } from '../utils/productRoute';
+
+export function formatGalleryPrice(item) {
+  return item.showDecimals || item.compareAtPrice
+    ? `₹${item.price.toFixed(2)}`
+    : `₹${item.price.toLocaleString('en-IN')}`;
+}
 
 const SUBCATEGORY_CONFIG = {
   'MDF & Acrylic Cutouts': {
@@ -54,7 +61,7 @@ function PrintFrame({ item, bgTint, children }) {
   );
 }
 
-function MotifArtwork({ item }) {
+export function MotifArtwork({ item }) {
   const accent = item.accent || '#D4AF37';
 
   switch (item.motif) {
@@ -557,15 +564,16 @@ function MotifArtwork({ item }) {
 }
 
 function TiltGalleryCard({ item, onCustomizeInStudio, onAddGalleryItem }) {
+  const [isExpanded, setIsExpanded] = React.useState(false);
   const [selectedFinish, setSelectedFinish] = React.useState(item.finishes?.[0] || null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
 
-  const rotateX = useSpring(useTransform(y, [-0.5, 0.5], [7, -7]), {
+  const rotateX = useSpring(useTransform(y, [-0.5, 0.5], [6, -6]), {
     stiffness: 220,
     damping: 22,
   });
-  const rotateY = useSpring(useTransform(x, [-0.5, 0.5], [-7, 7]), {
+  const rotateY = useSpring(useTransform(x, [-0.5, 0.5], [-6, 6]), {
     stiffness: 220,
     damping: 22,
   });
@@ -583,112 +591,190 @@ function TiltGalleryCard({ item, onCustomizeInStudio, onAddGalleryItem }) {
     y.set(0);
   };
 
+  const productHref = getProductPageHref(item.id);
+
   return (
     <motion.article
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
-      className="group relative rounded-3xl bg-[#0F1816]/50 backdrop-blur-md border border-white/10 hover:border-[#D4AF37]/35 p-5 sm:p-6 flex flex-col justify-between transition-colors duration-300 shadow-atelier"
+      className={`group relative rounded-3xl bg-[#0F1816]/50 backdrop-blur-md border p-5 sm:p-6 flex flex-col transition-colors duration-300 shadow-atelier ${
+        isExpanded
+          ? 'border-[#D4AF37]/45'
+          : 'border-white/10 hover:border-[#D4AF37]/35'
+      }`}
     >
-      {/* Artwork Stage */}
-      <div>
+      {/* Artwork Stage — Minimal Closed Header Visual */}
+      <button
+        type="button"
+        aria-expanded={isExpanded}
+        aria-label={`Toggle details for ${item.title}`}
+        onClick={(e) => {
+          e.stopPropagation();
+          setIsExpanded((prev) => !prev);
+        }}
+        style={{ transform: 'translateZ(20px)' }}
+        className="relative w-full h-48 rounded-2xl bg-gradient-to-br from-[#0F1816]/85 to-[#090F0E]/90 border border-white/10 overflow-hidden flex items-center justify-center p-4 mb-4 text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/40"
+      >
         <div
-          style={{ transform: 'translateZ(20px)' }}
-          className="relative h-48 rounded-2xl bg-gradient-to-br from-[#0F1816]/85 to-[#090F0E]/90 border border-white/10 overflow-hidden flex items-center justify-center p-4 mb-5"
-        >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_35%_25%,rgba(212,175,55,0.12),transparent_65%)]"
-          />
-          <div className="w-full h-full flex items-center justify-center transform group-hover:scale-105 transition-transform duration-500">
-            {item.image ? (
-              <img
-                src={item.image}
-                alt={item.title}
-                className="max-h-full max-w-full object-contain drop-shadow-[0_14px_22px_rgba(0,0,0,0.55)]"
-              />
-            ) : (
-              <MotifArtwork item={item} />
-            )}
-          </div>
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_35%_25%,rgba(212,175,55,0.12),transparent_65%)]"
+        />
+        <div className="w-full h-full flex items-center justify-center transform group-hover:scale-105 transition-transform duration-500">
+          {item.image ? (
+            <img
+              src={item.image}
+              alt={item.title}
+              className="max-h-full max-w-full object-contain drop-shadow-[0_14px_22px_rgba(0,0,0,0.55)]"
+            />
+          ) : (
+            <MotifArtwork item={item} />
+          )}
+        </div>
+        {item.dimensions && (
           <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#0B1110]/70 backdrop-blur-md border border-white/15 text-[10px] font-medium text-[#E5C158]">
             {item.dimensions}
           </span>
-        </div>
-
-        <div className="flex items-start justify-between gap-3 mb-2">
-          <h3 className="font-serif text-xl text-[#F8F6F0] group-hover:text-[#E5C158] transition-colors">
-            {item.title}
-          </h3>
-          {item.compareAtPrice ? (
-            <div className="text-right shrink-0">
-              <span className="font-serif text-lg font-semibold text-[#D4AF37] block leading-tight">
-                ₹{item.price.toFixed(2)}
-              </span>
-              <span className="text-xs text-[#949E98] line-through block">
-                ₹{item.compareAtPrice.toFixed(2)}
-              </span>
-            </div>
-          ) : (
-            <span className="font-serif text-lg font-semibold text-[#D4AF37] shrink-0">
-              {item.showDecimals ? `₹${item.price.toFixed(2)}` : `₹${item.price.toLocaleString('en-IN')}`}
-            </span>
-          )}
-        </div>
-
-        <p className="text-xs sm:text-sm text-[#C8CEC9] leading-relaxed mb-4">
-          {item.subtitle}
-        </p>
-      </div>
-
-      <div className="space-y-4 pt-3 border-t border-white/10">
-        <div className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#949E98]">
-          <Layers className="w-3.5 h-3.5 text-[#D4AF37]" />
-          <span>{item.material}</span>
-        </div>
-
-        {item.finishes && item.finishes.length > 0 && (
-          <div className="flex flex-wrap items-center gap-1.5">
-            {item.finishes.map((finish) => {
-              const active = selectedFinish === finish;
-              return (
-                <button
-                  key={finish}
-                  type="button"
-                  onClick={() => setSelectedFinish(finish)}
-                  className={`px-2.5 py-1 rounded-md text-[11px] font-medium border transition-all ${
-                    active
-                      ? 'bg-[#D4AF37] text-[#0B1110] border-[#E5C158] font-semibold'
-                      : 'bg-white/[0.04] hover:bg-white/[0.08] text-[#C8CEC9] border-white/[0.12]'
-                  }`}
-                >
-                  {finish}
-                </button>
-              );
-            })}
-          </div>
         )}
+      </button>
 
-        <div className="grid grid-cols-2 gap-2.5">
-          <button
-            type="button"
-            onClick={() => onCustomizeInStudio(item.preset)}
-            className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.12] hover:border-[#D4AF37]/45 text-[#F8F6F0] text-xs font-medium transition-all"
-          >
-            <Sliders className="w-3.5 h-3.5 text-[#D4AF37]" />
-            Customize
-          </button>
-
-          <button
-            type="button"
-            onClick={() => onAddGalleryItem(item, selectedFinish)}
-            className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#C5A059] text-[#0B1110] text-xs font-bold hover:brightness-110 transition-all"
-          >
-            <ShoppingBag className="w-3.5 h-3.5" />
-            Add Piece
-          </button>
-        </div>
+      {/* Compact Closed Card Title & Price Row */}
+      <div className="flex items-start justify-between gap-3">
+        <h3 className="font-serif text-lg sm:text-xl text-[#F8F6F0] group-hover:text-[#E5C158] transition-colors leading-snug">
+          {item.title}
+        </h3>
+        {item.compareAtPrice ? (
+          <div className="text-right shrink-0">
+            <span className="font-serif text-lg font-semibold text-[#D4AF37] block leading-tight">
+              {formatGalleryPrice(item)}
+            </span>
+            <span className="text-xs text-[#949E98] line-through block">
+              ₹{item.compareAtPrice.toFixed(2)}
+            </span>
+          </div>
+        ) : (
+          <span className="font-serif text-lg font-semibold text-[#D4AF37] shrink-0">
+            {formatGalleryPrice(item)}
+          </span>
+        )}
       </div>
+
+      {/* Compact Footer Control Strip (Expand Toggle + Open in New Tab Link) */}
+      <div className="flex items-center justify-between gap-2 pt-3.5 mt-4 border-t border-white/10">
+        <button
+          type="button"
+          data-testid="card-toggle"
+          aria-expanded={isExpanded}
+          onClick={(e) => {
+            e.stopPropagation();
+            setIsExpanded((prev) => !prev);
+          }}
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.12] hover:border-[#D4AF37]/45 text-xs font-medium text-[#F8F6F0] transition-all"
+        >
+          <span>{isExpanded ? 'Close' : 'Details'}</span>
+          <ChevronDown
+            className={`w-3.5 h-3.5 text-[#D4AF37] transition-transform duration-200 ${
+              isExpanded ? 'rotate-180' : 'rotate-0'
+            }`}
+          />
+        </button>
+
+        <a
+          href={productHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-testid="open-product-link"
+          onClick={(e) => e.stopPropagation()}
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#C8CEC9] hover:text-[#E5C158] transition-colors py-1 px-1.5"
+        >
+          <span>Open Product Page</span>
+          <ExternalLink className="w-3.5 h-3.5 text-[#D4AF37]" />
+        </a>
+      </div>
+
+      {/* Smooth Inline Expansion Drawer */}
+      <AnimatePresence initial={false}>
+        {isExpanded && (
+          <motion.div
+            data-testid="card-expanded-body"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden"
+          >
+            <div className="pt-4 mt-4 border-t border-white/10 space-y-4">
+              <p className="text-xs sm:text-sm text-[#C8CEC9] leading-relaxed">
+                {item.subtitle}
+              </p>
+
+              <div className="space-y-1.5 text-[11px] font-medium text-[#949E98]">
+                <div className="flex items-center gap-1.5">
+                  <Layers className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
+                  <span>{item.material}</span>
+                </div>
+                {item.dimensions && (
+                  <div className="flex items-center gap-1.5">
+                    <Ruler className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
+                    <span>{item.dimensions}</span>
+                  </div>
+                )}
+              </div>
+
+              {item.finishes && item.finishes.length > 0 && (
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {item.finishes.map((finish) => {
+                    const active = selectedFinish === finish;
+                    return (
+                      <button
+                        key={finish}
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setSelectedFinish(finish);
+                        }}
+                        className={`px-2.5 py-1 rounded-md text-[11px] font-medium border transition-all ${
+                          active
+                            ? 'bg-[#D4AF37] text-[#0B1110] border-[#E5C158] font-semibold'
+                            : 'bg-white/[0.04] hover:bg-white/[0.08] text-[#C8CEC9] border-white/[0.12]'
+                        }`}
+                      >
+                        {finish}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
+              <div className="grid grid-cols-2 gap-2.5 pt-1">
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onCustomizeInStudio(item.preset);
+                  }}
+                  className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.12] hover:border-[#D4AF37]/45 text-[#F8F6F0] text-xs font-medium transition-all"
+                >
+                  <Sliders className="w-3.5 h-3.5 text-[#D4AF37]" />
+                  Customize
+                </button>
+
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onAddGalleryItem(item, selectedFinish);
+                  }}
+                  className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#C5A059] text-[#0B1110] text-xs font-bold hover:brightness-110 transition-all"
+                >
+                  <ShoppingBag className="w-3.5 h-3.5" />
+                  Add Piece
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.article>
   );
 }
@@ -850,7 +936,7 @@ export default function GallerySection({
 
         {/* 3D Tilt Cards Grid */}
         <div
-          className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7"
+          className="grid md:grid-cols-2 lg:grid-cols-3 items-start gap-6 lg:gap-7"
           style={{ perspective: 1100 }}
         >
           {filteredItems.map((item) => (
