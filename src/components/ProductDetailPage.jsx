@@ -528,7 +528,7 @@ export default function ProductDetailPage({
                             e.currentTarget.src = item.image;
                           }
                         }}
-                        className="block max-h-[430px] sm:max-h-[480px] lg:max-h-[520px] w-auto h-auto object-contain select-none"
+                        className="block max-w-full max-h-[340px] sm:max-h-[390px] lg:max-h-[420px] w-auto h-auto object-contain rounded-xl select-none"
                       />
                     )}
 
