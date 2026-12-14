@@ -33,10 +33,10 @@ export default function ProductDetailPage({
   const [previewMode, setPreviewMode] = useState('customizer'); // 'customizer' | 'photo'
   const [openLineTool, setOpenLineTool] = useState('line1');
   const [lines, setLines] = useState({
-    line1: { label: 'Line 1 — Primary Title', text: 'KRISHNA', visible: true, fontId: 'cinzel', x: 0, y: 0, size: 28 },
-    line2: { label: 'Line 2 — Second Title', text: 'SADAN', visible: true, fontId: 'cinzel', x: 0, y: 0, size: 22 },
-    line3: { label: 'Line 3 — Family Member Names', text: 'Kishan, Madhu\nRavi, Rohan', visible: true, fontId: 'great-vibes', x: 0, y: 0, size: 17 },
-    line4: { label: 'Line 4 — House / Flat Number', text: 'B-204', visible: true, fontId: 'montserrat', x: 0, y: 0, size: 13 },
+    line1: { label: 'Line 1 — Primary Title', text: '', visible: true, fontId: 'cinzel', x: 0, y: 0, size: 28 },
+    line2: { label: 'Line 2 — Second Title', text: '', visible: true, fontId: 'cinzel', x: 0, y: 0, size: 22 },
+    line3: { label: 'Line 3 — Family Member Names', text: '', visible: true, fontId: 'great-vibes', x: 0, y: 0, size: 17 },
+    line4: { label: 'Line 4 — House / Flat Number', text: '', visible: true, fontId: 'montserrat', x: 0, y: 0, size: 13 },
   });
 
   const isNameplate = item?.category === 'Nameplates';
@@ -52,10 +52,10 @@ export default function ProductDetailPage({
     setQuantity(1);
     setPreviewMode('customizer');
     setLines({
-      line1: { label: 'Line 1 — Primary Title', text: 'KRISHNA', visible: true, fontId: 'cinzel', x: 0, y: 0, size: 28 },
-      line2: { label: 'Line 2 — Second Title', text: 'SADAN', visible: true, fontId: 'cinzel', x: 0, y: 0, size: 22 },
-      line3: { label: 'Line 3 — Family Member Names', text: 'Kishan, Madhu\nRavi, Rohan', visible: true, fontId: 'great-vibes', x: 0, y: 0, size: 17 },
-      line4: { label: 'Line 4 — House / Flat Number', text: 'B-204', visible: true, fontId: 'montserrat', x: 0, y: 0, size: 13 },
+      line1: { label: 'Line 1 — Primary Title', text: '', visible: true, fontId: 'cinzel', x: 0, y: 0, size: 28 },
+      line2: { label: 'Line 2 — Second Title', text: '', visible: true, fontId: 'cinzel', x: 0, y: 0, size: 22 },
+      line3: { label: 'Line 3 — Family Member Names', text: '', visible: true, fontId: 'great-vibes', x: 0, y: 0, size: 17 },
+      line4: { label: 'Line 4 — House / Flat Number', text: '', visible: true, fontId: 'montserrat', x: 0, y: 0, size: 13 },
     });
     if (item) {
       setSelectedFinish(item.finishes?.[0] || null);
@@ -242,7 +242,8 @@ export default function ProductDetailPage({
                                   : 'text-[#8C6214]';
                           return (
                             <React.Fragment key={key}>
-                              {key === 'line3' && (
+                              {key === 'line3' &&
+                                (lines.line1.text.trim() || lines.line2.text.trim()) && (
                                 <div className="flex items-center justify-center gap-2 py-0.5 opacity-80">
                                   <span className="h-[1px] w-10 bg-gradient-to-r from-transparent to-[#D4AF37]" />
                                   <span className="text-[10px] text-[#D4AF37]">◆</span>
@@ -425,6 +426,7 @@ export default function ProductDetailPage({
                             rows={2}
                             maxLength={maxChars}
                             value={ln.text}
+                            placeholder="e.g., Kishan, Madhu&#10;Ravi, Rohan"
                             onChange={(e) =>
                               updateLine(key, { text: e.target.value.slice(0, maxChars) })
                             }
@@ -435,6 +437,13 @@ export default function ProductDetailPage({
                             type="text"
                             maxLength={maxChars}
                             value={ln.text}
+                            placeholder={
+                              key === 'line1'
+                                ? 'e.g., KRISHNA'
+                                : key === 'line2'
+                                  ? 'e.g., SADAN'
+                                  : 'e.g., B-204'
+                            }
                             onChange={(e) =>
                               updateLine(key, { text: e.target.value.slice(0, maxChars) })
                             }
