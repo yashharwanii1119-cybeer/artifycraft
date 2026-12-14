@@ -615,7 +615,7 @@ function TiltGalleryCard({ item, onCustomizeInStudio, onAddGalleryItem }) {
           setIsExpanded((prev) => !prev);
         }}
         style={{ transform: 'translateZ(20px)' }}
-        className="relative w-full aspect-video rounded-2xl bg-[#F7FAF8] border border-[#D1E3D8] overflow-hidden flex items-center justify-center p-4 mb-4 text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#14532D]/30"
+        className="relative w-full aspect-[4/3] rounded-2xl bg-[#F7FAF8] border border-[#D1E3D8] overflow-hidden flex items-center justify-center p-4 mb-4 text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#14532D]/30"
       >
         <div
           aria-hidden="true"
