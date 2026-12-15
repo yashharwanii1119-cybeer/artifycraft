@@ -181,7 +181,7 @@ export async function downloadSpecPreviewPng({
   const dataUrl = canvas.toDataURL('image/png');
   const link = document.createElement('a');
   const safeName = displayText.replace(/[^a-zA-Z0-9\u0900-\u097F_-]/g, '-').slice(0, 20) || 'custom';
-  link.download = `ArtifyCraft-${safeName}-${widthInches}in.png`;
+  link.download = `ArtifyCraftz-${safeName}-${widthInches}in.png`;
   link.href = dataUrl;
   link.click();
 }
@@ -189,7 +189,7 @@ export async function downloadSpecPreviewPng({
 export function buildWhatsAppOrderUrl({ text, font, finish, widthInches, quantity, totalPrice }) {
   const cleanText = text.trim() || 'Aarohi';
   const message = [
-    'Hello ArtifyCraft Atelier,',
+    'Hello ArtifyCraftz Atelier,',
     'I would like to order a custom laser-cut acrylic piece:',
     '',
     `• Name / Text: ${cleanText}`,

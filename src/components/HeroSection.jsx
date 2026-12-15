@@ -35,7 +35,7 @@ export default function HeroSection() {
           </h1>
 
           <p className="text-base sm:text-lg lg:text-xl text-[#E2E8E4] max-w-2xl leading-relaxed drop-shadow-[0_2px_14px_rgba(0,0,0,0.7)]">
-            ArtifyCraft transforms bespoke calligraphy, custom nameplates, UV-printed sacred art,
+            ArtifyCraftz transforms bespoke calligraphy, custom nameplates, UV-printed sacred art,
             and architectural cutouts into luminous heirloom wall pieces—cut to{' '}
             <span className="text-[#FAF7F0] font-semibold">0.05mm optical precision</span> on virgin
             3mm–5mm cast acrylic and seasoned timber.

@@ -28,7 +28,7 @@ export default function CartDrawer({
 
   const whatsappCartUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
     [
-      'Hello ArtifyCraft Atelier,',
+      'Hello ArtifyCraftz Atelier,',
       'I would like to place an order for my curated Atelier Bag:',
       '',
       ...items.map((item, i) =>

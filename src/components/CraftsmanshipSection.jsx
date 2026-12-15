@@ -9,7 +9,7 @@ const PILLARS = [
     title: '3mm–5mm Cast Acrylic',
     metric: '100% Virgin Optical Grade',
     description:
-      'Unlike extruded sheets that warp or cloud, every ArtifyCraft piece is milled from diamond-clear virgin cast acrylic with UV-stabilized vapor-deposited mirror backing that stays luminous for decades indoors and out.',
+      'Unlike extruded sheets that warp or cloud, every ArtifyCraftz piece is milled from diamond-clear virgin cast acrylic with UV-stabilized vapor-deposited mirror backing that stays luminous for decades indoors and out.',
     specs: ['Zero yellowing UV seal', 'Mirror, Gloss & Satin finishes', 'Multi-layer relief stacking'],
   },
   {

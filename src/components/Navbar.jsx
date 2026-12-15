@@ -116,26 +116,7 @@ export default function Navbar({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
         {/* Brand Emblem */}
         <a href="#hero" className="flex items-center gap-3 group shrink-0">
-          <div className="relative w-10 h-10 rounded-xl bg-white/[0.06] border border-[#D4AF37]/45 flex items-center justify-center group-hover:border-[#E6C770] transition-colors">
-            <svg viewBox="0 0 36 36" className="w-6 h-6" fill="none" aria-hidden="true">
-              <defs>
-                <linearGradient id="brandGold" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stopColor="#FFF2BF" />
-                  <stop offset="50%" stopColor="#E6C770" />
-                  <stop offset="100%" stopColor="#C9A24B" />
-                </linearGradient>
-              </defs>
-              <polygon
-                points="18,3 31,10.5 31,25.5 18,33 5,25.5 5,10.5"
-                stroke="url(#brandGold)"
-                strokeWidth="1.6"
-              />
-              <path
-                d="M18 9L24.5 25H21.7L20.3 21.3H15.7L14.3 25H11.5L18 9ZM18 14L16.4 18.8H19.6L18 14Z"
-                fill="url(#brandGold)"
-              />
-            </svg>
-          </div>
+          <img src={`${import.meta.env.BASE_URL}images/logo/artifycraftz-logo.png`} alt="ArtifyCraftz" className="h-10 w-10 sm:h-11 sm:w-11 rounded-full object-contain shrink-0" />
           <div className="leading-tight">
             <span className="font-serif text-xl sm:text-2xl tracking-wide font-semibold text-[#FAF7F0] group-hover:text-[#E6C770] transition-colors">
               Artify<span className="text-[#E6C770]">Craft</span>

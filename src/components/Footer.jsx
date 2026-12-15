@@ -92,7 +92,7 @@ export default function Footer() {
         </div>
 
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#475569]">
-          <p>© {new Date().getFullYear()} ArtifyCraft Atelier. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} ArtifyCraftz Atelier. All rights reserved.</p>
           <p>Precision Laser-Cut Acrylic Signage • Made in India</p>
         </div>
       </div>

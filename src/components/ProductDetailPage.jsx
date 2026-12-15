@@ -464,12 +464,12 @@ export default function ProductDetailPage({
     });
     if (item) {
       setSelectedFinish(item.finishes?.[0] || null);
-      document.title = `${item.title} — ArtifyCraft Atelier`;
+      document.title = `${item.title} — ArtifyCraftz Atelier`;
     } else {
-      document.title = 'Piece Not Found — ArtifyCraft Atelier';
+      document.title = 'Piece Not Found — ArtifyCraftz Atelier';
     }
     return () => {
-      document.title = 'ArtifyCraft — Bespoke Laser-Cut Acrylic Art & Custom Name Signage';
+      document.title = 'ArtifyCraftz — Bespoke Laser-Cut Acrylic Art & Custom Name Signage';
     };
   }, [item]);
 
@@ -530,7 +530,7 @@ export default function ProductDetailPage({
 
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
     [
-      'Hello ArtifyCraft Atelier,',
+      'Hello ArtifyCraftz Atelier,',
       `I would like to inquire/order: ${item.title}`,
       `Category: ${item.category}`,
       selectedFinish ? `Finish: ${selectedFinish}` : null,

@@ -14,7 +14,7 @@ class ErrorBoundary extends React.Component {
   }
 
   componentDidCatch(error, info) {
-    console.error('ArtifyCraft ErrorBoundary caught:', error, info);
+    console.error('ArtifyCraftz ErrorBoundary caught:', error, info);
   }
 
   render() {
@@ -22,7 +22,7 @@ class ErrorBoundary extends React.Component {
       return (
         <div className="min-h-screen bg-[#F7FAF8] text-[#0F1F17] flex items-center justify-center p-6">
           <div className="max-w-md w-full rounded-2xl bg-white border border-[#D1E3D8] p-6 shadow-sm space-y-3 text-center">
-            <h1 className="font-serif text-2xl text-[#14532D]">ArtifyCraft Atelier</h1>
+            <h1 className="font-serif text-2xl text-[#14532D]">ArtifyCraftz Atelier</h1>
             <p className="text-sm text-[#374151]">
               Something went wrong while rendering the page. Please refresh to try again.
             </p>
