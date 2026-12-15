@@ -28,6 +28,26 @@ export default function App() {
 
   const [productSlug, setProductSlug] = useState(() => parseProductSlugFromHash());
   const [isCollectionsPage, setIsCollectionsPage] = useState(() => isCollectionsHash());
+
+  const HASH_CATEGORY_MAP = {
+    'mdf-acrylic-cutouts': 'MDF & Acrylic Cutouts',
+    'clock-accessories': 'Clock Accessories',
+    'acrylic-printing': 'Acrylic Printing',
+    nameplates: 'Nameplates',
+    'desk-logo-stands': 'Desk & Logo Stands',
+  };
+
+  const applyCollectionsHash = (hash = window.location.hash) => {
+    const m = hash.match(/^#\/(?:collections|catalog)(?:\/([^/?#]+))?(?:\?([^#]*))?/);
+    if (!m) return;
+    const catSlug = m[1];
+    if (catSlug && HASH_CATEGORY_MAP[catSlug]) {
+      setActiveCategory(HASH_CATEGORY_MAP[catSlug]);
+    }
+    const qs = new URLSearchParams(m[2] || '');
+    const sub = qs.get('sub');
+    setActiveSubcategory(sub || null);
+  };
   const [activeCategory, setActiveCategory] = useState(GALLERY_CATEGORIES[0]);
   const [activeSubcategory, setActiveSubcategory] = useState(null);
 
@@ -37,22 +57,29 @@ export default function App() {
   // Sync hash changes (#/product/:slug or #/collections <-> main store view)
   useEffect(() => {
     const onHashChange = () => {
-      const nextSlug = parseProductSlugFromHash();
-      const nextCollections = isCollectionsHash();
+      const hash = window.location.hash;
+      const nextSlug = parseProductSlugFromHash(hash);
+      const nextCollections = isCollectionsHash(hash);
       setProductSlug(nextSlug);
       setIsCollectionsPage(nextCollections);
-      if (
-        !nextSlug &&
-        !nextCollections &&
-        window.location.hash &&
-        !window.location.hash.startsWith('#/')
-      ) {
-        const targetId = window.location.hash.slice(1);
+      if (nextCollections) {
+        applyCollectionsHash(hash);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (hash === '#/studio' || hash === '#/craftsmanship') {
+        const targetId = hash.slice(2);
+        setTimeout(() => {
+          document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 100);
+      } else if (!nextSlug && hash && !hash.startsWith('#/')) {
+        const targetId = hash.slice(1);
         setTimeout(() => {
           document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }, 80);
       }
     };
+    if (isCollectionsHash()) {
+      applyCollectionsHash();
+    }
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);

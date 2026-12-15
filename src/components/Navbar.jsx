@@ -93,10 +93,21 @@ export default function Navbar({
     }, 140);
   };
 
+  const CATEGORY_HASH_MAP = {
+    'MDF & Acrylic Cutouts': 'mdf-acrylic-cutouts',
+    'Clock Accessories': 'clock-accessories',
+    'Acrylic Printing': 'acrylic-printing',
+    Nameplates: 'nameplates',
+    'Desk & Logo Stands': 'desk-logo-stands',
+  };
+
   const handleSubcategoryClick = (sub, categoryName) => {
     setOpenDesktopMenu(null);
     setOpenMobileMenu(null);
     setMobileOpen(false);
+    const catSlug = CATEGORY_HASH_MAP[categoryName] || 'all';
+    const subSlug = sub?.slug ? `?sub=${encodeURIComponent(sub.slug)}` : '';
+    window.location.hash = `#/collections/${catSlug}${subSlug}`;
     if (onSelectSubcategory) {
       onSelectSubcategory(sub, categoryName);
     }
@@ -115,7 +126,7 @@ export default function Navbar({
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4 min-h-[84px] sm:min-h-[92px] flex items-center justify-between gap-4">
         {/* Brand Emblem */}
-        <a href="#hero" className="flex items-center gap-3.5 sm:gap-4 group shrink-0">
+        <a href="#/" className="flex items-center gap-3.5 sm:gap-4 group shrink-0">
           <img src={`${import.meta.env.BASE_URL}images/logo/artifycraftz-logo.png`} alt="ArtifyCraftz" className="h-14 w-14 sm:h-16 sm:w-16 rounded-full object-contain shrink-0" />
           <div className="leading-tight">
             <span className="font-serif text-xl sm:text-2xl tracking-wide font-semibold text-[#FAF7F0] group-hover:text-[#E6C770] transition-colors">
@@ -226,7 +237,7 @@ export default function Navbar({
           })}
 
           <a
-            href="#craftsmanship"
+            href="#/craftsmanship"
             className="whitespace-nowrap text-[12.5px] xl:text-[13px] font-medium text-[#FAF7F0]/85 hover:text-[#E6C770] transition-colors relative py-1 group"
           >
             Craftsmanship
@@ -353,7 +364,7 @@ export default function Navbar({
               })}
 
               <a
-                href="#craftsmanship"
+                href="#/craftsmanship"
                 onClick={() => setMobileOpen(false)}
                 className="py-2.5 px-3 rounded-lg text-sm font-medium text-[#FAF7F0] hover:bg-white/10 transition-colors"
               >
