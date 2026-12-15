@@ -1,89 +1,140 @@
 import React from 'react';
-import { Instagram, Mail, MapPin, MessageCircle } from 'lucide-react';
-import { WHATSAPP_NUMBER } from '../data/studioData';
+import { Instagram, Mail, MessageCircle } from 'lucide-react';
 
 export default function Footer() {
+  const whatsappHref = `https://wa.me/919876543210?text=${encodeURIComponent(
+    'Hello ArtifyCraftz Atelier, I would like to discuss a bespoke laser-cut commission.'
+  )}`;
+
   return (
-    <footer className="relative z-10 bg-white/90 backdrop-blur-xl  pt-16 pb-10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid md:grid-cols-12 gap-10 pb-12 border-b border-[#D1E3D8]">
-          {/* Brand Column */}
-          <div className="md:col-span-5 space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-[#F0F6F2] border border-[#14532D]/20 flex items-center justify-center">
-                <span className="font-serif text-lg font-bold text-[#14532D]">A</span>
+    <footer className="relative overflow-hidden bg-gradient-to-b from-[#081710] via-[#0B2016] to-[#050F0A] border-t border-[#D4AF37]/35 text-[#EDE4D3]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(circle at 20% 0%, rgba(212, 175, 55, 0.08), transparent 45%), radial-gradient(circle at 85% 20%, rgba(212, 175, 55, 0.06), transparent 40%)',
+        }}
+      />
+
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+          {/* 1. Brand Story & Dispatch */}
+          <div className="lg:col-span-5 space-y-4">
+            <a href="#/" className="inline-flex items-center gap-3.5 group">
+              <img
+                src={`${import.meta.env.BASE_URL}images/logo/artifycraftz-logo.png`}
+                alt="ArtifyCraftz"
+                className="h-14 w-14 rounded-full object-contain ring-1 ring-[#D4AF37]/40 shrink-0"
+              />
+              <div className="leading-tight">
+                <span className="font-serif text-2xl tracking-wide font-semibold text-[#EDE4D3] group-hover:text-[#E6C25F] transition-colors">
+                  Artify<span className="text-[#E6C25F]">Craftz</span>
+                </span>
+                <p className="text-[10px] uppercase tracking-[0.26em] text-[#D4AF37]/85 mt-0.5">
+                  Bespoke Acrylic &amp; Wood Atelier
+                </p>
               </div>
-              <span className="font-serif text-2xl text-[#0F1F17]">
-                Artify<span className="text-[#14532D]">Craft</span>
-              </span>
-            </div>
-            <p className="text-sm text-[#374151] max-w-sm leading-relaxed">
-              Luxury bespoke laser-cut mirror acrylic art, sacred architectural calligraphy, and
-              custom name signage—precision crafted in India.
+            </a>
+
+            <p className="text-sm text-[#C8BFA8] leading-relaxed max-w-md">
+              Architectural mirror acrylic nameplates, precision laser-cut cutouts, and sacred wall art crafted to 0.05mm optical tolerance.
             </p>
-            <div className="flex items-center gap-2 text-xs text-[#475569]">
-              <MapPin className="w-4 h-4 text-[#14532D]" />
-              <span>Mumbai • New Delhi • Bengaluru Studio Dispatch</span>
-            </div>
+
+            <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#E6C25F]">
+              Mumbai • New Delhi • Bengaluru Studio Dispatch
+            </p>
           </div>
 
-          {/* Navigation Links */}
-          <div className="md:col-span-3 space-y-3">
-            <h4 className="text-xs font-semibold uppercase tracking-[0.22em] text-[#14532D]">
-              Atelier
+          {/* 2. Collections */}
+          <div className="lg:col-span-2 space-y-3.5">
+            <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D4AF37]">
+              Collections
             </h4>
-            <ul className="space-y-2.5 text-sm text-[#374151]">
+            <ul className="space-y-2.5 text-sm">
               <li>
-                <a href="#name-studio" className="hover:text-[#14532D] transition-colors">
-                  Name Studio Customizer
+                <a href="#/collections/mdf-acrylic-cutouts" className="text-[#EDE4D3]/85 hover:text-[#E6C25F] transition-colors">
+                  MDF &amp; Acrylic Cutouts
                 </a>
               </li>
               <li>
-                <a href="#gallery" className="hover:text-[#14532D] transition-colors">
-                  3D Wall Art Gallery
+                <a href="#/collections/clock-accessories" className="text-[#EDE4D3]/85 hover:text-[#E6C25F] transition-colors">
+                  Clock Accessories
                 </a>
               </li>
               <li>
-                <a href="#craftsmanship" className="hover:text-[#14532D] transition-colors">
-                  Materials &amp; Laser Precision
+                <a href="#/collections/acrylic-printing" className="text-[#EDE4D3]/85 hover:text-[#E6C25F] transition-colors">
+                  Acrylic Printing
+                </a>
+              </li>
+              <li>
+                <a href="#/collections/nameplates" className="text-[#EDE4D3]/85 hover:text-[#E6C25F] transition-colors">
+                  Nameplates
+                </a>
+              </li>
+              <li>
+                <a href="#/collections/desk-logo-stands" className="text-[#EDE4D3]/85 hover:text-[#E6C25F] transition-colors">
+                  Desk &amp; Logo Stands
                 </a>
               </li>
             </ul>
           </div>
 
-          {/* Concierge & Socials */}
-          <div className="md:col-span-4 space-y-4">
-            <h4 className="text-xs font-semibold uppercase tracking-[0.22em] text-[#14532D]">
+          {/* 3. Atelier */}
+          <div className="lg:col-span-2 space-y-3.5">
+            <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D4AF37]">
+              Atelier
+            </h4>
+            <ul className="space-y-2.5 text-sm">
+              <li>
+                <a href="#/studio" className="text-[#EDE4D3]/85 hover:text-[#E6C25F] transition-colors">
+                  Name Studio Customizer
+                </a>
+              </li>
+              <li>
+                <a href="#/collections" className="text-[#EDE4D3]/85 hover:text-[#E6C25F] transition-colors">
+                  3D Wall Art Gallery
+                </a>
+              </li>
+              <li>
+                <a href="#/craftsmanship" className="text-[#EDE4D3]/85 hover:text-[#E6C25F] transition-colors">
+                  Craftsmanship &amp; Laser Precision
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* 4. Atelier Concierge */}
+          <div className="lg:col-span-3 space-y-3.5">
+            <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D4AF37]">
               Atelier Concierge
             </h4>
-            <p className="text-sm text-[#374151] leading-relaxed">
-              Need sizing guidance, custom script previews, or finish advice? Reach our craftspeople
-              directly on WhatsApp or email.
+            <p className="text-sm text-[#C8BFA8] leading-relaxed">
+              Need custom dimensions, bulk architectural signage, or finish samples? Connect with our studio team directly.
             </p>
-
-            <div className="flex items-center gap-3 pt-2">
+            <div className="flex items-center gap-3 pt-1">
               <a
                 href="https://instagram.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="w-9 h-9 rounded-full bg-[#F7FAF8] hover:bg-[#F0F6F2] border border-[#D1E3D8] flex items-center justify-center text-[#475569] hover:text-[#14532D] hover:border-[#14532D]/40 transition-colors"
+                aria-label="ArtifyCraftz Instagram"
+                className="w-10 h-10 rounded-full bg-[#0F2A1D] border border-[#D4AF37]/40 text-[#E6C25F] hover:bg-[#D4AF37] hover:text-[#081710] flex items-center justify-center transition-all"
               >
                 <Instagram className="w-4 h-4" />
               </a>
               <a
-                href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="WhatsApp"
-                className="w-9 h-9 rounded-full bg-[#F7FAF8] hover:bg-[#F0F6F2] border border-[#D1E3D8] flex items-center justify-center text-[#475569] hover:text-[#15803D] hover:border-[#22C55E]/50 transition-colors"
+                aria-label="ArtifyCraftz WhatsApp"
+                className="w-10 h-10 rounded-full bg-[#0F2A1D] border border-[#D4AF37]/40 text-[#E6C25F] hover:bg-[#D4AF37] hover:text-[#081710] flex items-center justify-center transition-all"
               >
                 <MessageCircle className="w-4 h-4" />
               </a>
               <a
-                href="mailto:atelier@artifycraft.in"
-                aria-label="Email"
-                className="w-9 h-9 rounded-full bg-[#F7FAF8] hover:bg-[#F0F6F2] border border-[#D1E3D8] flex items-center justify-center text-[#475569] hover:text-[#14532D] hover:border-[#14532D]/40 transition-colors"
+                href="mailto:hello@artifycraftz.com"
+                aria-label="Email ArtifyCraftz"
+                className="w-10 h-10 rounded-full bg-[#0F2A1D] border border-[#D4AF37]/40 text-[#E6C25F] hover:bg-[#D4AF37] hover:text-[#081710] flex items-center justify-center transition-all"
               >
                 <Mail className="w-4 h-4" />
               </a>
@@ -91,9 +142,10 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#475569]">
-          <p>© {new Date().getFullYear()} ArtifyCraftz Atelier. All rights reserved.</p>
-          <p>Precision Laser-Cut Acrylic Signage • Made in India</p>
+        {/* Bottom Legal Bar */}
+        <div className="mt-12 pt-6 border-t border-[#D4AF37]/20 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#A89F8C]">
+          <p>© 2026 ArtifyCraftz Atelier. All rights reserved.</p>
+          <p>Precision Laser-Cut Acrylic &amp; Wood Signage • Made in India</p>
         </div>
       </div>
     </footer>

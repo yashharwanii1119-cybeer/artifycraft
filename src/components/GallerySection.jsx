@@ -597,7 +597,13 @@ function TiltGalleryCard({ item, onCustomizeInStudio, onAddGalleryItem }) {
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
-      onClick={() => { window.location.hash = `#/product/${item.id}`; }}
+      onClick={() => {
+        if (item.category === 'Desk & Logo Stands' && onUnderProcess) {
+          onUnderProcess(item);
+          return;
+        }
+        window.location.hash = `#/product/${item.id}`;
+      }}
       className="group relative rounded-3xl bg-white/80 backdrop-blur-md border border-[#D1E3D8] hover:border-[#14532D]/40 p-5 sm:p-6 flex flex-col cursor-pointer transition-colors duration-300 shadow-[0_12px_32px_rgba(15,31,23,0.06)]"
     >
       {/* Artwork Stage — Minimal Closed Header Visual */}
@@ -852,6 +858,36 @@ export default function GallerySection({
           </div>
         )}
       </div>
+      {underProcessItem && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setUnderProcessItem(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/35 backdrop-blur-[2px] p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-md rounded-3xl bg-[#0B1E14]/65 text-[#F5F1E8] border border-[#D4AF37]/40 p-6 sm:p-8 text-center shadow-2xl backdrop-blur-md"
+          >
+            <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#E6C25F] mb-2">
+              Under Process
+            </p>
+            <h3 className="font-serif text-xl sm:text-2xl text-[#FAF5E4] mb-2">
+              {underProcessItem.title}
+            </h3>
+            <p className="text-sm text-[#F5F1E8]/85 leading-relaxed mb-6">
+              Desk &amp; Logo Stands are currently being prepared in the ArtifyCraftz studio.
+            </p>
+            <button
+              type="button"
+              onClick={() => setUnderProcessItem(null)}
+              className="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-gradient-to-r from-[#E8C86B] via-[#CFA239] to-[#B08423] text-[#0B1712] text-xs sm:text-sm font-semibold shadow-md hover:brightness-105 transition"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
