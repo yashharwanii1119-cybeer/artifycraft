@@ -687,7 +687,7 @@ export default function GallerySection({
   return (
     <section
       id="gallery"
-      className={`relative ${isFullCatalog ? "pt-28 sm:pt-32 pb-20 sm:pb-28" : "py-20 sm:py-28"}  bg-white/20 backdrop-blur-[2px]`}
+      className={`relative ${isFullCatalog ? "pt-28 sm:pt-32 pb-20 sm:pb-28" : "py-20 sm:py-28"} bg-white/[0.03]`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
