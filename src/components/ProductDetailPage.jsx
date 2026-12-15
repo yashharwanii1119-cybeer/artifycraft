@@ -87,6 +87,7 @@ export default function ProductDetailPage({
   const isGaneshaRoofSquare = item?.id === 'np-ritwikas-08';
   const isRadhaKrishnaHorizontal = item?.id === 'np-ritwikas-09';
   const isMarbleChevron = item?.id === 'np-ritwikas-10';
+  const isCustomAcrylicNameCutout = /custom\s*acrylic\s*name\s*cutout/i.test(item?.title || item?.name || '');
   const WA_PLATE_CONFIGS = {
     'np-ritwikas-11': {
       layoutName: 'Black & Rose-Gold Copper Plaque Layout',
@@ -2664,15 +2665,17 @@ export default function ProductDetailPage({
                 Add Piece to Atelier Bag — ₹{formattedTotal}
               </button>
 
-              <div className="grid sm:grid-cols-2 gap-3">
-                <button
-                  type="button"
-                  onClick={() => onCustomizeInStudio(item.preset)}
-                  className="inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#F7FAF8] hover:bg-[#F0F6F2] border border-[#D1E3D8] hover:border-[#14532D]/40 text-[#0F1F17] text-xs sm:text-sm font-medium transition-all"
-                >
-                  <Sliders className="w-4 h-4 text-[#14532D]" />
-                  Customize in Name Studio
-                </button>
+              <div className={`grid gap-3 ${isCustomAcrylicNameCutout ? 'sm:grid-cols-2' : ''}`}>
+                {isCustomAcrylicNameCutout && (
+                  <button
+                    type="button"
+                    onClick={() => onCustomizeInStudio(item.preset)}
+                    className="inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#F7FAF8] hover:bg-[#F0F6F2] border border-[#D1E3D8] hover:border-[#14532D]/40 text-[#0F1F17] text-xs sm:text-sm font-medium transition-all"
+                  >
+                    <Sliders className="w-4 h-4 text-[#14532D]" />
+                    Customize in Name Studio
+                  </button>
+                )}
 
                 <a
                   href={whatsappUrl}
