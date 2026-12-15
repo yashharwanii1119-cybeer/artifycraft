@@ -551,7 +551,7 @@ export default function ProductDetailPage({
         {/* Breadcrumb Navigation */}
         <nav
           aria-label="Breadcrumb"
-          className="flex flex-wrap items-center gap-2 text-xs text-[#475569] mb-8"
+          className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#D4AF37]/30 bg-[#0B1E14]/80 px-4 py-2 backdrop-blur-md shadow-sm mb-8"
         >
           <a
             href={getHomeHref('#gallery')}
@@ -561,12 +561,12 @@ export default function ProductDetailPage({
                 onNavigateCatalog(item.category, null);
               }
             }}
-            className="inline-flex items-center gap-1.5 text-[#374151] hover:text-[#14532D] transition-colors"
+            className="inline-flex items-center gap-1.5 text-[#F4EFE6]/90 hover:text-[#E5C158] transition-colors font-medium text-xs sm:text-sm tracking-wide"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             Catalog
           </a>
-          <ChevronRight className="w-3.5 h-3.5 text-[#94A3B8]" />
+          <ChevronRight className="w-3.5 h-3.5 text-[#D4AF37]/75" />
           <a
             href={getHomeHref('#gallery')}
             onClick={(e) => {
@@ -575,12 +575,12 @@ export default function ProductDetailPage({
                 onNavigateCatalog(item.category, item.subcategory || null);
               }
             }}
-            className="hover:text-[#0F1F17] transition-colors"
+            className="text-[#F4EFE6]/90 hover:text-[#E5C158] transition-colors font-medium text-xs sm:text-sm tracking-wide"
           >
             {item.category}
           </a>
-          <ChevronRight className="w-3.5 h-3.5 text-[#94A3B8]" />
-          <span className="text-[#14532D] font-semibold truncate max-w-[240px] sm:max-w-md">
+          <ChevronRight className="w-3.5 h-3.5 text-[#D4AF37]/75" />
+          <span className="text-[#E6C25F] font-semibold text-xs sm:text-sm tracking-wide truncate max-w-[240px] sm:max-w-md">
             {item.title}
           </span>
         </nav>
