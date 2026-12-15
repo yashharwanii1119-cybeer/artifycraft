@@ -588,7 +588,7 @@ export default function ProductDetailPage({
         {/* Main 2-Column Product Detail Frame */}
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Left Visual Showcase */}
-          <div className="lg:col-span-6 lg:sticky lg:top-24 lg:self-start">
+          <div className="lg:col-span-6 lg:sticky lg:top-28 lg:self-start">
             <div className="relative min-h-[22rem] sm:h-[460px] rounded-3xl bg-white/95 border border-[#D1E3D8] p-5 sm:p-8 flex flex-col justify-between overflow-hidden shadow-[0_20px_50px_rgba(15,31,23,0.07)]">
               <div
                 aria-hidden="true"
