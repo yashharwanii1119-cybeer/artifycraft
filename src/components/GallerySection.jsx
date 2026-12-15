@@ -598,14 +598,14 @@ function TiltGalleryCard({ item, onCustomizeInStudio, onAddGalleryItem }) {
       onMouseLeave={handleMouseLeave}
       style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
       onClick={() => { window.location.hash = `#/product/${item.id}`; }}
-      className="group relative rounded-3xl bg-white/20 hover:bg-white/28 backdrop-blur-md border border-white/25 hover:border-[#D4AF37]/50 p-5 sm:p-6 flex flex-col cursor-pointer transition-colors duration-300 shadow-[0_12px_32px_rgba(15,31,23,0.06)]"
+      className="group relative rounded-3xl bg-white/80 backdrop-blur-md border border-[#D1E3D8] hover:border-[#14532D]/40 p-5 sm:p-6 flex flex-col cursor-pointer transition-colors duration-300 shadow-[0_12px_32px_rgba(15,31,23,0.06)]"
     >
       {/* Artwork Stage — Minimal Closed Header Visual */}
       <button
         type="button"
         aria-label={`Toggle details for ${item.title}`}
         style={{ transform: 'translateZ(20px)' }}
-        className="relative w-full aspect-[4/3] rounded-2xl bg-white/25 border border-white/25 overflow-hidden flex items-center justify-center p-4 mb-4 text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#14532D]/30"
+        className="relative w-full aspect-[4/3] rounded-2xl bg-[#F7FAF8] border border-[#D1E3D8] overflow-hidden flex items-center justify-center p-4 mb-4 text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#14532D]/30"
       >
         <div
           aria-hidden="true"
@@ -631,20 +631,20 @@ function TiltGalleryCard({ item, onCustomizeInStudio, onAddGalleryItem }) {
 
       {/* Compact Closed Card Title & Price Row */}
       <div className="flex items-start justify-between gap-3">
-        <h3 className="font-serif text-lg sm:text-xl text-[#F5F1E8] group-hover:text-[#E6C25F] transition-colors leading-snug drop-shadow-[0_1px_2px_rgba(0,0,0,0.65)]">
+        <h3 className="font-serif text-lg sm:text-xl text-[#0F1F17] group-hover:text-[#14532D] transition-colors leading-snug">
           {item.title}
         </h3>
         {item.compareAtPrice ? (
           <div className="text-right shrink-0">
-            <span className="font-serif text-lg font-semibold text-[#E6C25F] block leading-tight drop-shadow-[0_1px_2px_rgba(0,0,0,0.65)]">
+            <span className="font-serif text-lg font-semibold text-[#14532D] block leading-tight">
               {formatGalleryPrice(item)}
             </span>
-            <span className="text-xs text-[#F5F1E8]/65 line-through block">
+            <span className="text-xs text-[#475569] line-through block">
               ₹{item.compareAtPrice.toFixed(2)}
             </span>
           </div>
         ) : (
-          <span className="font-serif text-lg font-semibold text-[#E6C25F] shrink-0 drop-shadow-[0_1px_2px_rgba(0,0,0,0.65)]">
+          <span className="font-serif text-lg font-semibold text-[#14532D] shrink-0">
             {formatGalleryPrice(item)}
           </span>
         )}
