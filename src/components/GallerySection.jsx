@@ -598,7 +598,10 @@ function TiltGalleryCard({ item, onCustomizeInStudio, onAddGalleryItem }) {
       onMouseLeave={handleMouseLeave}
       style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
       onClick={() => {
-        if (item.category === 'Desk & Logo Stands' && onUnderProcess) {
+        if (
+          (item.category === 'Desk & Logo Stands' || item.subcategory === 'wooden-nameplate') &&
+          onUnderProcess
+        ) {
           onUnderProcess(item);
           return;
         }
@@ -669,6 +672,23 @@ export default function GallerySection({
   limit = null,
   isFullCatalog = false,
 }) {
+  const [underProcessItem, setUnderProcessItem] = React.useState(null);
+
+  React.useEffect(() => {
+    if (!underProcessItem) return;
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+    const onKey = (e) => {
+      if (e.key === 'Escape') setUnderProcessItem(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [underProcessItem]);
+
   const safeCategory = GALLERY_CATEGORIES.includes(activeCategory)
     ? activeCategory
     : GALLERY_CATEGORIES[0];
@@ -863,11 +883,11 @@ export default function GallerySection({
           role="dialog"
           aria-modal="true"
           onClick={() => setUnderProcessItem(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/35 backdrop-blur-[2px] p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-transparent p-4"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-3xl bg-[#0B1E14]/65 text-[#F5F1E8] border border-[#D4AF37]/40 p-6 sm:p-8 text-center shadow-2xl backdrop-blur-md"
+            className="pointer-events-auto w-full max-w-md rounded-2xl bg-[#0B2016]/95 border border-[#D4AF37]/50 text-[#F5F1E8] shadow-2xl px-7 py-6 text-center"
           >
             <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#E6C25F] mb-2">
               Under Process
@@ -876,7 +896,7 @@ export default function GallerySection({
               {underProcessItem.title}
             </h3>
             <p className="text-sm text-[#F5F1E8]/85 leading-relaxed mb-6">
-              Desk &amp; Logo Stands are currently being prepared in the ArtifyCraftz studio.
+              This collection is currently being prepared in the ArtifyCraftz studio.
             </p>
             <button
               type="button"
