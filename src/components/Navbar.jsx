@@ -190,7 +190,7 @@ export default function Navbar({
                           background:
                             'linear-gradient(135deg, rgba(20, 42, 30, 0.96), rgba(46, 56, 32, 0.95))',
                         }}
-                        className="backdrop-blur-xl rounded-2xl shadow-[0_22px_50px_rgba(10,20,14,0.45)] border border-[#D4AF37]/35 py-2 overflow-hidden"
+                        className=" rounded-2xl shadow-[0_22px_50px_rgba(10,20,14,0.45)] border border-[#EAE6DF] py-2 overflow-hidden"
                       >
                         <div className="px-4 py-1.5 mb-1 border-b border-[#D4AF37]/25 flex items-center justify-between">
                           <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#1F3A2E]">
@@ -211,7 +211,7 @@ export default function Navbar({
                               className={`w-full text-left px-4 py-2.5 text-[13.5px] font-medium flex items-center justify-between transition-colors duration-150 ${
                                 isActive
                                   ? 'bg-[#D4AF37] text-[#142A1E] font-semibold'
-                                  : 'text-[#1E1E1E] hover:bg-white/10 hover:text-[#1F3A2E]'
+                                  : 'text-[#1E1E1E] hover:bg-[#F8F7F4] hover:text-[#1F3A2E]'
                               }`}
                             >
                               <span>{sub.label}</span>
@@ -254,7 +254,7 @@ export default function Navbar({
             type="button"
             onClick={onOpenCart}
             aria-label="Open Atelier Cart"
-            className="relative inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-[#D4AF37]/35 hover:border-[#E6C770] text-[#1E1E1E] text-sm font-medium transition-all"
+            className="relative inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-[#EAE6DF] hover:border-[#E6C770] text-[#1E1E1E] text-sm font-medium transition-all"
           >
             <ShoppingBag className="w-4 h-4 text-[#1F3A2E]" />
             <span className="hidden sm:inline">Atelier Bag</span>
@@ -266,7 +266,7 @@ export default function Navbar({
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="lg:hidden p-2 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] border border-[#D4AF37]/35 text-[#1E1E1E]"
+            className="lg:hidden p-2 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] border border-[#EAE6DF] text-[#1E1E1E]"
             aria-label="Toggle Menu"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -285,13 +285,13 @@ export default function Navbar({
               background:
                 'linear-gradient(135deg, rgba(20, 42, 30, 0.96), rgba(46, 56, 32, 0.95))',
             }}
-            className="lg:hidden backdrop-blur-xl border-b border-[#D4AF37]/35 overflow-hidden"
+            className="lg:hidden  border-b border-[#EAE6DF] overflow-hidden"
           >
             <div className="px-4 py-4 flex flex-col gap-2 max-h-[calc(100vh-4.5rem)] overflow-y-auto">
               <a
                 href="#name-studio"
                 onClick={() => setMobileOpen(false)}
-                className="py-2.5 px-3 rounded-lg text-sm font-medium text-[#1E1E1E] hover:bg-white/10 transition-colors"
+                className="py-2.5 px-3 rounded-lg text-sm font-medium text-[#1E1E1E] hover:bg-[#F8F7F4] transition-colors"
               >
                 Studio
               </a>
@@ -306,7 +306,7 @@ export default function Navbar({
                       onClick={() =>
                         setOpenMobileMenu((prev) => (prev === menu.key ? null : menu.key))
                       }
-                      className="w-full py-2.5 px-3 rounded-lg text-sm font-medium text-[#1E1E1E] hover:bg-white/10 transition-colors flex items-center justify-between"
+                      className="w-full py-2.5 px-3 rounded-lg text-sm font-medium text-[#1E1E1E] hover:bg-[#F8F7F4] transition-colors flex items-center justify-between"
                     >
                       <span>{menu.label}</span>
                       <ChevronDown
@@ -326,7 +326,7 @@ export default function Navbar({
                         >
                           <div
                             data-mobile-panel={menu.key}
-                            className="bg-[#142A1E]/90 rounded-xl shadow-sm border border-[#D4AF37]/30 py-1.5"
+                            className="bg-white rounded-xl shadow-sm border border-[#EAE6DF] py-1.5"
                           >
                             {menu.items.map((sub) => {
                               const isActive =
@@ -340,7 +340,7 @@ export default function Navbar({
                                   className={`w-full text-left px-4 py-2.5 text-sm font-medium flex items-center justify-between transition-colors ${
                                     isActive
                                       ? 'bg-[#D4AF37] text-[#142A1E] font-semibold'
-                                      : 'text-[#1E1E1E] hover:bg-white/10 hover:text-[#1F3A2E]'
+                                      : 'text-[#1E1E1E] hover:bg-[#F8F7F4] hover:text-[#1F3A2E]'
                                   }`}
                                 >
                                   <span>{sub.label}</span>
@@ -361,7 +361,7 @@ export default function Navbar({
               <a
                 href="#/craftsmanship"
                 onClick={() => setMobileOpen(false)}
-                className="py-2.5 px-3 rounded-lg text-sm font-medium text-[#1E1E1E] hover:bg-white/10 transition-colors"
+                className="py-2.5 px-3 rounded-lg text-sm font-medium text-[#1E1E1E] hover:bg-[#F8F7F4] transition-colors"
               >
                 Craftsmanship
               </a>
