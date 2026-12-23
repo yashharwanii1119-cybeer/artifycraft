@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
-import ScrollBackground3D from './components/ScrollBackground3D';
 import NameStudio from './components/NameStudio';
 import GallerySection from './components/GallerySection';
 import ProductDetailPage from './components/ProductDetailPage';
@@ -236,8 +235,7 @@ export default function App() {
   const totalCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
-    <div className="relative min-h-screen bg-[#F7FAF8]/20 text-[#0F1F17] selection:bg-[#14532D]/15">
-      <ScrollBackground3D />
+    <div className="relative min-h-screen bg-white text-[#1E1E1E] selection:bg-[#1F3A2E]/15">
 
       <Navbar
         cartCount={totalCount}

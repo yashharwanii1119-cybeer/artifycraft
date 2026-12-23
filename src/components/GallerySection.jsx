@@ -607,14 +607,14 @@ function TiltGalleryCard({ item, onCustomizeInStudio, onAddGalleryItem }) {
         }
         window.location.hash = `#/product/${item.id}`;
       }}
-      className="group relative rounded-3xl bg-white/80 backdrop-blur-md border border-[#D1E3D8] hover:border-[#14532D]/40 p-5 sm:p-6 flex flex-col cursor-pointer transition-colors duration-300 shadow-[0_12px_32px_rgba(15,31,23,0.06)]"
+      className="group relative rounded-3xl bg-white border border-[#EAE6DF] hover:border-[#B59449]/60 p-5 sm:p-6 flex flex-col cursor-pointer transition-colors duration-300 shadow-sm hover:shadow-md"
     >
       {/* Artwork Stage — Minimal Closed Header Visual */}
       <button
         type="button"
         aria-label={`Toggle details for ${item.title}`}
         style={{ transform: 'translateZ(20px)' }}
-        className="relative w-full aspect-[4/3] rounded-2xl bg-[#F7FAF8] border border-[#D1E3D8] overflow-hidden flex items-center justify-center p-4 mb-4 text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#14532D]/30"
+        className="relative w-full aspect-[4/3] rounded-2xl bg-[#F8F7F4] border border-[#EAE6DF] overflow-hidden flex items-center justify-center p-4 mb-4 text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#14532D]/30"
       >
         <div
           aria-hidden="true"
@@ -713,20 +713,20 @@ export default function GallerySection({
   return (
     <section
       id="gallery"
-      className={`relative ${isFullCatalog ? "pt-28 sm:pt-32 pb-20 sm:pb-28" : "py-20 sm:py-28"} bg-white/[0.03]`}
+      className={`relative ${isFullCatalog ? "pt-28 sm:pt-32 pb-20 sm:pb-28" : "py-20 sm:py-28"} bg-white`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#E8C86B] drop-shadow-[0_1px_2px_rgba(0,0,0,0.75)] mb-3">
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#B59449] mb-3">
               3D CURATED COLLECTIONS
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#FAF5E4] drop-shadow-[0_2px_6px_rgba(0,0,0,0.65)] tracking-tight">
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#1E1E1E] tracking-tight">
               Architectural Wall Art &amp; Signage
             </h2>
           </div>
-          <p className="text-sm sm:text-base text-[#EAD8A4] drop-shadow-[0_1px_3px_rgba(0,0,0,0.75)] max-w-md">
+          <p className="text-sm sm:text-base text-[#66635E] max-w-md">
             Hover to inspect the 3D relief angle, or load any silhouette straight into Name Studio
             to personalize the typography and mirror finish.
           </p>

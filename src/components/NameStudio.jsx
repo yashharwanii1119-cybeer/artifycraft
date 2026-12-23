@@ -16,7 +16,6 @@ import {
   STUDIO_WIDTHS,
 } from '../data/studioData';
 import { buildWhatsAppOrderUrl, downloadSpecPreviewPng } from '../utils/specExporter';
-import NameStudio3DCanvas from './NameStudio3DCanvas';
 
 export default function NameStudio({
   config,
@@ -173,15 +172,23 @@ export default function NameStudio({
                   </span>
                 </div>
 
-                {/* Centerpiece Real-Time 3D WebGL Extruded Acrylic Stage */}
-                <div className="relative z-10 flex flex-col items-center justify-center pb-6 sm:pb-7">
-                  <NameStudio3DCanvas
-                    text={displayText}
-                    font={activeFont}
-                    finish={activeFinish}
-                    widthInches={activeWidth.inches}
-                    isLightBackdrop={activeBackdrop.isLight}
-                  />
+                {/* Centerpiece Real-Time 2D Acrylic Live Preview */}
+                <div className="relative z-10 flex flex-col items-center justify-center py-8 sm:py-12 min-h-[220px] sm:min-h-[260px]">
+                  <div
+                    className="px-6 text-center select-none transition-all duration-300"
+                    style={{
+                      fontFamily: activeFont.family,
+                      fontWeight: activeFont.fontWeight || 600,
+                      fontSize: `clamp(2.25rem, ${Math.min(7, 2.5 + activeWidth.inches * 0.25)}vw, 4.75rem)`,
+                      lineHeight: 1.15,
+                      color: activeFinish.hex || '#B59449',
+                      textShadow: activeBackdrop.isLight
+                        ? '0 4px 12px rgba(0, 0, 0, 0.14)'
+                        : '0 4px 14px rgba(0, 0, 0, 0.45)',
+                    }}
+                  >
+                    {displayText}
+                  </div>
 
                   {/* Dynamic Dimension Caliper Line */}
                   <div

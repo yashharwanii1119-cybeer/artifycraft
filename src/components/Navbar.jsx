@@ -115,24 +115,19 @@ export default function Navbar({
 
   return (
     <header
-      style={{
-        background: 'linear-gradient(135deg, rgba(20, 42, 30, 0.88), rgba(46, 56, 32, 0.86))',
-      }}
-      className={`fixed top-0 inset-x-0 z-50 backdrop-blur-[14px] border-b border-[#D4AF37]/40 transition-all duration-500 ${
-        scrolled
-          ? 'shadow-[0_14px_40px_rgba(10,20,14,0.45)]'
-          : 'shadow-[0_8px_28px_rgba(10,20,14,0.28)]'
+      className={`fixed top-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#EAE6DF] transition-all duration-300 ${
+        scrolled ? 'shadow-sm' : ''
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4 min-h-[84px] sm:min-h-[92px] flex items-center justify-between gap-4">
         {/* Brand Emblem */}
         <a href="#/" className="flex items-center gap-3.5 sm:gap-4 group shrink-0">
-          <img src={`${import.meta.env.BASE_URL}images/logo/artifycraftz-logo.png`} alt="ArtifyCraftz" className="h-14 w-14 sm:h-16 sm:w-16 rounded-full object-contain shrink-0" />
+          <img src={`${import.meta.env.BASE_URL}images/logo/artifycraftz-logo.png`} alt="ArtifyCraftz" className="h-14 w-14 sm:h-16 sm:w-16 rounded-full object-contain shrink-0 ring-1 ring-[#EAE6DF]" />
           <div className="leading-tight">
-            <span className="font-serif text-xl sm:text-2xl tracking-wide font-semibold text-[#FAF7F0] group-hover:text-[#E6C770] transition-colors">
-              Artify<span className="text-[#E6C770]">Craftz</span>
+            <span className="font-serif text-xl sm:text-2xl tracking-wide font-semibold text-[#1E1E1E] group-hover:text-[#1F3A2E] transition-colors">
+              Artify<span className="text-[#B59449]">Craftz</span>
             </span>
-            <p className="text-[10px] uppercase tracking-[0.26em] text-[#D6DDD9] hidden sm:block">
+            <p className="text-[10px] uppercase tracking-[0.26em] text-[#66635E] hidden sm:block">
               Bespoke Acrylic Atelier
             </p>
           </div>
@@ -142,7 +137,7 @@ export default function Navbar({
         <nav ref={navContainerRef} className="hidden lg:flex items-center gap-2.5 xl:gap-3.5 2xl:gap-5">
           <a
             href="#name-studio"
-            className="whitespace-nowrap text-[12.5px] xl:text-[13px] font-medium text-[#FAF7F0]/85 hover:text-[#E6C770] transition-colors relative py-1 group"
+            className="whitespace-nowrap text-[12.5px] xl:text-[13px] font-medium text-[#1E1E1E]/85 hover:text-[#1F3A2E] transition-colors relative py-1 group"
           >
             Studio
             <span className="absolute bottom-0 left-0 w-0 h-[1.5px] bg-gradient-to-r from-[#D4AF37] to-[#E6C770] transition-all duration-300 group-hover:w-full" />
@@ -163,7 +158,7 @@ export default function Navbar({
                   aria-haspopup="menu"
                   onClick={() => setOpenDesktopMenu((prev) => (prev === menu.key ? null : menu.key))}
                   className={`whitespace-nowrap inline-flex items-center gap-1 text-[12.5px] xl:text-[13px] font-medium transition-colors relative py-1 group ${
-                    isOpen ? 'text-[#E6C770]' : 'text-[#FAF7F0]/85 hover:text-[#E6C770]'
+                    isOpen ? 'text-[#1F3A2E]' : 'text-[#1E1E1E]/85 hover:text-[#1F3A2E]'
                   }`}
                 >
                   <span>{menu.label}</span>
@@ -198,7 +193,7 @@ export default function Navbar({
                         className="backdrop-blur-xl rounded-2xl shadow-[0_22px_50px_rgba(10,20,14,0.45)] border border-[#D4AF37]/35 py-2 overflow-hidden"
                       >
                         <div className="px-4 py-1.5 mb-1 border-b border-[#D4AF37]/25 flex items-center justify-between">
-                          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#E6C770]">
+                          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#1F3A2E]">
                             {menu.panelTitle}
                           </span>
                           <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
@@ -216,7 +211,7 @@ export default function Navbar({
                               className={`w-full text-left px-4 py-2.5 text-[13.5px] font-medium flex items-center justify-between transition-colors duration-150 ${
                                 isActive
                                   ? 'bg-[#D4AF37] text-[#142A1E] font-semibold'
-                                  : 'text-[#FAF7F0] hover:bg-white/10 hover:text-[#E6C770]'
+                                  : 'text-[#1E1E1E] hover:bg-white/10 hover:text-[#1F3A2E]'
                               }`}
                             >
                               <span>{sub.label}</span>
@@ -238,7 +233,7 @@ export default function Navbar({
 
           <a
             href="#/craftsmanship"
-            className="whitespace-nowrap text-[12.5px] xl:text-[13px] font-medium text-[#FAF7F0]/85 hover:text-[#E6C770] transition-colors relative py-1 group"
+            className="whitespace-nowrap text-[12.5px] xl:text-[13px] font-medium text-[#1E1E1E]/85 hover:text-[#1F3A2E] transition-colors relative py-1 group"
           >
             Craftsmanship
             <span className="absolute bottom-0 left-0 w-0 h-[1.5px] bg-gradient-to-r from-[#D4AF37] to-[#E6C770] transition-all duration-300 group-hover:w-full" />
@@ -259,9 +254,9 @@ export default function Navbar({
             type="button"
             onClick={onOpenCart}
             aria-label="Open Atelier Cart"
-            className="relative inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-[#D4AF37]/35 hover:border-[#E6C770] text-[#FAF7F0] text-sm font-medium transition-all"
+            className="relative inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-[#D4AF37]/35 hover:border-[#E6C770] text-[#1E1E1E] text-sm font-medium transition-all"
           >
-            <ShoppingBag className="w-4 h-4 text-[#E6C770]" />
+            <ShoppingBag className="w-4 h-4 text-[#1F3A2E]" />
             <span className="hidden sm:inline">Atelier Bag</span>
             <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-[11px] font-bold bg-[#D4AF37] text-[#142A1E]">
               {cartCount}
@@ -271,7 +266,7 @@ export default function Navbar({
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="lg:hidden p-2 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] border border-[#D4AF37]/35 text-[#FAF7F0]"
+            className="lg:hidden p-2 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] border border-[#D4AF37]/35 text-[#1E1E1E]"
             aria-label="Toggle Menu"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -296,7 +291,7 @@ export default function Navbar({
               <a
                 href="#name-studio"
                 onClick={() => setMobileOpen(false)}
-                className="py-2.5 px-3 rounded-lg text-sm font-medium text-[#FAF7F0] hover:bg-white/10 transition-colors"
+                className="py-2.5 px-3 rounded-lg text-sm font-medium text-[#1E1E1E] hover:bg-white/10 transition-colors"
               >
                 Studio
               </a>
@@ -311,7 +306,7 @@ export default function Navbar({
                       onClick={() =>
                         setOpenMobileMenu((prev) => (prev === menu.key ? null : menu.key))
                       }
-                      className="w-full py-2.5 px-3 rounded-lg text-sm font-medium text-[#FAF7F0] hover:bg-white/10 transition-colors flex items-center justify-between"
+                      className="w-full py-2.5 px-3 rounded-lg text-sm font-medium text-[#1E1E1E] hover:bg-white/10 transition-colors flex items-center justify-between"
                     >
                       <span>{menu.label}</span>
                       <ChevronDown
@@ -345,7 +340,7 @@ export default function Navbar({
                                   className={`w-full text-left px-4 py-2.5 text-sm font-medium flex items-center justify-between transition-colors ${
                                     isActive
                                       ? 'bg-[#D4AF37] text-[#142A1E] font-semibold'
-                                      : 'text-[#FAF7F0] hover:bg-white/10 hover:text-[#E6C770]'
+                                      : 'text-[#1E1E1E] hover:bg-white/10 hover:text-[#1F3A2E]'
                                   }`}
                                 >
                                   <span>{sub.label}</span>
@@ -366,7 +361,7 @@ export default function Navbar({
               <a
                 href="#/craftsmanship"
                 onClick={() => setMobileOpen(false)}
-                className="py-2.5 px-3 rounded-lg text-sm font-medium text-[#FAF7F0] hover:bg-white/10 transition-colors"
+                className="py-2.5 px-3 rounded-lg text-sm font-medium text-[#1E1E1E] hover:bg-white/10 transition-colors"
               >
                 Craftsmanship
               </a>
