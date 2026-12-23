@@ -268,22 +268,6 @@ export const STUDIO_BACKDROPS = [
     canvasBg: ['#132F27', '#0D1F1A', '#071310'],
   },
   {
-    id: 'walnut',
-    name: 'Warm Walnut Wood',
-    className: 'wall-walnut',
-    swatchStyle: 'linear-gradient(135deg, #52301E 0%, #24130A 100%)',
-    isLight: false,
-    canvasBg: ['#432719', '#2B180F', '#1A0E08'],
-  },
-  {
-    id: 'blush',
-    name: 'Soft Blush / Mauve',
-    className: 'wall-blush',
-    swatchStyle: 'linear-gradient(135deg, #E3CED1 0%, #B49296 100%)',
-    isLight: true,
-    canvasBg: ['#E2CDD0', '#CBB0B3', '#B59599'],
-  },
-  {
     id: 'cream',
     name: 'Warm Cream Plaster',
     className: 'wall-cream',
