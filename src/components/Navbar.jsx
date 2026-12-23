@@ -142,14 +142,6 @@ export default function Navbar({
 
         {/* Desktop Nav */}
         <nav ref={navContainerRef} className="hidden lg:flex items-center gap-2 xl:gap-3 text-[13px]">
-          <a
-            href="#name-studio"
-            className="whitespace-nowrap text-[12.5px] xl:text-[13px] font-medium text-[#1E1E1E]/85 hover:text-[#1F3A2E] transition-colors relative py-1 group"
-          >
-            Studio
-            <span className="absolute bottom-0 left-0 w-0 h-[1.5px] bg-gradient-to-r from-[#D4AF37] to-[#E6C770] transition-all duration-300 group-hover:w-full" />
-          </a>
-
           {DROPDOWN_MENUS.map((menu) => {
             const isOpen = openDesktopMenu === menu.key;
             return (
@@ -299,13 +291,6 @@ export default function Navbar({
             className="lg:hidden border-b border-[#EAE6DF] shadow-lg overflow-hidden"
           >
             <div className="px-4 py-4 flex flex-col gap-2 max-h-[calc(100vh-4.5rem)] overflow-y-auto">
-              <a
-                href="#name-studio"
-                onClick={() => setMobileOpen(false)}
-                className="py-2.5 px-3 rounded-lg text-sm font-medium text-[#1E1E1E] hover:bg-[#F8F7F4] transition-colors"
-              >
-                Studio
-              </a>
 
               {DROPDOWN_MENUS.map((menu) => {
                 const isExpanded = openMobileMenu === menu.key;
