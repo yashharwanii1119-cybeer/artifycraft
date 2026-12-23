@@ -10,11 +10,18 @@ import {
 
 const DROPDOWN_MENUS = [
   {
-    key: 'cutouts',
-    label: 'MDF & Acrylic cutout',
-    panelTitle: 'Cutout Categories',
+    key: 'acrylic-cutout',
+    label: 'Acrylic Cutout',
+    panelTitle: 'ACRYLIC CUTOUT',
     categoryName: 'MDF & Acrylic Cutouts',
-    items: MDF_ACRYLIC_SUBCATEGORIES,
+    items: MDF_ACRYLIC_SUBCATEGORIES.filter((s) => s.slug.startsWith('acrylic-')),
+  },
+  {
+    key: 'mdf-cutout',
+    label: 'MDF Cutout',
+    panelTitle: 'MDF CUTOUT',
+    categoryName: 'MDF & Acrylic Cutouts',
+    items: MDF_ACRYLIC_SUBCATEGORIES.filter((s) => !s.slug.startsWith('acrylic-')),
   },
   {
     key: 'clock',
