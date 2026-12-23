@@ -31,9 +31,14 @@ const SUBCATEGORY_CONFIG = {
     allLabel: 'All Clock Parts',
     items: CLOCK_ACCESSORIES_SUBCATEGORIES,
   },
-  'Acrylic Printing': {
-    allLabel: 'All Prints',
-    items: ACRYLIC_PRINTING_SUBCATEGORIES,
+  'UV Printing': {
+    allLabel: null,
+    items: [
+      { slug: 'acrylic', label: 'Acrylic' },
+      { slug: 'glass', label: 'Glass' },
+      { slug: 'metal', label: 'Metal' },
+      { slug: 'uv-sticker', label: 'UV Sticker' },
+    ],
   },
   Nameplates: {
     allLabel: 'All Nameplates',
@@ -691,10 +696,10 @@ export default function GallerySection({
     };
   }, [underProcessItem]);
 
-  const DISPLAY_CATEGORIES = ['Acrylic Cutouts', 'MDF Cutouts', ...GALLERY_CATEGORIES.filter((c) => c !== 'MDF & Acrylic Cutouts')];
+  const DISPLAY_CATEGORIES = ['Acrylic Cutouts', 'MDF Cutouts', ...GALLERY_CATEGORIES.filter((c) => c !== 'MDF & Acrylic Cutouts').map((c) => (c === 'Acrylic Printing' ? 'UV Printing' : c))];
   const safeCategory = DISPLAY_CATEGORIES.includes(activeCategory)
     ? activeCategory
-    : (activeCategory === 'MDF & Acrylic Cutouts' ? 'Acrylic Cutouts' : DISPLAY_CATEGORIES[0]);
+    : (activeCategory === 'MDF & Acrylic Cutouts' ? 'Acrylic Cutouts' : activeCategory === 'Acrylic Printing' ? 'UV Printing' : DISPLAY_CATEGORIES[0]);
   const subConfig = SUBCATEGORY_CONFIG[safeCategory] || null;
 
   const isClockBaseShape = MDF_CLOCK_BASE_SHAPES.some((s) => s.slug === activeSubcategory);
@@ -708,8 +713,15 @@ export default function GallerySection({
         ? item.category === 'MDF & Acrylic Cutouts' && String(item.subcategory || '').startsWith('acrylic-')
         : safeCategory === 'MDF Cutouts'
           ? item.category === 'MDF & Acrylic Cutouts' && !String(item.subcategory || '').startsWith('acrylic-')
-          : item.category === safeCategory || item.extraCategories?.includes(safeCategory);
+          : safeCategory === 'UV Printing'
+            ? item.category === 'Acrylic Printing' || item.category === 'UV Printing'
+            : item.category === safeCategory || item.extraCategories?.includes(safeCategory);
     if (!matchesCategory) return false;
+    if (safeCategory === 'UV Printing') {
+      const sub = activeSubcategory || 'acrylic';
+      if (sub === 'glass' || sub === 'metal' || sub === 'uv-sticker') return false;
+      return item.category === 'Acrylic Printing' || item.category === 'UV Printing';
+    }
     if (safeCategory === 'MDF Cutouts') {
       const shape = activeSubcategory === 'square' ? 'square' : 'round';
       const t = (item.title || '').toLowerCase();

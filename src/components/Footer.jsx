@@ -63,8 +63,8 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="#/collections/acrylic-printing" className="text-[#EDE4D3]/85 hover:text-[#E6C25F] transition-colors">
-                  Acrylic Printing
+                <a href="#/collections/uv-printing" className="text-[#EDE4D3]/85 hover:text-[#E6C25F] transition-colors">
+                  UV Printing
                 </a>
               </li>
               <li>

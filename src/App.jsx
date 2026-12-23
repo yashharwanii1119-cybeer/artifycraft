@@ -31,7 +31,8 @@ export default function App() {
   const HASH_CATEGORY_MAP = {
     'mdf-acrylic-cutouts': 'MDF & Acrylic Cutouts',
     'clock-accessories': 'Clock Accessories',
-    'acrylic-printing': 'Acrylic Printing',
+    'uv-printing': 'UV Printing',
+    'acrylic-printing': 'UV Printing',
     nameplates: 'Nameplates',
     'desk-logo-stands': 'Desk & Logo Stands',
   };

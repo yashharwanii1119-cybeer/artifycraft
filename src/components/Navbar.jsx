@@ -103,7 +103,8 @@ export default function Navbar({
   const CATEGORY_HASH_MAP = {
     'MDF & Acrylic Cutouts': 'mdf-acrylic-cutouts',
     'Clock Accessories': 'clock-accessories',
-    'Acrylic Printing': 'acrylic-printing',
+    'UV Printing': 'uv-printing',
+    'Acrylic Printing': 'uv-printing',
     Nameplates: 'nameplates',
     'Desk & Logo Stands': 'desk-logo-stands',
   };
