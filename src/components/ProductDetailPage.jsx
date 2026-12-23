@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import NameStudio from './NameStudio';
 import {
   ArrowLeft,
   ChevronRight,
@@ -88,6 +89,12 @@ export default function ProductDetailPage({
   const isRadhaKrishnaHorizontal = item?.id === 'np-ritwikas-09';
   const isMarbleChevron = item?.id === 'np-ritwikas-10';
   const isCustomAcrylicNameCutout = /custom\s*acrylic\s*name\s*cutout/i.test(item?.title || item?.name || '');
+  const [studioConfig, setStudioConfig] = useState({
+    text: 'Aarohi',
+    fontId: 'great-vibes',
+    finishId: 'mirror-gold',
+    widthInches: 12,
+  });
   const WA_PLATE_CONFIGS = {
     'np-ritwikas-11': {
       layoutName: 'Black & Rose-Gold Copper Plaque Layout',
@@ -2697,6 +2704,16 @@ export default function ProductDetailPage({
         </div>
 
         {/* Related Pieces */}
+        {isCustomAcrylicNameCutout && (
+          <div className="mt-10">
+            <NameStudio
+              config={studioConfig}
+              onChangeConfig={setStudioConfig}
+              onAddToCart={onAddToBag}
+            />
+          </div>
+        )}
+
         {relatedItems.length > 0 && (
           <div className="mt-16 pt-12 border-t border-[#D1E3D8]">
             <div className="flex items-center justify-between mb-6">
