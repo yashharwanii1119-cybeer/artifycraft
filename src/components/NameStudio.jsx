@@ -15,7 +15,7 @@ import {
   STUDIO_FONTS,
   STUDIO_WIDTHS,
 } from '../data/studioData';
-import { buildWhatsAppOrderUrl, downloadSpecPreviewPng } from '../utils/specExporter';
+import { buildWhatsAppOrderUrl } from '../utils/specExporter';
 
 export default function NameStudio({
   config,
@@ -554,21 +554,11 @@ export default function NameStudio({
                   )}
                 </button>
 
-                <button
-                  type="button"
-                  onClick={handleDownloadPng}
-                  disabled={downloading}
-                  className="sm:col-span-6 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#F7FAF8] hover:bg-[#F0F6F2] border border-[#D1E3D8] hover:border-[#14532D]/50 text-[#0F1F17] text-xs sm:text-sm font-medium transition-all"
-                >
-                  <Download className="w-4 h-4 text-[#14532D]" />
-                  {downloading ? 'Rendering PNG…' : 'Download Spec Preview (PNG)'}
-                </button>
-
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="sm:col-span-6 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#F7FAF8] hover:bg-[#F0F6F2] border border-[#D1E3D8] hover:border-[#25D366]/60 text-[#0F1F17] text-xs sm:text-sm font-medium transition-all"
+                  className="sm:col-span-12 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#F7FAF8] hover:bg-[#F0F6F2] border border-[#D1E3D8] hover:border-[#25D366]/60 text-[#0F1F17] text-xs sm:text-sm font-medium transition-all"
                 >
                   <MessageCircle className="w-4 h-4 text-[#25D366]" />
                   Order via WhatsApp
