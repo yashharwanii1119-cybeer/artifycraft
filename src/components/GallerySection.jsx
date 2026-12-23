@@ -699,12 +699,16 @@ export default function GallerySection({
 
   const isClockBaseShape = MDF_CLOCK_BASE_SHAPES.some((s) => s.slug === activeSubcategory);
   const showClockBaseShapes =
-    (safeCategory === 'MDF & Acrylic Cutouts' || safeCategory === 'Clock Accessories') &&
+    (safeCategory === 'MDF Cutouts' || safeCategory === 'MDF & Acrylic Cutouts' || safeCategory === 'Clock Accessories') &&
     (activeSubcategory === 'mdf-clock-base' || isClockBaseShape);
 
   const filteredItems = GALLERY_ITEMS.filter((item) => {
     const matchesCategory =
-      item.category === safeCategory || item.extraCategories?.includes(safeCategory);
+      safeCategory === 'Acrylic Cutouts'
+        ? item.category === 'MDF & Acrylic Cutouts' && String(item.subcategory || '').startsWith('acrylic-')
+        : safeCategory === 'MDF Cutouts'
+          ? item.category === 'MDF & Acrylic Cutouts' && !String(item.subcategory || '').startsWith('acrylic-')
+          : item.category === safeCategory || item.extraCategories?.includes(safeCategory);
     if (!matchesCategory) return false;
     if (subConfig && activeSubcategory) {
       return item.subcategory === activeSubcategory || item.parentSubcategory === activeSubcategory;
