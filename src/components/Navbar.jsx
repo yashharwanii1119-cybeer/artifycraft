@@ -187,10 +187,12 @@ export default function Navbar({
                     >
                       <div
                         style={{
-                          background:
-                            'linear-gradient(135deg, rgba(20, 42, 30, 0.96), rgba(46, 56, 32, 0.95))',
+                          backgroundColor: '#FFFFFF',
+                          opacity: 1,
+                          backdropFilter: 'none',
+                          zIndex: 9999,
                         }}
-                        className=" rounded-2xl shadow-[0_22px_50px_rgba(10,20,14,0.45)] border border-[#EAE6DF] py-2 overflow-hidden"
+                        className="rounded-2xl shadow-[0_18px_45px_rgba(30,30,30,0.12)] border border-[#E2DDD4] py-2 overflow-hidden"
                       >
                         <div className="px-4 py-1.5 mb-1 border-b border-[#D4AF37]/25 flex items-center justify-between">
                           <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#1F3A2E]">
@@ -282,10 +284,12 @@ export default function Navbar({
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             style={{
-              background:
-                'linear-gradient(135deg, rgba(20, 42, 30, 0.96), rgba(46, 56, 32, 0.95))',
+              backgroundColor: '#FFFFFF',
+              opacity: 1,
+              backdropFilter: 'none',
+              zIndex: 9999,
             }}
-            className="lg:hidden  border-b border-[#EAE6DF] overflow-hidden"
+            className="lg:hidden border-b border-[#EAE6DF] shadow-lg overflow-hidden"
           >
             <div className="px-4 py-4 flex flex-col gap-2 max-h-[calc(100vh-4.5rem)] overflow-y-auto">
               <a
