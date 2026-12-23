@@ -607,7 +607,7 @@ function TiltGalleryCard({ item, onCustomizeInStudio, onAddGalleryItem }) {
       onMouseLeave={handleMouseLeave}
       onClick={() => {
         if (
-          (item.category === 'Desk & Logo Stands' || item.subcategory === 'wooden-nameplate') &&
+          item.subcategory === 'wooden-nameplate' &&
           onUnderProcess
         ) {
           onUnderProcess(item);

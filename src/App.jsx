@@ -34,7 +34,6 @@ export default function App() {
     'uv-printing': 'UV Printing',
     'acrylic-printing': 'UV Printing',
     nameplates: 'Nameplates',
-    'desk-logo-stands': 'Desk & Logo Stands',
   };
 
   const applyCollectionsHash = (hash = window.location.hash) => {

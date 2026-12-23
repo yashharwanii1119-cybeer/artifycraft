@@ -329,7 +329,6 @@ export const GALLERY_CATEGORIES = [
   'Clock Accessories',
   'Acrylic Printing',
   'Nameplates',
-  'Desk & Logo Stands',
 ];
 
 export const GALLERY_ITEMS = [
@@ -2667,43 +2666,6 @@ export const GALLERY_ITEMS = [
     accent: '#D4AF37',
   },
   // Nameplates
-  // Desk & Logo Stands
-  {
-    id: 'dk-atelier-plinth',
-    category: 'Desk & Logo Stands',
-    title: 'Executive Salon & Studio Plaque',
-    subtitle: 'Freestanding 10mm beveled obsidian base with raised mirror logo cut',
-    material: '10mm Solid Base + 3mm Mirror Gold',
-    dimensions: '10" × 3.5"',
-    price: 1390,
-    preset: { text: 'Artify Studio', fontId: 'montserrat', finishId: 'mirror-gold', widthInches: 10 },
-    motif: 'desk',
-    accent: '#D4AF37',
-  },
-  {
-    id: 'dk-qr-boutique',
-    category: 'Desk & Logo Stands',
-    title: 'Boutique Counter QR & Brand Block',
-    subtitle: 'Engraved scannable payment QR with layered 3D brand header',
-    material: '5mm Matte Black + Brushed Chrome',
-    dimensions: '6" × 8"',
-    price: 980,
-    preset: { text: 'Luxe Studio', fontId: 'cinzel', finishId: 'brushed-chrome', widthInches: 8 },
-    motif: 'desk',
-    accent: '#B8C0C8',
-  },
-  {
-    id: 'dk-founder-monogram',
-    category: 'Desk & Logo Stands',
-    title: 'Founder Name Bar & Pen Rest',
-    subtitle: 'Heavyweight cast acrylic desk prism with mirror silver nameplate',
-    material: '8mm Clear Cast + Mirror Silver',
-    dimensions: '8" × 2.5"',
-    price: 890,
-    preset: { text: 'A. Kapoor', fontId: 'poiret-one', finishId: 'mirror-silver', widthInches: 8 },
-    motif: 'nameplate',
-    accent: '#D2D8DF',
-  },
   // MDF & Acrylic Cutouts (9 Subcategories)
   {
     id: 'mac-acrylic-cutouts',

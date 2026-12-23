@@ -72,11 +72,6 @@ export default function Footer() {
                   Nameplates
                 </a>
               </li>
-              <li>
-                <a href="#/collections/desk-logo-stands" className="text-[#EDE4D3]/85 hover:text-[#E6C25F] transition-colors">
-                  Desk &amp; Logo Stands
-                </a>
-              </li>
             </ul>
           </div>
 

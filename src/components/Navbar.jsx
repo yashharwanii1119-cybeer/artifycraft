@@ -111,7 +111,6 @@ export default function Navbar({
     'UV Printing': 'uv-printing',
     'Acrylic Printing': 'uv-printing',
     Nameplates: 'nameplates',
-    'Desk & Logo Stands': 'desk-logo-stands',
   };
 
   const handleSubcategoryClick = (sub, categoryName) => {
