@@ -35,9 +35,9 @@ const SUBCATEGORY_CONFIG = {
     allLabel: null,
     items: [
       { slug: 'acrylic', label: 'Acrylic' },
-      { slug: 'glass', label: 'Glass' },
       { slug: 'metal', label: 'Metal' },
       { slug: 'uv-sticker', label: 'UV Sticker' },
+      { slug: 'glass', label: 'Glass' },
     ],
   },
   Nameplates: {
@@ -720,6 +720,9 @@ export default function GallerySection({
     if (safeCategory === 'UV Printing') {
       const sub = activeSubcategory || 'acrylic';
       if (sub === 'glass' || sub === 'metal' || sub === 'uv-sticker') return false;
+      if (sub !== 'acrylic') {
+        return (item.category === 'Acrylic Printing' || item.category === 'UV Printing') && item.subcategory === sub;
+      }
       return item.category === 'Acrylic Printing' || item.category === 'UV Printing';
     }
     if (safeCategory === 'MDF Cutouts') {
