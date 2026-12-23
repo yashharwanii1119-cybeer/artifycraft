@@ -19,9 +19,13 @@ export function formatGalleryPrice(item) {
 }
 
 const SUBCATEGORY_CONFIG = {
-  'MDF & Acrylic Cutouts': {
-    allLabel: 'All Cutouts',
-    items: MDF_ACRYLIC_SUBCATEGORIES,
+  'Acrylic Cutouts': {
+    allLabel: 'All Acrylic',
+    items: MDF_ACRYLIC_SUBCATEGORIES.filter((s) => s.slug.startsWith('acrylic-')),
+  },
+  'MDF Cutouts': {
+    allLabel: 'All MDF',
+    items: MDF_ACRYLIC_SUBCATEGORIES.filter((s) => !s.slug.startsWith('acrylic-')),
   },
   'Clock Accessories': {
     allLabel: 'All Clock Parts',
@@ -687,9 +691,10 @@ export default function GallerySection({
     };
   }, [underProcessItem]);
 
-  const safeCategory = GALLERY_CATEGORIES.includes(activeCategory)
+  const DISPLAY_CATEGORIES = ['Acrylic Cutouts', 'MDF Cutouts', ...GALLERY_CATEGORIES.filter((c) => c !== 'MDF & Acrylic Cutouts')];
+  const safeCategory = DISPLAY_CATEGORIES.includes(activeCategory)
     ? activeCategory
-    : GALLERY_CATEGORIES[0];
+    : (activeCategory === 'MDF & Acrylic Cutouts' ? 'Acrylic Cutouts' : DISPLAY_CATEGORIES[0]);
   const subConfig = SUBCATEGORY_CONFIG[safeCategory] || null;
 
   const isClockBaseShape = MDF_CLOCK_BASE_SHAPES.some((s) => s.slug === activeSubcategory);
@@ -732,7 +737,7 @@ export default function GallerySection({
 
         {/* Category Tabs */}
         <div className="flex items-center gap-2.5 overflow-x-auto pb-3 mb-4 scrollbar-none">
-          {GALLERY_CATEGORIES.map((category) => {
+          {DISPLAY_CATEGORIES.map((category) => {
             const active = category === safeCategory;
             return (
               <button

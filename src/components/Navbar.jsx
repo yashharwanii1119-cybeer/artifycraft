@@ -141,7 +141,7 @@ export default function Navbar({
         </a>
 
         {/* Desktop Nav */}
-        <nav ref={navContainerRef} className="hidden lg:flex items-center gap-2.5 xl:gap-3.5 2xl:gap-5">
+        <nav ref={navContainerRef} className="hidden lg:flex items-center gap-2 xl:gap-3 text-[13px]">
           <a
             href="#name-studio"
             className="whitespace-nowrap text-[12.5px] xl:text-[13px] font-medium text-[#1E1E1E]/85 hover:text-[#1F3A2E] transition-colors relative py-1 group"
