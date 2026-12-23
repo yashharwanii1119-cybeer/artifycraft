@@ -835,6 +835,40 @@ export default function GallerySection({
               })}
             </div>
 
+            {/* Row 3: Deity Sub-Class Pills under UV Printing -> Acrylic */}
+            {safeCategory === 'UV Printing' && (!activeSubcategory || activeSubcategory === 'acrylic') && (
+              <div className="flex flex-wrap items-center gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setActiveDeity(null)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wider border transition-all duration-200 ${
+                    !activeDeity
+                      ? 'bg-[linear-gradient(135deg,#E8C86B_0%,#CFA239_55%,#B08423_100%)] text-[#14261B] font-semibold border-[#F6E29E] shadow-[0_4px_16px_rgba(212,175,55,0.32)]'
+                      : 'bg-[#F8F7F4] border-[#EAE6DF] text-[#1E1E1E] hover:border-[#B59449]'
+                  }`}
+                >
+                  All
+                </button>
+                {ACRYLIC_PRINTING_SUBCATEGORIES.map((deity) => {
+                  const isSel = activeDeity === deity.slug;
+                  return (
+                    <button
+                      key={deity.slug}
+                      type="button"
+                      onClick={() => setActiveDeity(deity.slug)}
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wider border transition-all duration-200 ${
+                        isSel
+                          ? 'bg-[linear-gradient(135deg,#E8C86B_0%,#CFA239_55%,#B08423_100%)] text-[#14261B] font-semibold border-[#F6E29E] shadow-[0_4px_16px_rgba(212,175,55,0.32)]'
+                          : 'bg-[#F8F7F4] border-[#EAE6DF] text-[#1E1E1E] hover:border-[#B59449]'
+                      }`}
+                    >
+                      {deity.label}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
             {showClockBaseShapes && (
               <div
                 data-testid="mdf-clock-base-shapes"
