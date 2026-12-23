@@ -790,6 +790,7 @@ export default function GallerySection({
         {subConfig ? (
           <div className="space-y-3 mb-8 pt-2">
             <div className="flex flex-wrap items-center gap-2">
+              {subConfig.allLabel && (
               <button
                 type="button"
                 onClick={() => onChangeSubcategory(null)}
@@ -801,9 +802,11 @@ export default function GallerySection({
               >
                 {subConfig.allLabel}
               </button>
-              {subConfig.items.map((sub) => {
+              )}
+              {subConfig.items.map((sub, idx) => {
                 const selected =
                   activeSubcategory === sub.slug ||
+                  (!subConfig.allLabel && !activeSubcategory && idx === 0) ||
                   (sub.slug === 'mdf-clock-base' && isClockBaseShape);
                 return (
                   <button
