@@ -181,10 +181,39 @@ export default function NameStudio({
                       fontWeight: activeFont.fontWeight || 600,
                       fontSize: `clamp(2.25rem, ${Math.min(7, 2.5 + activeWidth.inches * 0.25)}vw, 4.75rem)`,
                       lineHeight: 1.15,
-                      color: activeFinish.hex || '#B59449',
-                      textShadow: activeBackdrop.isLight
-                        ? '0 4px 12px rgba(0, 0, 0, 0.14)'
-                        : '0 4px 14px rgba(0, 0, 0, 0.45)',
+                      ...(() => {
+                        const fid = activeFinish.id;
+                        if (fid === 'gloss-white') {
+                          return {
+                            color: '#FFFFFF',
+                            textShadow: '0 2px 10px rgba(0,0,0,0.35), 0 0 1px rgba(0,0,0,0.45)',
+                          };
+                        }
+                        if (fid === 'matte-black') {
+                          return {
+                            color: '#141414',
+                            textShadow: activeBackdrop.isLight
+                              ? '0 4px 10px rgba(0,0,0,0.16)'
+                              : '0 1px 0 rgba(255,255,255,0.22), 0 4px 14px rgba(0,0,0,0.65)',
+                          };
+                        }
+                        const gradients = {
+                          'mirror-gold': 'linear-gradient(135deg, #FFF3C4 0%, #D4AF37 48%, #9A7420 100%)',
+                          'mirror-silver': 'linear-gradient(135deg, #FFFFFF 0%, #D8DEE6 48%, #8E99A8 100%)',
+                          'rose-gold-mirror': 'linear-gradient(135deg, #FFE4DC 0%, #E09B89 48%, #9E5C4E 100%)',
+                          'brushed-chrome': 'linear-gradient(135deg, #EEF2F6 0%, #B7C2CE 48%, #6D7A89 100%)',
+                        };
+                        return {
+                          backgroundImage: gradients[fid] || gradients['mirror-gold'],
+                          WebkitBackgroundClip: 'text',
+                          backgroundClip: 'text',
+                          color: 'transparent',
+                          WebkitTextFillColor: 'transparent',
+                          filter: activeBackdrop.isLight
+                            ? 'drop-shadow(0 3px 6px rgba(0,0,0,0.18))'
+                            : 'drop-shadow(0 4px 12px rgba(0,0,0,0.45))',
+                        };
+                      })(),
                     }}
                   >
                     {displayText}
