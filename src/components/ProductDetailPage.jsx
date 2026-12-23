@@ -2709,7 +2709,7 @@ export default function ProductDetailPage({
             <NameStudio
               config={studioConfig}
               onChangeConfig={setStudioConfig}
-              onAddToCart={onAddToBag}
+              onAddToCart={onAddToCart}
             />
           </div>
         )}
