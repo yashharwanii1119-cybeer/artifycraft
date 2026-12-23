@@ -32,10 +32,16 @@ const DROPDOWN_MENUS = [
   },
   {
     key: 'printing',
-    label: 'Acrylic Printing',
-    panelTitle: 'Sacred UV Prints',
-    categoryName: 'Acrylic Printing',
-    items: ACRYLIC_PRINTING_SUBCATEGORIES,
+    label: 'UV Printing',
+    panelTitle: 'UV PRINTING',
+    categoryName: 'UV Printing',
+    items: [
+      { slug: 'acrylic', label: 'Acrylic' },
+      { slug: 'metal', label: 'Metal' },
+      { slug: 'uv-sticker', label: 'UV Sticker' },
+      { slug: 'glass', label: 'Glass' },
+      ...ACRYLIC_PRINTING_SUBCATEGORIES,
+    ],
   },
   {
     key: 'nameplate',
