@@ -21,7 +21,7 @@ const DROPDOWN_MENUS = [
     label: 'MDF Cutout',
     panelTitle: 'MDF CUTOUT',
     categoryName: 'MDF & Acrylic Cutouts',
-    items: MDF_ACRYLIC_SUBCATEGORIES.filter((s) => !s.slug.startsWith('acrylic-')),
+    items: [{ slug: 'round', label: 'Round' }, { slug: 'square', label: 'Square' }],
   },
   {
     key: 'clock',

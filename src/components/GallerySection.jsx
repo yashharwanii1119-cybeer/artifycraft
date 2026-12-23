@@ -24,8 +24,8 @@ const SUBCATEGORY_CONFIG = {
     items: MDF_ACRYLIC_SUBCATEGORIES.filter((s) => s.slug.startsWith('acrylic-')),
   },
   'MDF Cutouts': {
-    allLabel: 'All MDF',
-    items: MDF_ACRYLIC_SUBCATEGORIES.filter((s) => !s.slug.startsWith('acrylic-')),
+    allLabel: null,
+    items: [{ slug: 'round', label: 'Round' }, { slug: 'square', label: 'Square' }],
   },
   'Clock Accessories': {
     allLabel: 'All Clock Parts',
@@ -710,6 +710,12 @@ export default function GallerySection({
           ? item.category === 'MDF & Acrylic Cutouts' && !String(item.subcategory || '').startsWith('acrylic-')
           : item.category === safeCategory || item.extraCategories?.includes(safeCategory);
     if (!matchesCategory) return false;
+    if (safeCategory === 'MDF Cutouts') {
+      const shape = activeSubcategory === 'square' ? 'square' : 'round';
+      const t = (item.title || '').toLowerCase();
+      if (shape === 'square') return t.includes('square');
+      return t.includes('round') || !t.includes('square');
+    }
     if (subConfig && activeSubcategory) {
       return item.subcategory === activeSubcategory || item.parentSubcategory === activeSubcategory;
     }
