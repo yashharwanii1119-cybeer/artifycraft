@@ -120,14 +120,14 @@ export default function NameStudio({
         {/* Header Row */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-14">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#E8C86B] drop-shadow-[0_1px_2px_rgba(0,0,0,0.75)] mb-3">
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#8F6F28]  mb-3">
               NAME STUDIO
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#F0D47C] drop-shadow-[0_2px_8px_rgba(0,0,0,0.75)] tracking-tight">
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#1E1E1E] drop-shadow-[0_2px_8px_rgba(0,0,0,0.75)] tracking-tight">
               Your name, cut in acrylic.
             </h2>
           </div>
-          <p className="text-sm sm:text-base text-[#E2C163] drop-shadow-[0_1px_2px_rgba(0,0,0,0.75)] lg:text-right max-w-md leading-relaxed">
+          <p className="text-sm sm:text-base text-[#5C5852]  lg:text-right max-w-md leading-relaxed">
             What you see is what we cut. Width is measured end to end; height follows the font.
           </p>
         </div>
@@ -327,10 +327,10 @@ export default function NameStudio({
             {/* STEP 2: Font (5x2 Grid of 10 Cards) */}
             <div>
               <div className="flex items-center justify-between mb-3">
-                <span className="text-sm font-semibold text-[#E8C86B] tracking-wide">
+                <span className="text-sm font-semibold text-[#8F6F28] tracking-wide">
                   2. Font
                 </span>
-                <span className="text-xs font-medium text-[#E8C86B]">
+                <span className="text-xs font-medium text-[#8F6F28]">
                   {activeFont.name}
                 </span>
               </div>
@@ -376,10 +376,10 @@ export default function NameStudio({
             {/* STEP 3: Finish (6 Circular Metallic/Acrylic Swatches) */}
             <div>
               <div className="flex items-center justify-between mb-3">
-                <span className="text-sm font-semibold text-[#E8C86B] tracking-wide">
+                <span className="text-sm font-semibold text-[#8F6F28] tracking-wide">
                   3. Finish
                 </span>
-                <span className="text-xs font-medium text-[#E8C86B]">
+                <span className="text-xs font-medium text-[#8F6F28]">
                   {activeFinish.name}
                 </span>
               </div>
@@ -422,11 +422,11 @@ export default function NameStudio({
             {/* STEP 4: Width (9 Size + INR Price Cards) */}
             <div>
               <div className="flex items-center justify-between mb-3">
-                <span className="text-sm font-semibold text-[#E8C86B] tracking-wide flex items-center gap-1.5">
+                <span className="text-sm font-semibold text-[#8F6F28] tracking-wide flex items-center gap-1.5">
                   4. Width
-                  <Ruler className="w-3.5 h-3.5 text-[#E8C86B]" />
+                  <Ruler className="w-3.5 h-3.5 text-[#8F6F28]" />
                 </span>
-                <span className="text-xs font-medium text-[#E8C86B]">
+                <span className="text-xs font-medium text-[#8F6F28]">
                   {activeWidth.inches}&quot; End-to-End • ₹{activeWidth.price}
                 </span>
               </div>
