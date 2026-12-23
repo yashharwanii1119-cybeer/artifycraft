@@ -681,6 +681,7 @@ export default function GallerySection({
 }) {
   const [underProcessItem, setUnderProcessItem] = React.useState(null);
   const [activeDeity, setActiveDeity] = React.useState(null);
+  const [activeMdfSub, setActiveMdfSub] = React.useState(null);
 
   React.useEffect(() => {
     if (!underProcessItem) return;
@@ -732,8 +733,13 @@ export default function GallerySection({
     if (safeCategory === 'MDF Cutouts') {
       const shape = activeSubcategory === 'square' ? 'square' : 'round';
       const t = (item.title || '').toLowerCase();
-      if (shape === 'square') return t.includes('square');
-      return t.includes('round') || !t.includes('square');
+      if (/octagon|hexagon|oval|heart|star/.test(t)) return false;
+      const matchesShape = shape === 'square' ? t.includes('square') : (t.includes('round') || !t.includes('square'));
+      if (!matchesShape) return false;
+      if (activeMdfSub) {
+        return item.subcategory === activeMdfSub;
+      }
+      return true;
     }
     if (subConfig && activeSubcategory) {
       return item.subcategory === activeSubcategory || item.parentSubcategory === activeSubcategory;
