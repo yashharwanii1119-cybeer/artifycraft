@@ -596,7 +596,6 @@ function TiltGalleryCard({ item, onCustomizeInStudio, onAddGalleryItem }) {
     <motion.article
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
       onClick={() => {
         if (
           (item.category === 'Desk & Logo Stands' || item.subcategory === 'wooden-nameplate') &&
@@ -613,7 +612,6 @@ function TiltGalleryCard({ item, onCustomizeInStudio, onAddGalleryItem }) {
       <button
         type="button"
         aria-label={`Toggle details for ${item.title}`}
-        style={{ transform: 'translateZ(20px)' }}
         className="relative w-full aspect-[4/3] rounded-2xl bg-[#F8F7F4] border border-[#EAE6DF] overflow-hidden flex items-center justify-center p-4 mb-4 text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#14532D]/30"
       >
         <div
@@ -720,7 +718,7 @@ export default function GallerySection({
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#B59449] mb-3">
-              3D CURATED COLLECTIONS
+              CURATED COLLECTIONS
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#1E1E1E] tracking-tight">
               Architectural Wall Art &amp; Signage
