@@ -680,6 +680,7 @@ export default function GallerySection({
   isFullCatalog = false,
 }) {
   const [underProcessItem, setUnderProcessItem] = React.useState(null);
+  const [activeDeity, setActiveDeity] = React.useState(null);
 
   React.useEffect(() => {
     if (!underProcessItem) return;
@@ -722,6 +723,9 @@ export default function GallerySection({
       if (sub === 'glass' || sub === 'metal' || sub === 'uv-sticker') return false;
       if (sub !== 'acrylic') {
         return (item.category === 'Acrylic Printing' || item.category === 'UV Printing') && item.subcategory === sub;
+      }
+      if (activeDeity) {
+        return (item.category === 'Acrylic Printing' || item.category === 'UV Printing') && item.subcategory === activeDeity;
       }
       return item.category === 'Acrylic Printing' || item.category === 'UV Printing';
     }
