@@ -40,7 +40,6 @@ const DROPDOWN_MENUS = [
       { slug: 'metal', label: 'Metal' },
       { slug: 'uv-sticker', label: 'UV Sticker' },
       { slug: 'glass', label: 'Glass' },
-      ...ACRYLIC_PRINTING_SUBCATEGORIES,
     ],
   },
   {
